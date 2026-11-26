@@ -156,7 +156,11 @@ jobs:
             const r = require("./openapi/RELEASE_REQUEST.json");
             const lines = [`Spec revision ${r.revision.slice(0, 12)} (${r.level} change, floor ${r.floor}).`, "", ...r.reasons.map((x) => `- ${x}`)];
             if (r.trailers?.length) lines.push("", "Bump trailers:", ...r.trailers.map((x) => `- ${x}`));
-            require("fs").writeFileSync("release-notes.md", lines.join("\n") + "\n");
+            // Hand-written notes (migration steps for breaking changes) go first when present.
+            const fs = require("fs");
+            const manual = `release-notes/v${process.env.VERSION}.md`;
+            const body = fs.existsSync(manual) ? [fs.readFileSync(manual, "utf8").trimEnd(), "", ...lines] : lines;
+            fs.writeFileSync("release-notes.md", body.join("\n") + "\n");
           '
           gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "$tag" --notes-file release-notes.md
           rm release-notes.md

@@ -71,7 +71,9 @@ describe("machine client", () => {
     const attempts: Attempt[] = [];
     let failures = 2;
     gateway.onResource("GET", "/v1/fx/rates", (res) => jsonOk(res, ratesData()));
-    const flaky = machineClient(identity.runtime, {}, {
+    // Retries are set on the client, not per call: the call then has no positional arguments and
+    // survives listRates signature changes (0.5.0 added `date` as its first parameter).
+    const flaky = machineClient(identity.runtime, { sdk: { retryConfig: quickRetries } }, {
       attempts,
       inner: (input, init) => {
         if (String(input instanceof Request ? input.url : input).endsWith("/v1/fx/rates") && failures > 0) {
@@ -81,18 +83,19 @@ describe("machine client", () => {
         return fetch(input, init);
       },
     });
-    await flaky.fx.listRates({ retries: quickRetries });
+    await flaky.fx.listRates();
     const proofs = attempts.filter((attempt) => attempt.url.endsWith("/v1/fx/rates")).map((attempt) => attempt.dpop);
     expect(proofs.length).toBeGreaterThanOrEqual(3);
     expect(new Set(proofs).size).toBe(proofs.length);
 
-    const dead = machineClient(identity.runtime, {}, {
+    const boundedRetries = { ...quickRetries, backoff: { ...quickRetries.backoff, maxElapsedTime: 50 } };
+    const dead = machineClient(identity.runtime, { sdk: { retryConfig: boundedRetries } }, {
       inner: (input, init) => {
         if (String(input instanceof Request ? input.url : input).endsWith("/v1/fx/rates")) throw new TypeError("fetch failed");
         return fetch(input, init);
       },
     });
-    await expect(dead.fx.listRates({ retries: { ...quickRetries, backoff: { ...quickRetries.backoff, maxElapsedTime: 50 } } })).rejects.toBeInstanceOf(ConnectionError);
+    await expect(dead.fx.listRates()).rejects.toBeInstanceOf(ConnectionError);
   });
 
   test("an idempotent write is retried with the same Idempotency-Key and a fresh proof", async () => {
