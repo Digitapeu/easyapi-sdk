@@ -3286,7 +3286,7 @@
     },
     "/v1/fx/rates": {
       "get": {
-        "summary": "List the latest BNR reference rates",
+        "summary": "List the latest BNR reference rates, or the rates for a date",
         "tags": [
           "fx"
         ],
@@ -3310,6 +3310,9 @@
                           "const": "RON"
                         },
                         "date": {
+                          "type": "string"
+                        },
+                        "requestedDate": {
                           "type": "string"
                         },
                         "rates": {
@@ -3354,6 +3357,16 @@
                       "additionalProperties": false
                     }
                   }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
                 }
               }
             }
@@ -3414,7 +3427,7 @@
             }
           },
           "503": {
-            "description": "authentication_unavailable",
+            "description": "authentication_unavailable | source_unavailable",
             "headers": {
               "Retry-After": {
                 "$ref": "#/components/headers/RetryAfter"
@@ -3430,6 +3443,231 @@
           }
         },
         "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "DPoP",
+            "in": "header",
+            "required": false,
+            "description": "DPoP proof JWT for this request (RFC 9449); required when Authorization uses the DPoP scheme",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "dpop": []
+          }
+        ],
+        "x-required-scope": "company:read"
+      }
+    },
+    "/v1/fx/rates/series": {
+      "get": {
+        "summary": "List one currency's BNR rate for every publication day in a date range",
+        "tags": [
+          "fx"
+        ],
+        "operationId": "get_v1_fx_rates_series",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "base": {
+                          "type": "string",
+                          "const": "RON"
+                        },
+                        "currency": {
+                          "type": "string"
+                        },
+                        "from": {
+                          "type": "string"
+                        },
+                        "to": {
+                          "type": "string"
+                        },
+                        "points": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "date": {
+                                "type": "string"
+                              },
+                              "rate": {
+                                "type": "number",
+                                "exclusiveMinimum": 0
+                              }
+                            },
+                            "required": [
+                              "date",
+                              "rate"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "source": {
+                          "type": "string",
+                          "const": "BNR"
+                        },
+                        "checkedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "base",
+                        "currency",
+                        "from",
+                        "to",
+                        "points",
+                        "source",
+                        "checkedAt"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "edge_binding_rejected | scope_required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "upstream_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "authentication_unavailable | source_unavailable",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "currency",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{3}$"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
           {
             "name": "DPoP",
             "in": "header",
@@ -3453,7 +3691,7 @@
     },
     "/v1/fx/convert": {
       "get": {
-        "summary": "Convert an amount between currencies at the latest rates",
+        "summary": "Convert an amount between currencies at the latest rates, or at the rates for a date",
         "tags": [
           "fx"
         ],
@@ -3488,6 +3726,9 @@
                           "type": "number"
                         },
                         "date": {
+                          "type": "string"
+                        },
+                        "requestedDate": {
                           "type": "string"
                         },
                         "source": {
@@ -3595,7 +3836,7 @@
             }
           },
           "503": {
-            "description": "authentication_unavailable",
+            "description": "authentication_unavailable | source_unavailable",
             "headers": {
               "Retry-After": {
                 "$ref": "#/components/headers/RetryAfter"
@@ -3636,6 +3877,1085 @@
             "schema": {
               "type": "number",
               "exclusiveMinimum": 0
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "DPoP",
+            "in": "header",
+            "required": false,
+            "description": "DPoP proof JWT for this request (RFC 9449); required when Authorization uses the DPoP scheme",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "dpop": []
+          }
+        ],
+        "x-required-scope": "company:read"
+      }
+    },
+    "/v1/rates/policy": {
+      "get": {
+        "summary": "Get Romania's policy rate, with the change points in a date range",
+        "tags": [
+          "rates"
+        ],
+        "operationId": "get_v1_rates_policy",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "country": {
+                          "type": "string",
+                          "const": "RO"
+                        },
+                        "rate": {
+                          "type": "number"
+                        },
+                        "effectiveFrom": {
+                          "type": "string"
+                        },
+                        "asOf": {
+                          "type": "string"
+                        },
+                        "unit": {
+                          "type": "string",
+                          "const": "percent_per_year"
+                        },
+                        "changes": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "effectiveFrom": {
+                                "type": "string"
+                              },
+                              "rate": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "effectiveFrom",
+                              "rate"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "source": {
+                          "type": "string"
+                        },
+                        "sourceUrl": {
+                          "type": "string"
+                        },
+                        "licence": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "country",
+                        "rate",
+                        "effectiveFrom",
+                        "asOf",
+                        "unit",
+                        "changes",
+                        "source",
+                        "sourceUrl",
+                        "licence"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "edge_binding_rejected | scope_required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "upstream_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "authentication_unavailable | source_unavailable",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "description": "First day of the range for `changes`, YYYY-MM-DD. Omit to start at the first observation.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "Last day of the range for `changes`, YYYY-MM-DD. Omit to end at `asOf`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "DPoP",
+            "in": "header",
+            "required": false,
+            "description": "DPoP proof JWT for this request (RFC 9449); required when Authorization uses the DPoP scheme",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "dpop": []
+          }
+        ],
+        "x-required-scope": "company:read"
+      }
+    },
+    "/v1/rates/money-market": {
+      "get": {
+        "summary": "List Romania's interbank money market rates, monthly averages, as published by Eurostat",
+        "tags": [
+          "rates"
+        ],
+        "operationId": "get_v1_rates_money_market",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "country": {
+                          "type": "string",
+                          "const": "RO"
+                        },
+                        "unit": {
+                          "type": "string",
+                          "const": "percent_per_year"
+                        },
+                        "averaging": {
+                          "type": "string",
+                          "const": "monthly_average"
+                        },
+                        "latestMonth": {
+                          "type": "string"
+                        },
+                        "months": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "month": {
+                                "type": "string"
+                              },
+                              "overnight": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "m1": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "m3": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "m6": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "m12": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "month",
+                              "overnight",
+                              "m1",
+                              "m3",
+                              "m6",
+                              "m12"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "source": {
+                          "type": "string"
+                        },
+                        "sourceUrl": {
+                          "type": "string"
+                        },
+                        "licence": {
+                          "type": "string"
+                        },
+                        "doi": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "country",
+                        "unit",
+                        "averaging",
+                        "latestMonth",
+                        "months",
+                        "source",
+                        "sourceUrl",
+                        "licence",
+                        "doi"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "edge_binding_rejected | scope_required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "upstream_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "authentication_unavailable | source_unavailable",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "description": "First month, YYYY-MM. Omit for 11 months before the end month.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "Last month, YYYY-MM. Omit or pass a later month for the latest month with data.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+            }
+          },
+          {
+            "name": "DPoP",
+            "in": "header",
+            "required": false,
+            "description": "DPoP proof JWT for this request (RFC 9449); required when Authorization uses the DPoP scheme",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "dpop": []
+          }
+        ],
+        "x-required-scope": "company:read"
+      }
+    },
+    "/v1/financial-institutions": {
+      "get": {
+        "summary": "List Romanian monetary financial institutions from the ECB list, optionally by category or name",
+        "tags": [
+          "financial-institutions"
+        ],
+        "operationId": "get_v1_financial_institutions",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "listDate": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "institutions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "riadCode": {
+                                "type": "string"
+                              },
+                              "lei": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "address": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "postalCode": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "city": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "category": {
+                                "type": "string"
+                              },
+                              "head": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "country": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "name": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "riadCode": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "lei": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "country",
+                                      "name",
+                                      "riadCode",
+                                      "lei"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "riadCode",
+                              "lei",
+                              "name",
+                              "address",
+                              "postalCode",
+                              "city",
+                              "category",
+                              "head"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "source": {
+                          "type": "string"
+                        },
+                        "sourceUrl": {
+                          "type": "string"
+                        },
+                        "licence": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "listDate",
+                        "count",
+                        "institutions",
+                        "source",
+                        "sourceUrl",
+                        "licence"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "edge_binding_rejected | scope_required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "upstream_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "authentication_unavailable | source_unavailable",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "description": "Published category, matched exactly ignoring case, e.g. `Credit Institution`.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Substring of the name, ignoring case and Romanian diacritics.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "DPoP",
+            "in": "header",
+            "required": false,
+            "description": "DPoP proof JWT for this request (RFC 9449); required when Authorization uses the DPoP scheme",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "dpop": []
+          }
+        ],
+        "x-required-scope": "company:read"
+      }
+    },
+    "/v1/financial-institutions/payment": {
+      "get": {
+        "summary": "List payment institutions, e-money institutions and their branches present in Romania, from the EBA PSD2 register",
+        "tags": [
+          "financial-institutions"
+        ],
+        "operationId": "get_v1_financial_institutions_payment",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "publishedAt": {
+                          "type": "string"
+                        },
+                        "checkedAt": {
+                          "type": "string"
+                        },
+                        "fileSha256": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "institutions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "entityCode": {
+                                "type": "string"
+                              },
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "payment_institution",
+                                  "e_money_institution",
+                                  "branch"
+                                ]
+                              },
+                              "presence": {
+                                "type": "string",
+                                "enum": [
+                                  "authorised_in_romania",
+                                  "branch_in_romania",
+                                  "passported_into_romania"
+                                ]
+                              },
+                              "homeAuthority": {
+                                "type": "string"
+                              },
+                              "country": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "nationalCode": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "names": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "commercialNames": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "addresses": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "cities": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "postalCodes": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "authorisationDates": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "branchStatus": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "parent": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string"
+                                      },
+                                      "entityCode": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "entityCode"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "servicesInRomania": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "entityVersion": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "entityCode",
+                              "type",
+                              "presence",
+                              "homeAuthority",
+                              "country",
+                              "nationalCode",
+                              "names",
+                              "commercialNames",
+                              "addresses",
+                              "cities",
+                              "postalCodes",
+                              "authorisationDates",
+                              "branchStatus",
+                              "parent",
+                              "servicesInRomania",
+                              "entityVersion"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "source": {
+                          "type": "string"
+                        },
+                        "sourceUrl": {
+                          "type": "string"
+                        },
+                        "licence": {
+                          "type": "string"
+                        },
+                        "disclaimer": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "publishedAt",
+                        "checkedAt",
+                        "fileSha256",
+                        "count",
+                        "institutions",
+                        "source",
+                        "sourceUrl",
+                        "licence",
+                        "disclaimer"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "edge_binding_rejected | scope_required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "upstream_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "authentication_unavailable | source_unavailable",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "description": "Kind of institution.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "payment_institution",
+                "e_money_institution",
+                "branch"
+              ]
+            }
+          },
+          {
+            "name": "presence",
+            "in": "query",
+            "description": "How the institution is present in Romania: authorised by the NBR, a branch in Romania, or passported in from another authority.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "authorised_in_romania",
+                "branch_in_romania",
+                "passported_into_romania"
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Substring of any name or commercial name, ignoring case and Romanian diacritics.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "nationalCode",
+            "in": "query",
+            "description": "Exact match on the national registration code (for Romanian institutions, the CUI).",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{1,30}$"
             }
           },
           {
@@ -7647,6 +8967,16 @@
               }
             }
           },
+          "404": {
+            "description": "not_found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
           "429": {
             "description": "rate_limited",
             "headers": {
@@ -7673,7 +9003,7 @@
             }
           },
           "503": {
-            "description": "authentication_unavailable",
+            "description": "authentication_unavailable | source_unavailable",
             "headers": {
               "Retry-After": {
                 "$ref": "#/components/headers/RetryAfter"
@@ -22503,7 +23833,10 @@
                                 "type": "string"
                               },
                               "value": {
-                                "type": "number"
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
                               },
                               "procedure_type": {
                                 "type": "string"
@@ -22515,10 +23848,40 @@
                                 ]
                               },
                               "source": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "source_url": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "deadline_date": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "procedure_state": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "source_layer": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "source_label": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               }
                             },
                             "required": [
@@ -22534,7 +23897,11 @@
                               "procedure_type",
                               "link",
                               "source",
-                              "source_url"
+                              "source_url",
+                              "deadline_date",
+                              "procedure_state",
+                              "source_layer",
+                              "source_label"
                             ],
                             "additionalProperties": false
                           }
@@ -22644,46 +24011,6 @@
             }
           },
           {
-            "name": "role",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "authority",
-                "supplier",
-                "both"
-              ]
-            }
-          },
-          {
-            "name": "dateFrom",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
-            }
-          },
-          {
-            "name": "dateTo",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
-            }
-          },
-          {
-            "name": "cpv",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "pattern": "^\\d{1,8}$"
-            }
-          },
-          {
             "name": "limit",
             "in": "query",
             "required": false,
@@ -22702,6 +24029,38 @@
               "type": "integer",
               "minimum": 0,
               "default": 0
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "cpv",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
             }
           },
           {
@@ -23850,6 +25209,3751 @@
         "x-required-scope": "procurement:read"
       }
     },
+    "/v1/procurement/cpv/{cpv}/top-suppliers": {
+      "get": {
+        "summary": "Top suppliers for a CPV code by reported award value",
+        "tags": [
+          "procurement"
+        ],
+        "operationId": "get_v1_procurement_cpv_cpv_top_suppliers",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "cpv": {
+                          "type": "string"
+                        },
+                        "valueBasis": {
+                          "type": "string"
+                        },
+                        "valueCaveat": {
+                          "type": "string"
+                        },
+                        "source": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "default": null
+                        },
+                        "source_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "default": null
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "supplierCui": {
+                                "type": "string"
+                              },
+                              "supplierName": {
+                                "type": "string"
+                              },
+                              "contractCount": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "totalValueRon": {
+                                "type": "number"
+                              },
+                              "latestDate": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "supplierCui",
+                              "supplierName",
+                              "contractCount",
+                              "totalValueRon",
+                              "latestDate"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "cpv",
+                        "valueBasis",
+                        "valueCaveat",
+                        "rows"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "edge_binding_rejected | scope_required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "upstream_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "authentication_unavailable",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "cpv",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,8}$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "DPoP",
+            "in": "header",
+            "required": false,
+            "description": "DPoP proof JWT for this request (RFC 9449); required when Authorization uses the DPoP scheme",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "dpop": []
+          }
+        ],
+        "x-required-scope": "procurement:read"
+      }
+    },
+    "/v1/procurement/cpv/{cpv}/top-authorities": {
+      "get": {
+        "summary": "Top contracting authorities for a CPV code by reported award value",
+        "tags": [
+          "procurement"
+        ],
+        "operationId": "get_v1_procurement_cpv_cpv_top_authorities",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "cpv": {
+                          "type": "string"
+                        },
+                        "valueBasis": {
+                          "type": "string"
+                        },
+                        "valueCaveat": {
+                          "type": "string"
+                        },
+                        "source": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "default": null
+                        },
+                        "source_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "default": null
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "authorityCui": {
+                                "type": "string"
+                              },
+                              "authorityName": {
+                                "type": "string"
+                              },
+                              "contractCount": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "totalValueRon": {
+                                "type": "number"
+                              },
+                              "latestDate": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "authorityCui",
+                              "authorityName",
+                              "contractCount",
+                              "totalValueRon",
+                              "latestDate"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "cpv",
+                        "valueBasis",
+                        "valueCaveat",
+                        "rows"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "edge_binding_rejected | scope_required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "upstream_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "authentication_unavailable",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "cpv",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,8}$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "DPoP",
+            "in": "header",
+            "required": false,
+            "description": "DPoP proof JWT for this request (RFC 9449); required when Authorization uses the DPoP scheme",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "dpop": []
+          }
+        ],
+        "x-required-scope": "procurement:read"
+      }
+    },
+    "/v1/procurement/cpv/{cpv}/direct-purchases": {
+      "get": {
+        "summary": "List direct purchases for a CPV code",
+        "tags": [
+          "procurement"
+        ],
+        "operationId": "get_v1_procurement_cpv_cpv_direct_purchases",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "cpv": {
+                          "type": "string"
+                        },
+                        "total": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "recordId": {
+                                "type": "string"
+                              },
+                              "directPurchaseNumber": {
+                                "type": "string"
+                              },
+                              "authorityCui": {
+                                "type": "string"
+                              },
+                              "authorityName": {
+                                "type": "string"
+                              },
+                              "supplierCui": {
+                                "type": "string"
+                              },
+                              "supplierName": {
+                                "type": "string"
+                              },
+                              "cpvCode": {
+                                "type": "string"
+                              },
+                              "cpvLabel": {
+                                "type": "string"
+                              },
+                              "publishDate": {
+                                "type": "string"
+                              },
+                              "valueRon": {
+                                "type": "number"
+                              },
+                              "currency": {
+                                "type": "string"
+                              },
+                              "sourceLayer": {
+                                "type": "string"
+                              },
+                              "sourceLabel": {
+                                "type": "string"
+                              },
+                              "sourceUrl": {
+                                "type": "string"
+                              },
+                              "sourceQuarter": {},
+                              "catalogItems": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "noticeNumber": {
+                                "type": "string"
+                              },
+                              "supplierCity": {
+                                "type": "string"
+                              },
+                              "purchaseName": {
+                                "type": "string"
+                              },
+                              "purchaseDate": {
+                                "type": "string"
+                              },
+                              "awardDate": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "recordId",
+                              "directPurchaseNumber",
+                              "authorityCui",
+                              "authorityName",
+                              "supplierCui",
+                              "supplierName",
+                              "cpvCode",
+                              "cpvLabel",
+                              "publishDate",
+                              "valueRon",
+                              "currency",
+                              "sourceLayer",
+                              "sourceLabel",
+                              "sourceUrl",
+                              "catalogItems"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "pagination": {
+                          "type": "object",
+                          "properties": {
+                            "total": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "limit": {
+                              "type": "integer"
+                            },
+                            "offset": {
+                              "type": "integer"
+                            },
+                            "returned": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "hasMore": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "total",
+                            "limit",
+                            "offset",
+                            "returned",
+                            "hasMore"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "freshness": {
+                          "type": "object",
+                          "properties": {
+                            "layers": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "sourceLayer": {
+                                    "type": "string"
+                                  },
+                                  "sourceLabel": {
+                                    "type": "string"
+                                  },
+                                  "rowCount": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  },
+                                  "latestDate": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "sourceLayer",
+                                  "sourceLabel",
+                                  "rowCount",
+                                  "latestDate"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "layers"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "source": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "default": null
+                        },
+                        "source_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "default": null
+                        }
+                      },
+                      "required": [
+                        "cpv",
+                        "total",
+                        "rows",
+                        "pagination",
+                        "freshness"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "edge_binding_rejected | scope_required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "upstream_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "authentication_unavailable",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "cpv",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,8}$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 25
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "cpv",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "DPoP",
+            "in": "header",
+            "required": false,
+            "description": "DPoP proof JWT for this request (RFC 9449); required when Authorization uses the DPoP scheme",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "dpop": []
+          }
+        ],
+        "x-required-scope": "procurement:read"
+      }
+    },
+    "/v1/procurement/cpv/{cpv}/direct-purchase-awards": {
+      "get": {
+        "summary": "List direct-purchase awards for a CPV code",
+        "tags": [
+          "procurement"
+        ],
+        "operationId": "get_v1_procurement_cpv_cpv_direct_purchase_awards",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "cpv": {
+                          "type": "string"
+                        },
+                        "total": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "recordId": {
+                                "type": "string"
+                              },
+                              "directPurchaseNumber": {
+                                "type": "string"
+                              },
+                              "authorityCui": {
+                                "type": "string"
+                              },
+                              "authorityName": {
+                                "type": "string"
+                              },
+                              "supplierCui": {
+                                "type": "string"
+                              },
+                              "supplierName": {
+                                "type": "string"
+                              },
+                              "cpvCode": {
+                                "type": "string"
+                              },
+                              "cpvLabel": {
+                                "type": "string"
+                              },
+                              "publishDate": {
+                                "type": "string"
+                              },
+                              "valueRon": {
+                                "type": "number"
+                              },
+                              "currency": {
+                                "type": "string"
+                              },
+                              "sourceLayer": {
+                                "type": "string"
+                              },
+                              "sourceLabel": {
+                                "type": "string"
+                              },
+                              "sourceUrl": {
+                                "type": "string"
+                              },
+                              "sourceQuarter": {},
+                              "catalogItems": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "noticeNumber": {
+                                "type": "string"
+                              },
+                              "supplierCity": {
+                                "type": "string"
+                              },
+                              "purchaseName": {
+                                "type": "string"
+                              },
+                              "purchaseDate": {
+                                "type": "string"
+                              },
+                              "awardDate": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "recordId",
+                              "directPurchaseNumber",
+                              "authorityCui",
+                              "authorityName",
+                              "supplierCui",
+                              "supplierName",
+                              "cpvCode",
+                              "cpvLabel",
+                              "publishDate",
+                              "valueRon",
+                              "currency",
+                              "sourceLayer",
+                              "sourceLabel",
+                              "sourceUrl",
+                              "catalogItems"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "pagination": {
+                          "type": "object",
+                          "properties": {
+                            "total": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "limit": {
+                              "type": "integer"
+                            },
+                            "offset": {
+                              "type": "integer"
+                            },
+                            "returned": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "hasMore": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "total",
+                            "limit",
+                            "offset",
+                            "returned",
+                            "hasMore"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "freshness": {
+                          "type": "object",
+                          "properties": {
+                            "layers": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "sourceLayer": {
+                                    "type": "string"
+                                  },
+                                  "sourceLabel": {
+                                    "type": "string"
+                                  },
+                                  "rowCount": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  },
+                                  "latestDate": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "sourceLayer",
+                                  "sourceLabel",
+                                  "rowCount",
+                                  "latestDate"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "layers"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "source": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "default": null
+                        },
+                        "source_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "default": null
+                        }
+                      },
+                      "required": [
+                        "cpv",
+                        "total",
+                        "rows",
+                        "pagination",
+                        "freshness"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "edge_binding_rejected | scope_required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "upstream_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "authentication_unavailable",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "cpv",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,8}$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 25
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "cpv",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "DPoP",
+            "in": "header",
+            "required": false,
+            "description": "DPoP proof JWT for this request (RFC 9449); required when Authorization uses the DPoP scheme",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "dpop": []
+          }
+        ],
+        "x-required-scope": "procurement:read"
+      }
+    },
+    "/v1/procurement/company/{cui}/direct-purchase-awards": {
+      "get": {
+        "summary": "List a company's direct-purchase awards by CUI",
+        "tags": [
+          "procurement"
+        ],
+        "operationId": "get_v1_procurement_company_cui_direct_purchase_awards",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "recordId": {
+                                "type": "string"
+                              },
+                              "directPurchaseNumber": {
+                                "type": "string"
+                              },
+                              "authorityCui": {
+                                "type": "string"
+                              },
+                              "authorityName": {
+                                "type": "string"
+                              },
+                              "supplierCui": {
+                                "type": "string"
+                              },
+                              "supplierName": {
+                                "type": "string"
+                              },
+                              "cpvCode": {
+                                "type": "string"
+                              },
+                              "cpvLabel": {
+                                "type": "string"
+                              },
+                              "publishDate": {
+                                "type": "string"
+                              },
+                              "valueRon": {
+                                "type": "number"
+                              },
+                              "currency": {
+                                "type": "string"
+                              },
+                              "sourceLayer": {
+                                "type": "string"
+                              },
+                              "sourceLabel": {
+                                "type": "string"
+                              },
+                              "sourceUrl": {
+                                "type": "string"
+                              },
+                              "sourceQuarter": {},
+                              "catalogItems": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "noticeNumber": {
+                                "type": "string"
+                              },
+                              "supplierCity": {
+                                "type": "string"
+                              },
+                              "purchaseName": {
+                                "type": "string"
+                              },
+                              "purchaseDate": {
+                                "type": "string"
+                              },
+                              "awardDate": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "recordId",
+                              "directPurchaseNumber",
+                              "authorityCui",
+                              "authorityName",
+                              "supplierCui",
+                              "supplierName",
+                              "cpvCode",
+                              "cpvLabel",
+                              "publishDate",
+                              "valueRon",
+                              "currency",
+                              "sourceLayer",
+                              "sourceLabel",
+                              "sourceUrl",
+                              "catalogItems"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "pagination": {
+                          "type": "object",
+                          "properties": {
+                            "total": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "limit": {
+                              "type": "integer"
+                            },
+                            "offset": {
+                              "type": "integer"
+                            },
+                            "returned": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "hasMore": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "total",
+                            "limit",
+                            "offset",
+                            "returned",
+                            "hasMore"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "freshness": {
+                          "type": "object",
+                          "properties": {
+                            "layers": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "sourceLayer": {
+                                    "type": "string"
+                                  },
+                                  "sourceLabel": {
+                                    "type": "string"
+                                  },
+                                  "rowCount": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  },
+                                  "latestDate": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "sourceLayer",
+                                  "sourceLabel",
+                                  "rowCount",
+                                  "latestDate"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "layers"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "source": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "default": null
+                        },
+                        "source_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "default": null
+                        }
+                      },
+                      "required": [
+                        "total",
+                        "rows",
+                        "pagination",
+                        "freshness"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "edge_binding_rejected | scope_required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "upstream_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "authentication_unavailable",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "cui",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,12}$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 25
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "cpv",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "DPoP",
+            "in": "header",
+            "required": false,
+            "description": "DPoP proof JWT for this request (RFC 9449); required when Authorization uses the DPoP scheme",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "dpop": []
+          }
+        ],
+        "x-required-scope": "procurement:read"
+      }
+    },
+    "/v1/procurement/company/{cui}/supplier-issues": {
+      "get": {
+        "summary": "List the supplier issues (documente constatatoare) recorded for a company by CUI",
+        "tags": [
+          "procurement"
+        ],
+        "operationId": "get_v1_procurement_company_cui_supplier_issues",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "ack_doc_id": {
+                                "type": "string"
+                              },
+                              "notice_no": {
+                                "type": "string"
+                              },
+                              "publication_date": {
+                                "type": "string"
+                              },
+                              "contract_date": {},
+                              "authority_cui": {
+                                "type": "string"
+                              },
+                              "authority_name": {
+                                "type": "string"
+                              },
+                              "contract_no": {
+                                "type": "string"
+                              },
+                              "contract_name": {
+                                "type": "string"
+                              },
+                              "ack_doc_category": {
+                                "type": "string"
+                              },
+                              "notice_state": {
+                                "type": "string"
+                              },
+                              "has_damages": {
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ]
+                              },
+                              "cancellation_reason": {},
+                              "cancellation_date": {},
+                              "supplier_cui": {}
+                            },
+                            "required": [
+                              "ack_doc_id",
+                              "notice_no",
+                              "publication_date",
+                              "authority_cui",
+                              "authority_name",
+                              "contract_no",
+                              "contract_name",
+                              "ack_doc_category",
+                              "notice_state",
+                              "has_damages"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "pagination": {
+                          "type": "object",
+                          "properties": {
+                            "limit": {
+                              "type": "integer"
+                            },
+                            "offset": {
+                              "type": "integer"
+                            },
+                            "returned": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          },
+                          "required": [
+                            "limit",
+                            "offset",
+                            "returned"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "source": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "default": null
+                        },
+                        "source_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "default": null
+                        }
+                      },
+                      "required": [
+                        "rows",
+                        "pagination"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "edge_binding_rejected | scope_required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "upstream_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "authentication_unavailable",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "cui",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,12}$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 25
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "cpv",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "not": {}
+            }
+          },
+          {
+            "name": "DPoP",
+            "in": "header",
+            "required": false,
+            "description": "DPoP proof JWT for this request (RFC 9449); required when Authorization uses the DPoP scheme",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "dpop": []
+          }
+        ],
+        "x-required-scope": "procurement:read"
+      }
+    },
+    "/v1/procurement/supplier-issues/{ackDocId}": {
+      "get": {
+        "summary": "Get one supplier issue (document constatator) by its ack_doc_id",
+        "tags": [
+          "procurement"
+        ],
+        "operationId": "get_v1_procurement_supplier_issues_ackDocId",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "document": {
+                          "type": "object",
+                          "properties": {
+                            "ack_doc_id": {
+                              "type": "string"
+                            },
+                            "notice_no": {
+                              "type": "string"
+                            },
+                            "publication_date": {
+                              "type": "string"
+                            },
+                            "document_date": {},
+                            "contract_date": {},
+                            "creation_date": {},
+                            "authority_cui": {
+                              "type": "string"
+                            },
+                            "authority_name": {
+                              "type": "string"
+                            },
+                            "supplier_cui": {
+                              "type": "string"
+                            },
+                            "supplier_name": {
+                              "type": "string"
+                            },
+                            "contract_no": {
+                              "type": "string"
+                            },
+                            "contract_name": {
+                              "type": "string"
+                            },
+                            "prev_notice_no": {
+                              "type": "string"
+                            },
+                            "ca_notice_no": {
+                              "type": "string"
+                            },
+                            "direct_acq_no": {},
+                            "direct_acq_award_no": {},
+                            "procedure_type": {
+                              "type": "string"
+                            },
+                            "ack_doc_category": {
+                              "type": "string"
+                            },
+                            "ack_doc_type": {},
+                            "notice_state": {
+                              "type": "string"
+                            },
+                            "has_damages": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
+                            },
+                            "cancellation_reason": {},
+                            "cancellation_date": {},
+                            "document_id": {},
+                            "document_name": {
+                              "type": "string"
+                            },
+                            "detail_fetched_at": {},
+                            "list_fetched_at": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "ack_doc_id",
+                            "notice_no",
+                            "publication_date",
+                            "authority_cui",
+                            "authority_name",
+                            "supplier_cui",
+                            "supplier_name",
+                            "contract_no",
+                            "contract_name",
+                            "prev_notice_no",
+                            "ca_notice_no",
+                            "procedure_type",
+                            "ack_doc_category",
+                            "notice_state",
+                            "has_damages",
+                            "document_name",
+                            "list_fetched_at"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "source": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "default": null
+                        },
+                        "source_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "default": null
+                        }
+                      },
+                      "required": [
+                        "document"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "edge_binding_rejected | scope_required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "upstream_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "authentication_unavailable",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "ackDocId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,18}$"
+            }
+          },
+          {
+            "name": "DPoP",
+            "in": "header",
+            "required": false,
+            "description": "DPoP proof JWT for this request (RFC 9449); required when Authorization uses the DPoP scheme",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "dpop": []
+          }
+        ],
+        "x-required-scope": "procurement:read"
+      }
+    },
+    "/v1/procurement/tenders": {
+      "get": {
+        "summary": "List SICAP tenders",
+        "tags": [
+          "procurement"
+        ],
+        "operationId": "get_v1_procurement_tenders",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "notice": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 256,
+                                "pattern": "^[a-z][a-z0-9_]{0,15}:[^\\s\\p{Cc}]+$"
+                              },
+                              "notice_no": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 64
+                              },
+                              "source_procedure_id": {
+                                "type": "integer"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "authority_id": {
+                                "type": "integer"
+                              },
+                              "authority_name": {
+                                "type": "string"
+                              },
+                              "authority_cui": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "pattern": "^\\d{1,12}$"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "cpv_code": {
+                                "type": "string",
+                                "pattern": "^\\d{8}$"
+                              },
+                              "cpv_name": {
+                                "type": "string"
+                              },
+                              "procedure_type": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "text": {
+                                    "type": "string",
+                                    "maxLength": 256
+                                  },
+                                  "locale_key": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "maxLength": 256
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "text",
+                                  "locale_key"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "status": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "text": {
+                                    "type": "string",
+                                    "maxLength": 256
+                                  },
+                                  "locale_key": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "maxLength": 256
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "text",
+                                  "locale_key"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "contract_type": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "text": {
+                                    "type": "string",
+                                    "maxLength": 256
+                                  },
+                                  "locale_key": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "maxLength": 256
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "text",
+                                  "locale_key"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "estimated_value": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "max_estimated_value": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "currency": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 8
+                              },
+                              "published_at": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "deadline_at": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "rejected_at": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "notice_version": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "current_version_id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "version_created_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "fetched_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            },
+                            "required": [
+                              "notice",
+                              "notice_no",
+                              "source_procedure_id",
+                              "title",
+                              "authority_id",
+                              "authority_name",
+                              "authority_cui",
+                              "cpv_code",
+                              "cpv_name",
+                              "procedure_type",
+                              "status",
+                              "contract_type",
+                              "estimated_value",
+                              "max_estimated_value",
+                              "currency",
+                              "published_at",
+                              "deadline_at",
+                              "rejected_at",
+                              "notice_version",
+                              "current_version_id",
+                              "version_created_at",
+                              "fetched_at"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "next_cursor": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 512
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "read_context": {
+                          "type": "object",
+                          "properties": {
+                            "as_of": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "coverage": {
+                              "type": "string",
+                              "enum": [
+                                "unsupported",
+                                "unknown",
+                                "partial",
+                                "complete"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "as_of",
+                            "coverage"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "items",
+                        "next_cursor",
+                        "read_context"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "edge_binding_rejected | scope_required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          {
+            "name": "cpv",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{1,8}$"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          {
+            "name": "authority_cui",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "allOf": [
+                {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                {
+                  "type": "string",
+                  "pattern": "^\\d{1,12}$"
+                }
+              ]
+            }
+          },
+          {
+            "name": "published_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          {
+            "name": "published_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          {
+            "name": "deadline_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          {
+            "name": "deadline_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          {
+            "name": "updated_since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 512
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          }
+        ],
+        "x-required-scope": "procurement:read"
+      }
+    },
+    "/v1/procurement/tenders/{notice}": {
+      "get": {
+        "summary": "Get a SICAP tender with its versions and deadlines",
+        "tags": [
+          "procurement"
+        ],
+        "operationId": "get_v1_procurement_tenders_notice",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "notice": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 256,
+                          "pattern": "^[a-z][a-z0-9_]{0,15}:[^\\s\\p{Cc}]+$"
+                        },
+                        "notice_no": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        "source_procedure_id": {
+                          "type": "integer"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "authority_id": {
+                          "type": "integer"
+                        },
+                        "authority_name": {
+                          "type": "string"
+                        },
+                        "authority_cui": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^\\d{1,12}$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "cpv_code": {
+                          "type": "string",
+                          "pattern": "^\\d{8}$"
+                        },
+                        "cpv_name": {
+                          "type": "string"
+                        },
+                        "procedure_type": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "text": {
+                              "type": "string",
+                              "maxLength": 256
+                            },
+                            "locale_key": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "maxLength": 256
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "text",
+                            "locale_key"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "status": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "text": {
+                              "type": "string",
+                              "maxLength": 256
+                            },
+                            "locale_key": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "maxLength": 256
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "text",
+                            "locale_key"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "contract_type": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "text": {
+                              "type": "string",
+                              "maxLength": 256
+                            },
+                            "locale_key": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "maxLength": 256
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "text",
+                            "locale_key"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "estimated_value": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "max_estimated_value": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "currency": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 8
+                        },
+                        "published_at": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "deadline_at": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "rejected_at": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "notice_version": {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "current_version_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "version_created_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "fetched_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "is_published": {
+                          "type": "boolean"
+                        },
+                        "notice_state": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "text": {
+                              "type": "string",
+                              "maxLength": 256
+                            },
+                            "locale_key": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "maxLength": 256
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "text",
+                            "locale_key"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "sections": {
+                          "type": "object",
+                          "properties": {
+                            "versions": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "items": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "version_id": {
+                                            "type": "string",
+                                            "format": "uuid"
+                                          },
+                                          "is_current": {
+                                            "type": "boolean"
+                                          },
+                                          "created_at": {
+                                            "type": "string",
+                                            "format": "date-time"
+                                          },
+                                          "fetched_at": {
+                                            "type": "string",
+                                            "format": "date-time"
+                                          },
+                                          "source_published_at": {
+                                            "anyOf": [
+                                              {
+                                                "type": "string",
+                                                "format": "date-time"
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          },
+                                          "notice_version": {
+                                            "anyOf": [
+                                              {
+                                                "type": "integer"
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          },
+                                          "metadata_hash": {
+                                            "type": "string",
+                                            "pattern": "^[0-9a-fA-F]{64}$"
+                                          }
+                                        },
+                                        "required": [
+                                          "version_id",
+                                          "is_current",
+                                          "created_at",
+                                          "fetched_at",
+                                          "source_published_at",
+                                          "notice_version",
+                                          "metadata_hash"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "next_cursor": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 512
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "items",
+                                    "next_cursor"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "deadlines": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "items": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "kind": {
+                                            "type": "string",
+                                            "enum": [
+                                              "tender_receipt"
+                                            ]
+                                          },
+                                          "at": {
+                                            "type": "string",
+                                            "format": "date-time"
+                                          }
+                                        },
+                                        "required": [
+                                          "kind",
+                                          "at"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "next_cursor": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 512
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "items",
+                                    "next_cursor"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "versions",
+                            "deadlines"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "read_context": {
+                          "type": "object",
+                          "properties": {
+                            "as_of": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "coverage": {
+                              "type": "string",
+                              "enum": [
+                                "unsupported",
+                                "unknown",
+                                "partial",
+                                "complete"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "as_of",
+                            "coverage"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "notice",
+                        "notice_no",
+                        "source_procedure_id",
+                        "title",
+                        "authority_id",
+                        "authority_name",
+                        "authority_cui",
+                        "cpv_code",
+                        "cpv_name",
+                        "procedure_type",
+                        "status",
+                        "contract_type",
+                        "estimated_value",
+                        "max_estimated_value",
+                        "currency",
+                        "published_at",
+                        "deadline_at",
+                        "rejected_at",
+                        "notice_version",
+                        "current_version_id",
+                        "version_created_at",
+                        "fetched_at",
+                        "is_published",
+                        "notice_state",
+                        "sections",
+                        "read_context"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "edge_binding_rejected | scope_required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "notice",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[a-z][a-z0-9_]{0,15}:[^\\s\\p{Cc}]+$"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "section",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "versions",
+                "deadlines"
+              ]
+            }
+          },
+          {
+            "name": "details_cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 512
+            }
+          },
+          {
+            "name": "details_limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "x-required-scope": "procurement:read"
+      }
+    },
+    "/v1/procurement/tenders/{notice}/documents": {
+      "get": {
+        "summary": "Get a SICAP tender's document signals and acknowledgement documents",
+        "tags": [
+          "procurement"
+        ],
+        "operationId": "get_v1_procurement_tenders_notice_documents",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "ack_doc_id": {
+                                "type": "integer"
+                              },
+                              "notice_no": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 64
+                              },
+                              "document_name": {
+                                "type": "string"
+                              },
+                              "category": {
+                                "type": "string"
+                              },
+                              "published_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "state": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "text": {
+                                    "type": "string",
+                                    "maxLength": 256
+                                  },
+                                  "locale_key": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "maxLength": 256
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "text",
+                                  "locale_key"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "authority_id": {
+                                "type": "integer"
+                              },
+                              "authority_name": {
+                                "type": "string"
+                              },
+                              "authority_cui": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "pattern": "^\\d{1,12}$"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "supplier_name": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "supplier_cui": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "pattern": "^\\d{1,12}$"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "previous_publication_number": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "ca_notice_publication_number": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "lifecycle": {
+                                "type": "string",
+                                "enum": [
+                                  "present",
+                                  "withdrawn"
+                                ]
+                              },
+                              "first_seen_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "last_seen_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "acquisition": {
+                                "type": "string",
+                                "const": "blocked"
+                              },
+                              "acquisition_reason": {
+                                "type": "string",
+                                "const": "not_acquired_rights_unverified"
+                              }
+                            },
+                            "required": [
+                              "ack_doc_id",
+                              "notice_no",
+                              "document_name",
+                              "category",
+                              "published_at",
+                              "state",
+                              "authority_id",
+                              "authority_name",
+                              "authority_cui",
+                              "supplier_name",
+                              "supplier_cui",
+                              "previous_publication_number",
+                              "ca_notice_publication_number",
+                              "lifecycle",
+                              "first_seen_at",
+                              "last_seen_at",
+                              "acquisition",
+                              "acquisition_reason"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "next_cursor": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 512
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "notice": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 256,
+                          "pattern": "^[a-z][a-z0-9_]{0,15}:[^\\s\\p{Cc}]+$"
+                        },
+                        "version_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "signals": {
+                          "type": "object",
+                          "properties": {
+                            "has_eforms_documents": {
+                              "type": "boolean"
+                            },
+                            "has_errata": {
+                              "type": "boolean"
+                            },
+                            "has_notice_changes": {
+                              "type": "boolean"
+                            },
+                            "df_documents_present": {
+                              "type": "boolean"
+                            },
+                            "bundle_link_present": {
+                              "type": "boolean"
+                            },
+                            "linked_ack_ids": {
+                              "type": "array",
+                              "items": {
+                                "type": "integer"
+                              }
+                            }
+                          },
+                          "required": [
+                            "has_eforms_documents",
+                            "has_errata",
+                            "has_notice_changes",
+                            "df_documents_present",
+                            "bundle_link_present",
+                            "linked_ack_ids"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "read_context": {
+                          "type": "object",
+                          "properties": {
+                            "as_of": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "coverage": {
+                              "type": "string",
+                              "enum": [
+                                "unsupported",
+                                "unknown",
+                                "partial",
+                                "complete"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "as_of",
+                            "coverage"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "items",
+                        "next_cursor",
+                        "notice",
+                        "version_id",
+                        "signals",
+                        "read_context"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "edge_binding_rejected | scope_required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "notice",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[a-z][a-z0-9_]{0,15}:[^\\s\\p{Cc}]+$"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 512
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          }
+        ],
+        "x-required-scope": "procurement:read"
+      }
+    },
+    "/v1/procurement/coverage": {
+      "get": {
+        "summary": "Report SICAP ingestion and coverage state per source family",
+        "tags": [
+          "procurement"
+        ],
+        "operationId": "get_v1_procurement_coverage",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "families": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "family": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 64
+                              },
+                              "ingestion": {
+                                "type": "string",
+                                "enum": [
+                                  "enabled",
+                                  "disabled",
+                                  "degraded"
+                                ]
+                              },
+                              "coverage": {
+                                "type": "string",
+                                "enum": [
+                                  "unsupported",
+                                  "unknown",
+                                  "partial",
+                                  "complete"
+                                ]
+                              },
+                              "window": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "from": {
+                                        "type": "string",
+                                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                                      },
+                                      "to": {
+                                        "type": "string",
+                                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                                      }
+                                    },
+                                    "required": [
+                                      "from",
+                                      "to"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "last_success_at": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "lag_seconds": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "gaps": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "from": {
+                                      "type": "string",
+                                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                                    },
+                                    "to": {
+                                      "type": "string",
+                                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                                    }
+                                  },
+                                  "required": [
+                                    "from",
+                                    "to"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "family",
+                              "ingestion",
+                              "coverage",
+                              "window",
+                              "last_success_at",
+                              "lag_seconds",
+                              "gaps"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "read_context": {
+                          "type": "object",
+                          "properties": {
+                            "as_of": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "coverage": {
+                              "type": "string",
+                              "enum": [
+                                "unsupported",
+                                "unknown",
+                                "partial",
+                                "complete"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "as_of",
+                            "coverage"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "families",
+                        "read_context"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "edge_binding_rejected | scope_required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "x-required-scope": "procurement:read"
+      }
+    },
     "/v1/spv/messages": {
       "get": {
         "summary": "List SPV inbox messages",
@@ -24776,6 +29880,286 @@
               "additionalProperties": {
                 "type": "string"
               }
+            }
+          },
+          {
+            "name": "DPoP",
+            "in": "header",
+            "required": false,
+            "description": "DPoP proof JWT for this request (RFC 9449); required when Authorization uses the DPoP scheme",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "dpop": []
+          }
+        ],
+        "x-required-scope": "company:read"
+      }
+    },
+    "/v1/stats/ecb": {
+      "get": {
+        "summary": "Get ECB Data Portal series for Romania (datasets BSI, MIR, IRS) by series key and period",
+        "tags": [
+          "stats"
+        ],
+        "operationId": "get_v1_stats_ecb",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "dataset": {
+                          "type": "string",
+                          "enum": [
+                            "BSI",
+                            "MIR",
+                            "IRS"
+                          ]
+                        },
+                        "series": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "key": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "titleComplete": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "unit": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "unitMultiplier": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "frequency": {
+                                "type": "string"
+                              },
+                              "observations": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "period": {
+                                      "type": "string"
+                                    },
+                                    "value": {
+                                      "type": [
+                                        "number",
+                                        "null"
+                                      ]
+                                    },
+                                    "status": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "period",
+                                    "value",
+                                    "status"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "title",
+                              "titleComplete",
+                              "unit",
+                              "unitMultiplier",
+                              "frequency",
+                              "observations"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 50
+                        },
+                        "source": {
+                          "type": "string"
+                        },
+                        "sourceUrl": {
+                          "type": "string"
+                        },
+                        "licence": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "dataset",
+                        "series",
+                        "source",
+                        "sourceUrl",
+                        "licence"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "edge_binding_rejected | scope_required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate_limited",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "upstream_error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "authentication_unavailable | source_unavailable",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "description": "ECB dataset: BSI, MIR or IRS.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "BSI",
+                "MIR",
+                "IRS"
+              ]
+            }
+          },
+          {
+            "name": "key",
+            "in": "query",
+            "description": "Series key without the dataset prefix, e.g. `M.RO.L.L40.CI.0000.RON.N.Z` for IRS. Segment 2 is RO; empty segments are wildcards.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "description": "First period: YYYY, YYYY-Sn, YYYY-Qn, YYYY-MM or YYYY-MM-DD.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "Last period, same form as `from`.",
+            "required": false,
+            "schema": {
+              "type": "string"
             }
           },
           {
