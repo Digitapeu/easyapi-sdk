@@ -1,16 +1,16 @@
 lockVersion: 2.0.0
 id: 71fb6f95-d3be-4d6a-a157-8d95e8c89923
 management:
-  docChecksum: c7b1ddf20d847bb10b6396b1975ef851
+  docChecksum: aa1f8b4abdbd05e9724e80f3b91e0fee
   docVersion: 1.0.0
   speakeasyVersion: 1.800.1
   generationVersion: 2.943.0
-  releaseVersion: 0.4.0
-  configChecksum: ee346dca6aeb75dedb8e131719812560
+  releaseVersion: 0.5.0
+  configChecksum: 4069d031fdc0aa63ef59bbb2e7426c3c
 persistentEdits:
-  generation_id: 965df74f-d644-43d9-abfe-11a85acad6d5
-  pristine_commit_hash: 23781b76e8138a7a0b3deb9a6b93f775ea84dfcf
-  pristine_tree_hash: 00338150d51ccab16eaba57506a98ddfbf222c65
+  generation_id: 37ef9e65-d639-4670-b711-052df63a8a71
+  pristine_commit_hash: 34c47e100a6fd758fec57811ba1d48a086fd7401
+  pristine_tree_hash: fe869a0fb78032e7e67ed927700f6a26b3869d12
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -133,6 +133,10 @@ trackedFiles:
     id: ae7493ad6edb
     last_write_checksum: sha1:28cb60be30fb667ffa3a1f8736ae8ea833649ed2
     pristine_git_object: b4d3515befc0bc4c74b45d385150dbe23ad30298
+  docs/models/operations/change.md:
+    id: 9e00dbea15f8
+    last_write_checksum: sha1:eeb7c81527c707a5df12871f2ac3c2617d48da22
+    pristine_git_object: f1431f5abf11fe12ede9f332b792cb8fc35d2427
   docs/models/operations/charge-vat-category.md:
     id: 9e5eb0a05b84
     last_write_checksum: sha1:19971d15291c4b293194962b8756c766a557f81b
@@ -165,10 +169,22 @@ trackedFiles:
     id: acd9ffac9680
     last_write_checksum: sha1:025a2f61e1f999c73a31c31f924416c17a6c9efe
     pristine_git_object: a4ff161158842ea59b5e41a3ffcc6f7eab3eb5a7
+  docs/models/operations/dataset-response.md:
+    id: 09ab8d5190f1
+    last_write_checksum: sha1:c17d57ec1f2949f36a39626d4351aa1d70c3c3b5
+    pristine_git_object: 59e3ff4f1f50e4b17000b7df7e58bc5fd6fd9ff3
   docs/models/operations/db.md:
     id: f5eec5683b95
     last_write_checksum: sha1:0c10cc3556207339adb6fe6519d334c5c06f1006
     pristine_git_object: 4aaada0a696bc3424c67e57beda532d44d4a02cf
+  docs/models/operations/deadlines-item.md:
+    id: 30feedaf5205
+    last_write_checksum: sha1:83b253dccaaf66f7a8420689aea3bc88394f88f2
+    pristine_git_object: 8c6c56fddb1d4a6355f0138e7f15cfe9d0477dad
+  docs/models/operations/deadlines.md:
+    id: 483a0b18db7e
+    last_write_checksum: sha1:28eff8f95673b649fe87fb236e9d6c619283323b
+    pristine_git_object: 9aa61c658737409b6c4ee52117f71c5b8fc2bee1
   docs/models/operations/delete-v1-connections-id-data.md:
     id: dc50b3e3e0d6
     last_write_checksum: sha1:60c9b2692b0e7744020ce1bb4b68f5e258816b32
@@ -209,6 +225,10 @@ trackedFiles:
     id: d50a5d6e3539
     last_write_checksum: sha1:0f2ec47d5aa5d0eb86c9400c75094586f5df08e3
     pristine_git_object: 72874f6123cc18acc41c3bf0a9ef48e18554c066
+  docs/models/operations/document.md:
+    id: 20633c7fa04e
+    last_write_checksum: sha1:0568b1a5efc9dd908a7574e99575c7ab7586f23a
+    pristine_git_object: cafdffde4a3af4a76482ec6544a064e33b751365
   docs/models/operations/efactura-jobs-get-v1-efactura-jobs-id-request.md:
     id: 3740d0bc1e38
     last_write_checksum: sha1:132ad30c8f1cb18869d50e90eb602678e4e7225f
@@ -249,6 +269,14 @@ trackedFiles:
     id: 7a8e48db2710
     last_write_checksum: sha1:380eeb605a2a02544227f86410d00b2b6a17d01d
     pristine_git_object: f0c2e2695775f4f252eff79d6947a5ffa0d6c867
+  docs/models/operations/family-coverage.md:
+    id: c084eec89ee8
+    last_write_checksum: sha1:90d80608b78cc0061bead4db7ef0ab1aaeb4606d
+    pristine_git_object: e6992b057061acb55a40f4937c2e2c8a4dd8a3b4
+  docs/models/operations/family.md:
+    id: 2aada0093e13
+    last_write_checksum: sha1:21ad09dea9473eb9d2580dc9155c646d6731bb10
+    pristine_git_object: ad8660eaed6dd2caa3e8f428cfe8abae27737b85
   docs/models/operations/finding-ok.md:
     id: deab78aebac0
     last_write_checksum: sha1:e9b2bf2e33bf87282a4217b173d8cd58f9565fac
@@ -269,6 +297,10 @@ trackedFiles:
     id: a583edfec038
     last_write_checksum: sha1:332b18642edb332bbb32653c7685ba03a39a5722
     pristine_git_object: 37b23e736a9c15aa5bd2a5c39dabedb6b4e79821
+  docs/models/operations/gap.md:
+    id: 5fc13c0d1b5e
+    last_write_checksum: sha1:2a68f73b4c2fe37e4e826ed4d1c1fabe063d1b4d
+    pristine_git_object: 8eedb6b7bc8422dc3d04597d031714e9148edbd6
   docs/models/operations/get-v1-bank-accounts-data.md:
     id: 18d900753275
     last_write_checksum: sha1:0eaecd132e3d655c738557e6e779be0d9ba54b7e
@@ -351,8 +383,12 @@ trackedFiles:
     pristine_git_object: 567b0039037c44b8faa7e84bd8e6893b02d5f11c
   docs/models/operations/get-v1-bank-institutions-data.md:
     id: 4a2c7fb0d36e
-    last_write_checksum: sha1:e842538de7469e1d3d05511f5986c1a093f19567
-    pristine_git_object: 2f2b5fe19c620d1fb67f5a6bd3d9f7cdef0c3458
+    last_write_checksum: sha1:beab2c69ba7396702713ef043018137e9f3bd758
+    pristine_git_object: 3d221c1d8e3e8a4bd1e0ea1772e23cf3af44581e
+  docs/models/operations/get-v1-bank-institutions-institution.md:
+    id: 4da60e8be047
+    last_write_checksum: sha1:a3dd0353d0919e076f9ab772766a6f3762b6b2c8
+    pristine_git_object: 13092293e8ebb589650b79b09949845eb5fd940c
   docs/models/operations/get-v1-bank-institutions-response-body.md:
     id: 7498eb10e1e5
     last_write_checksum: sha1:7f94bf2f6035f13796f0750d0ccb3d599cdff374
@@ -1241,14 +1277,54 @@ trackedFiles:
     id: 00092d409dd3
     last_write_checksum: sha1:a8a1a1ef418b4fc9c7336edc9df4c3548c8e2058
     pristine_git_object: 6af88c875a80fa4dbbb0d3e62eaa3f50fe97db52
+  docs/models/operations/get-v1-financial-institutions-data.md:
+    id: a7c9dec047e2
+    last_write_checksum: sha1:9ecfa5b19d2281a82f25bbb382215d0b3a850823
+    pristine_git_object: 5267b5e7d5d93b9f68ae485fa9c21853a46ecdeb
+  docs/models/operations/get-v1-financial-institutions-institution.md:
+    id: 5d679dbfd05a
+    last_write_checksum: sha1:831530cea856703475adf0c92706427efd110e1c
+    pristine_git_object: b9a51ebc52933d508b46b8bc078b64be63253eee
+  docs/models/operations/get-v1-financial-institutions-payment-data.md:
+    id: 58c5f4e07034
+    last_write_checksum: sha1:791f2639bae18aa34e29f078961b7b1f771c3bce
+    pristine_git_object: 85cc9450bdea35da8d789012d2099ea832de5fb5
+  docs/models/operations/get-v1-financial-institutions-payment-institution.md:
+    id: 108f08ce87f6
+    last_write_checksum: sha1:aa28cdd614fca3b678833034c72e3e6ac94dd6bb
+    pristine_git_object: 35432c221a4a599fba08ff1877e17232a6ce6f63
+  docs/models/operations/get-v1-financial-institutions-payment-request.md:
+    id: 5e327e93a36d
+    last_write_checksum: sha1:c03fe6556e53610b4056d8bbf8ca6f730d3847fa
+    pristine_git_object: 1babfc703d0cb16ec6249253c398ab93349ee579
+  docs/models/operations/get-v1-financial-institutions-payment-response-body.md:
+    id: e7828c47c8dd
+    last_write_checksum: sha1:0e7d26d922217d168b2ba0eff4f07b1ef080af87
+    pristine_git_object: 83a038ca4fb4e65a72bc769c3a41edf6c53d04a5
+  docs/models/operations/get-v1-financial-institutions-payment-response.md:
+    id: eb57506359c6
+    last_write_checksum: sha1:f97364cb4d7569732537f176fcb36e0278e95e9e
+    pristine_git_object: 673f69b0f90ba344c49e045609260b1f2350fb37
+  docs/models/operations/get-v1-financial-institutions-request.md:
+    id: ba92458bbace
+    last_write_checksum: sha1:5878902e0cf3b34b15b42fed89d5019af853b06a
+    pristine_git_object: b29369547d00ca0828e3c3fa3be8c3cd29694ac5
+  docs/models/operations/get-v1-financial-institutions-response-body.md:
+    id: 0706a1186c3c
+    last_write_checksum: sha1:e8bca07ab5e367b5070ce472a8cdf9eb3c1774af
+    pristine_git_object: 4699fa5f1e5a40603b33a45e94cbba69f2e5eb32
+  docs/models/operations/get-v1-financial-institutions-response.md:
+    id: 2b4205d552ba
+    last_write_checksum: sha1:011b02064b00a88a94d7df911953d6b7b411ae9c
+    pristine_git_object: 9b155c91f1d252238cd73e6dcd5066b420144414
   docs/models/operations/get-v1-fx-convert-data.md:
     id: 5553fefcdec3
-    last_write_checksum: sha1:fb97e32eb46aeead2cdea9e6fb48ac8aa32b342c
-    pristine_git_object: 296f7dc8de0ec3ea93ae6e2d347b7913ddbcc60b
+    last_write_checksum: sha1:08864edce55a392a663832c386c0a60791d21c28
+    pristine_git_object: 3bb41973f40c42a23fdee6fa7e77658557452f85
   docs/models/operations/get-v1-fx-convert-request.md:
     id: cdb345e91636
-    last_write_checksum: sha1:69d451c6e9cb7ef115bd08e6c3aafbde34988d08
-    pristine_git_object: 02482003ca0c229acafc3214e6566ee4b89d80ce
+    last_write_checksum: sha1:1659903253da0dbfb8a9c215ea1dc9962a052527
+    pristine_git_object: f59a1213b6a37b699a03487656cdab4bf2d639a4
   docs/models/operations/get-v1-fx-convert-response-body.md:
     id: 751418e14844
     last_write_checksum: sha1:614f75eb128a2f23ef5318e80e4db5f690ca5532
@@ -1263,8 +1339,12 @@ trackedFiles:
     pristine_git_object: 69d00f257ac73acfbb574da50244b2c670b0bc76
   docs/models/operations/get-v1-fx-rates-data.md:
     id: ea96dbb0fbb3
-    last_write_checksum: sha1:d8ef12c75e58375f793d6d258fa963dce8729183
-    pristine_git_object: 38f4fb0e20a567992ac52dafbaf10712ba569e62
+    last_write_checksum: sha1:4aff2a4dde28f737de76242a3544e6695b51f9ee
+    pristine_git_object: 609f2fdf499283441a805520b85af2e36f363647
+  docs/models/operations/get-v1-fx-rates-request.md:
+    id: "363138571924"
+    last_write_checksum: sha1:b1f1dcd69b1e450ee46e46ab54678ab9d071c070
+    pristine_git_object: 7153458a71efd4c83c96a9d2d9ff5102f34947fd
   docs/models/operations/get-v1-fx-rates-response-body.md:
     id: 30dc5c4fde6e
     last_write_checksum: sha1:23ef15315bf0e222fe937e55e5a4b73eac588057
@@ -1273,6 +1353,22 @@ trackedFiles:
     id: 6046a5dc16a2
     last_write_checksum: sha1:96d2811f1ce8cfc92fd9e22adfb460e838129d61
     pristine_git_object: 2acc2c8a37efbd051665405b5e91712f2881e472
+  docs/models/operations/get-v1-fx-rates-series-data.md:
+    id: 48652a5994a8
+    last_write_checksum: sha1:b534e6bbbcd4e2701c998e3b91e76a0ab6ebe071
+    pristine_git_object: dbe79e83d276c6bee6ff79b08b58e2bc1e77187d
+  docs/models/operations/get-v1-fx-rates-series-request.md:
+    id: 93cd0780c142
+    last_write_checksum: sha1:7250d9ff629a1b008a7132f338b3bc0765bd1c83
+    pristine_git_object: 3bf55dc5711de6af2688b98af737b84d55ab8756
+  docs/models/operations/get-v1-fx-rates-series-response-body.md:
+    id: c8a1eb04cdf3
+    last_write_checksum: sha1:5f41dd71c941c1f6221015f39cf15f2006fcc32f
+    pristine_git_object: a9186ffbfc07be509a792a637ab82980c4f86014
+  docs/models/operations/get-v1-fx-rates-series-response.md:
+    id: bfaff74ac397
+    last_write_checksum: sha1:6051ec80eaa27a978b9f639fed58e5f661763d49
+    pristine_git_object: dbf1ba41c4dfc00bab86e7949fdac73fd02d8b3c
   docs/models/operations/get-v1-fx-rates-source.md:
     id: a29be92953a9
     last_write_checksum: sha1:b9885a9be05aa0cf603109598b1b5877c008b066
@@ -1925,34 +2021,6 @@ trackedFiles:
     id: de028ffd0e5d
     last_write_checksum: sha1:631022b25fe23527aa3a836db287296a8ae4ce70
     pristine_git_object: e0406e16283bedc390986042abdc333d577ed377
-  docs/models/operations/get-v1-procurement-company-cui-tenders-contract.md:
-    id: 6855a8686414
-    last_write_checksum: sha1:8c8840ec9eac075e98a38081f87d60ecf108e85a
-    pristine_git_object: 1b1c4ac45667a86fd3adf23d18be62e9b9b50d77
-  docs/models/operations/get-v1-procurement-company-cui-tenders-data.md:
-    id: c74cfe1a418a
-    last_write_checksum: sha1:a6314c956e1c764569b05e6a6933730128b19501
-    pristine_git_object: f1ae5c74d969ce6d8a43e0eff39529e8077f199e
-  docs/models/operations/get-v1-procurement-company-cui-tenders-request.md:
-    id: 8b9e7740673d
-    last_write_checksum: sha1:21b718cdf6c3f4dbd1f8ffa873fa3ee370473dff
-    pristine_git_object: ad8c5eedfc0e49eb78044df9b8dd296ff26b31e2
-  docs/models/operations/get-v1-procurement-company-cui-tenders-response-body.md:
-    id: 960e4d7f9c4b
-    last_write_checksum: sha1:d2e60f0cb0a4934eca7ff1f8f0323da2e0cc4c9f
-    pristine_git_object: 457fa49d6bd10f290055e17d1a576a1be9018ce5
-  docs/models/operations/get-v1-procurement-company-cui-tenders-response.md:
-    id: aeaab448beea
-    last_write_checksum: sha1:467d1873bf1fe2263604339b9450162f7132f451
-    pristine_git_object: 1a555012fdbabec24d123e9b8582e01345047c9f
-  docs/models/operations/get-v1-procurement-company-cui-tenders-role.md:
-    id: b4198211259d
-    last_write_checksum: sha1:01d6992d59ac610b6606eefe534bd9c198289800
-    pristine_git_object: 7e5a8308270c682f7cbaab2afdadbe5e3348906b
-  docs/models/operations/get-v1-procurement-company-cui-tenders-summary.md:
-    id: e2d3ff59ce02
-    last_write_checksum: sha1:2bd83e7551a1bf93eafad724c6bbe4973ee964b1
-    pristine_git_object: 36f1df87234ac30813156717b05b23f6d8c59c4f
   docs/models/operations/get-v1-procurement-contracts-number-data.md:
     id: cd151de2e65b
     last_write_checksum: sha1:8d5b9e7a18f7b4ff1df429f68b27dd2a74f2494c
@@ -1969,6 +2037,26 @@ trackedFiles:
     id: 91abaf4b6184
     last_write_checksum: sha1:d4cd81402251b8b2a4c5698a9972e58264f962b5
     pristine_git_object: 3f498c9bd09ed50f30dfe7161ca3e94d7f0312c2
+  docs/models/operations/get-v1-procurement-coverage-data.md:
+    id: 77bef1dcb287
+    last_write_checksum: sha1:5194a0f935f9431dab92eb82f43dda93d077dc5c
+    pristine_git_object: 5eb1314f97175d2bf37758863aeaaa3a1d64a00c
+  docs/models/operations/get-v1-procurement-coverage-read-context-coverage.md:
+    id: e3cb5cb099b4
+    last_write_checksum: sha1:a8f43da2563cefcb2e12c16fcd8f256f514ebc6c
+    pristine_git_object: 70dc70010f697d68c67f3b11fc75e6abe808bf51
+  docs/models/operations/get-v1-procurement-coverage-read-context.md:
+    id: 88883c8d2ae6
+    last_write_checksum: sha1:c8e4fcd3655e2541b6bf704c0357b9a4f298930e
+    pristine_git_object: d031eb9ddbf6328ee2cd7b5eb68d33d20d77bee0
+  docs/models/operations/get-v1-procurement-coverage-response-body.md:
+    id: 3842e0443d95
+    last_write_checksum: sha1:28bf6ef7d45758103c148f3621f3f8b242f5a3fb
+    pristine_git_object: c0ad7983bf6a1eb150f68f81d8c0509d6653d4e5
+  docs/models/operations/get-v1-procurement-coverage-response.md:
+    id: 598025e440f2
+    last_write_checksum: sha1:f77f8f67582034ff6666ac75572a3320077cf68f
+    pristine_git_object: 3e15b02087a27c959ccfe8a66237ed1d2a21ec8e
   docs/models/operations/get-v1-procurement-cpv-cpv-analysis-data.md:
     id: 4a80b543450f
     last_write_checksum: sha1:1b0dab98fc9409debab7ed544145cec709b4069e
@@ -2009,6 +2097,206 @@ trackedFiles:
     id: eef266f11c27
     last_write_checksum: sha1:d14be47440ab535257c8f4e0d8bfa15337cb10c1
     pristine_git_object: cc44849076c35ed0a9a7548f90063c350096c199
+  docs/models/operations/get-v1-procurement-cpv-cpv-top-authorities-data.md:
+    id: c13856c6ea37
+    last_write_checksum: sha1:4550b9d06891b9f32d411eac61791608a61d459d
+    pristine_git_object: 81cc80a9721d9fc3e7e7dcbb718ed6b908002c20
+  docs/models/operations/get-v1-procurement-cpv-cpv-top-authorities-request.md:
+    id: 0d8be8676f0e
+    last_write_checksum: sha1:8e7d65df8a4967d2fe2eefb212c81ad436ba1382
+    pristine_git_object: a682f9bbe02d97e928535ebee1649e8c1768ef39
+  docs/models/operations/get-v1-procurement-cpv-cpv-top-authorities-response-body.md:
+    id: 3d9bad634d9c
+    last_write_checksum: sha1:8c55c492985f7cb64a4c6081399cf3323a8ce437
+    pristine_git_object: 92a28ce20a8b0b9de0fe5fe282d870a6fd094756
+  docs/models/operations/get-v1-procurement-cpv-cpv-top-authorities-response.md:
+    id: 236a99b39658
+    last_write_checksum: sha1:400e7a74346dae67630a1172337e78346b2b16ba
+    pristine_git_object: 9824fe7489802e1854b850a347e6231dcfcc713d
+  docs/models/operations/get-v1-procurement-cpv-cpv-top-authorities-row.md:
+    id: e6dce0234057
+    last_write_checksum: sha1:4d758e4658dcdc4fa8dd1582a2912541dfc8397d
+    pristine_git_object: 108d52eb0ff3d7f2da70dc31d10c5fc58322ad06
+  docs/models/operations/get-v1-procurement-cpv-cpv-top-suppliers-data.md:
+    id: f4103db67b61
+    last_write_checksum: sha1:03d6e5234dcbe8b5ed5fae19b0179f77adf8b9ce
+    pristine_git_object: 13ebe8193bfea42d9a6e54511c1d2685ddc54f56
+  docs/models/operations/get-v1-procurement-cpv-cpv-top-suppliers-request.md:
+    id: 762f283ddfcc
+    last_write_checksum: sha1:c12db7ea4d76b48c44c72707bb2a834effc31d4b
+    pristine_git_object: 3ccea92fd5ee8cf01577ea24af891f725469fc61
+  docs/models/operations/get-v1-procurement-cpv-cpv-top-suppliers-response-body.md:
+    id: c9666e42fd93
+    last_write_checksum: sha1:67c5e144b22c8e733dc06048a7419f720a20e131
+    pristine_git_object: 13997b21b49d926075f5851309c037b6bcf179b2
+  docs/models/operations/get-v1-procurement-cpv-cpv-top-suppliers-response.md:
+    id: 21673fcf0b5e
+    last_write_checksum: sha1:8a4f59d4198c96a7b49ee83e640ae7dd613a9b60
+    pristine_git_object: c0d52e79577eb047fb4d880d7f4ce56487e0c285
+  docs/models/operations/get-v1-procurement-cpv-cpv-top-suppliers-row.md:
+    id: 748613d7ba75
+    last_write_checksum: sha1:31f4e28bd4c076bbf95346796a1b3238bd08c18a
+    pristine_git_object: e6f42966ef1298f5722165076e3831009c6dd512
+  docs/models/operations/get-v1-procurement-supplier-issues-ack-doc-id-data.md:
+    id: e84a97502ebc
+    last_write_checksum: sha1:0c24c08d3b977fd89f0cca69e9c111de8384d1ab
+    pristine_git_object: ada6e6168ae132b4f535f40ddab27ac7c62b68db
+  docs/models/operations/get-v1-procurement-supplier-issues-ack-doc-id-request.md:
+    id: 5fbe82744a6a
+    last_write_checksum: sha1:f8ab89457c91d6e0c3f1334c41309977a3c63ca0
+    pristine_git_object: 03964617675c1996ea6a37d7cb671bd9c6753a46
+  docs/models/operations/get-v1-procurement-supplier-issues-ack-doc-id-response-body.md:
+    id: 26e6c31bd7fa
+    last_write_checksum: sha1:f943e4a2a4d412dc208147e625192b52970dc00d
+    pristine_git_object: 38af8a540ebc6373e01811f0262e785cc47d702e
+  docs/models/operations/get-v1-procurement-supplier-issues-ack-doc-id-response.md:
+    id: cd37dc1d93ad
+    last_write_checksum: sha1:13bb5970f611b39b9db80b510ed636b299878108
+    pristine_git_object: 7cb9e0a9a3bb014e23d14ba254fc88cec4b2c9a8
+  docs/models/operations/get-v1-procurement-tenders-contract-type.md:
+    id: 9836bf04d2ec
+    last_write_checksum: sha1:663ddd7c73e10b68541fec8eaf33355eab72b913
+    pristine_git_object: bce427cacb6d1fca609bf0b6072218dadf861f07
+  docs/models/operations/get-v1-procurement-tenders-coverage.md:
+    id: e4141aec62b5
+    last_write_checksum: sha1:d3444d1472f220884a555367692c6ba94853fee4
+    pristine_git_object: e218aea3eee70642a54e27e4aff7766d23ebc6bf
+  docs/models/operations/get-v1-procurement-tenders-data.md:
+    id: c39dc8ea5834
+    last_write_checksum: sha1:4dd7cdf138053abccb9f140e564e954f3e02571d
+    pristine_git_object: 743e8e8d4485f8030cb6c13ef614774fc12d9987
+  docs/models/operations/get-v1-procurement-tenders-item.md:
+    id: 5fafcb8cad61
+    last_write_checksum: sha1:6088f21e994ea396866601e0de56977745847d61
+    pristine_git_object: 92633469b8fc7a4c4f36264d0fe3b770535bc8e4
+  docs/models/operations/get-v1-procurement-tenders-notice-contract-type.md:
+    id: 1404d128d6b0
+    last_write_checksum: sha1:3214c071af45e76f1c5732ddc8887d734f0736e2
+    pristine_git_object: a8dbd6ad9692ec30bc5da125585389814864f311
+  docs/models/operations/get-v1-procurement-tenders-notice-coverage.md:
+    id: a427caef6847
+    last_write_checksum: sha1:f312458712b779c9c6e34eb45fee5843431c7a13
+    pristine_git_object: b649ea37687b667f59907304f6c559f9b8148511
+  docs/models/operations/get-v1-procurement-tenders-notice-data.md:
+    id: ee4365e15344
+    last_write_checksum: sha1:58c11007971a259de294f2e609a81a70c1a1e8b5
+    pristine_git_object: 509ab470599a35f896ea8dc6fe207ff3afd2577f
+  docs/models/operations/get-v1-procurement-tenders-notice-documents-coverage.md:
+    id: 22748955d51c
+    last_write_checksum: sha1:24d115b3ad3f0aa18d42637b01264f59710a741e
+    pristine_git_object: de795493b4157b59c53f0cdae4c122f3f2049132
+  docs/models/operations/get-v1-procurement-tenders-notice-documents-data.md:
+    id: cbe9f65697ab
+    last_write_checksum: sha1:a33f944abe8bdd9ebb7f8deeaad09018c7faae28
+    pristine_git_object: a850ecea5dc1c7e34b3f29a4277214ddce4e24f7
+  docs/models/operations/get-v1-procurement-tenders-notice-documents-item.md:
+    id: 9e33602a6210
+    last_write_checksum: sha1:b9034a37f0fca8a00a3bbd2ac711e7d00064a5b0
+    pristine_git_object: 29da718704db02af9b0c548ed0c925a8dda75dff
+  docs/models/operations/get-v1-procurement-tenders-notice-documents-read-context.md:
+    id: c3a6cf201155
+    last_write_checksum: sha1:b81362478e5b26daa84c4c4563465af070d1b18d
+    pristine_git_object: 372eb4216a2848eb99248335b2f274fa5481f81c
+  docs/models/operations/get-v1-procurement-tenders-notice-documents-request.md:
+    id: 85d0204b95a6
+    last_write_checksum: sha1:fed781efd7309e0a0d0f4e7b7e12456024f72ad2
+    pristine_git_object: b8c9869c0fd6afd0a7aa1d900f5b9f911cb4e652
+  docs/models/operations/get-v1-procurement-tenders-notice-documents-response-body.md:
+    id: 6af2c6560fe2
+    last_write_checksum: sha1:63999e6be0262eb98a7d9f1899b7ab94c18132ac
+    pristine_git_object: cf7803eff3af1a67fa6141e21e72b72feecc8e78
+  docs/models/operations/get-v1-procurement-tenders-notice-documents-response.md:
+    id: 110b82aca178
+    last_write_checksum: sha1:b67f23cd177edc57528fd97b1a3eb58ed6f50c92
+    pristine_git_object: 9d9a31409337ee114a7415c64b50e82c36961727
+  docs/models/operations/get-v1-procurement-tenders-notice-documents-state.md:
+    id: cb4b7916ff71
+    last_write_checksum: sha1:17d32c3043d1f2d09585cd6063f884e0c5572176
+    pristine_git_object: b79621ebdb2eb551a38f53a41afc48432260410a
+  docs/models/operations/get-v1-procurement-tenders-notice-kind.md:
+    id: 59eda4287eb7
+    last_write_checksum: sha1:e1dae4223fdfb8e43d87738f2295b46ce40129f4
+    pristine_git_object: 613c04f4747f6eed4a590972f7f10a7c94cddf99
+  docs/models/operations/get-v1-procurement-tenders-notice-procedure-type.md:
+    id: 080db9151a6d
+    last_write_checksum: sha1:08ef5fe697227d6de6ac56bb5296aef13ccd90bc
+    pristine_git_object: 6fed16deaf7749efa5c31c3432a71f40107a1b99
+  docs/models/operations/get-v1-procurement-tenders-notice-read-context.md:
+    id: 656ef4e75a53
+    last_write_checksum: sha1:5fa48c010fb2d97af5c27bb872444079d8bded4d
+    pristine_git_object: 8185a6ce2199cb123d4a915f6c6a0a66d58b7594
+  docs/models/operations/get-v1-procurement-tenders-notice-request.md:
+    id: 876027987f3b
+    last_write_checksum: sha1:b752dc785faf75dd0892e5203ff04666125e373f
+    pristine_git_object: 68c5d0a7e00ee12df91d7f0e1b7cf4c4606361fc
+  docs/models/operations/get-v1-procurement-tenders-notice-response-body.md:
+    id: 88768914db5e
+    last_write_checksum: sha1:6d8011789f075866ff3da647076e3351e977139e
+    pristine_git_object: 04a2a7b40230c178c9b374c8d86879a58295e57b
+  docs/models/operations/get-v1-procurement-tenders-notice-response.md:
+    id: 547d9f00b8a2
+    last_write_checksum: sha1:75f254329b9a09a70690cc89ebb6b631d7a6c78a
+    pristine_git_object: 1e246a2bdb97a00ce9735b01cc846e54e5b57210
+  docs/models/operations/get-v1-procurement-tenders-notice-status.md:
+    id: 21769f11d14d
+    last_write_checksum: sha1:efeee5317a10d37731b6a2c9b2938a4f07be9823
+    pristine_git_object: 4d3532536c3890db97428fdda98c186e1d3db4d0
+  docs/models/operations/get-v1-procurement-tenders-procedure-type.md:
+    id: a6a1f7c89ee9
+    last_write_checksum: sha1:c313df34892d1e32145419a1901fe6d01eb366fb
+    pristine_git_object: ce0646da93e118516284b7e8a212f606245dbdb2
+  docs/models/operations/get-v1-procurement-tenders-read-context.md:
+    id: be3fc3a23478
+    last_write_checksum: sha1:e25bf57fcb9f341f1432893cc93269347b1b0c22
+    pristine_git_object: 54afa1f28fced2d38786c35869de0de7dbad193b
+  docs/models/operations/get-v1-procurement-tenders-request.md:
+    id: 75b555349dff
+    last_write_checksum: sha1:00c6f194474e1b80fa0de36cc587b28b4717160e
+    pristine_git_object: 960ac5ae97ef4a71ceb934ecb0b4d097939be854
+  docs/models/operations/get-v1-procurement-tenders-response-body.md:
+    id: fd4901e7daee
+    last_write_checksum: sha1:7055ba5c4baba557c50b19c5c16403c6c47d2e65
+    pristine_git_object: 2e6c5ed2004c4dc44e2b307ff41a960d9a5657da
+  docs/models/operations/get-v1-procurement-tenders-response.md:
+    id: 519df217b77f
+    last_write_checksum: sha1:99d26d0cd43cf64957d86536001a5370536d276c
+    pristine_git_object: 2b32a9b79dee9408b007013bf30f118f839e85be
+  docs/models/operations/get-v1-procurement-tenders-status.md:
+    id: 2e5298887f27
+    last_write_checksum: sha1:416f32820a416c1c84b3ec4c6ce01a515daf6785
+    pristine_git_object: 1c328158e6ca565458d3b27249998dabf7035906
+  docs/models/operations/get-v1-rates-money-market-data.md:
+    id: 9677f4777663
+    last_write_checksum: sha1:9ebe252e1d615f6a7905dbd5a4ad3c88a84af03c
+    pristine_git_object: 4c2f841556efaf3a3592f43efc1b2478ff700658
+  docs/models/operations/get-v1-rates-money-market-request.md:
+    id: 5db58d7ed648
+    last_write_checksum: sha1:cb3947b060501990fe617887c9ec6510664be7d9
+    pristine_git_object: b6d71b288bcf379b36b11488d12443821dbf376e
+  docs/models/operations/get-v1-rates-money-market-response-body.md:
+    id: fd45c4f2d4f6
+    last_write_checksum: sha1:1aee3d95700219cb7de38c241fb2fe5ac45a16f8
+    pristine_git_object: c3346e011c76878fe5a06e9898a6af63cef2d88b
+  docs/models/operations/get-v1-rates-money-market-response.md:
+    id: fb84d4bfc36e
+    last_write_checksum: sha1:7a820f56ee7c73725f02d6e7dadb4704642bb3aa
+    pristine_git_object: abb5334417220efe1893e157037968b65ddd30ec
+  docs/models/operations/get-v1-rates-policy-data.md:
+    id: 2a364a060c49
+    last_write_checksum: sha1:b4a60d96aabf69f8e2ea7ae7ff846133db5377ae
+    pristine_git_object: 1f91f804b22b0fc8c8deb6d274029dc1fc3e688c
+  docs/models/operations/get-v1-rates-policy-request.md:
+    id: 210e8c91638a
+    last_write_checksum: sha1:6fa8fbc266f75409da4507a25b92c62837109615
+    pristine_git_object: ae08a00f01d6ad496ce5fa223b77269047061820
+  docs/models/operations/get-v1-rates-policy-response-body.md:
+    id: 11d82c52ea14
+    last_write_checksum: sha1:43b6b5ffd4042744872c157d566c1eb1fba8ad74
+    pristine_git_object: 8a9a501190837910266b6a6c7ce4647bcee79f6c
+  docs/models/operations/get-v1-rates-policy-response.md:
+    id: 76330ca8069a
+    last_write_checksum: sha1:e60274d3613328128fe32448c393b95440bdac48
+    pristine_git_object: 26e01ae8496eae50550ad955fb3a5d0696b56e11
   docs/models/operations/get-v1-reges-employees-data.md:
     id: 817a82064a0f
     last_write_checksum: sha1:f261fd23dacde850c017154c9ee32f866840e26e
@@ -2109,6 +2397,26 @@ trackedFiles:
     id: 9df55781a62d
     last_write_checksum: sha1:293a6fa551d9f6e30d9a824a345ea1ce03e0112c
     pristine_git_object: f84debee5d052dad3fd3f406f967d8e720b06338
+  docs/models/operations/get-v1-stats-ecb-data.md:
+    id: 7721984fe7ef
+    last_write_checksum: sha1:5fd8e89212e5b9def1040b5d433833ff0a5ba988
+    pristine_git_object: f868979f5b6cf8e87fdca1f78cd169f717ccb75a
+  docs/models/operations/get-v1-stats-ecb-observation.md:
+    id: 1ca1f145abce
+    last_write_checksum: sha1:72942a2ee5400f44b239d9a2de38789be4aefb3f
+    pristine_git_object: 4c8c7c0cf3c370b8d0faca632dc0d44326a7ee3f
+  docs/models/operations/get-v1-stats-ecb-request.md:
+    id: 6a9dcde979be
+    last_write_checksum: sha1:462b35c0404d765cb03c42e7438841e91aaf6d33
+    pristine_git_object: 5252bcb91b93aa3d45803cbf15d2ec1eea4195fb
+  docs/models/operations/get-v1-stats-ecb-response-body.md:
+    id: 2680c6d5b882
+    last_write_checksum: sha1:eabc9a6acb8bb96025669ac38989bd7efcffdd67
+    pristine_git_object: eb4f01e9b73fc2ae64782732dd7949fa74173c74
+  docs/models/operations/get-v1-stats-ecb-response.md:
+    id: efc5ab402573
+    last_write_checksum: sha1:a652efbbb187165d9e23944491f198153bfb187e
+    pristine_git_object: b3a8a7e89f3fcd77af42619f09dd7a7b67a529f5
   docs/models/operations/get-v1-stats-matrix-data.md:
     id: 6d310412fd80
     last_write_checksum: sha1:220bf21719555eff55e1ce3a1dd61cfa00e48172
@@ -2141,6 +2449,10 @@ trackedFiles:
     id: c9d63aae9103
     last_write_checksum: sha1:c8e0546d74aa1b8ec9135d1cedfd130fd76be0d1
     pristine_git_object: 6b8a88428a677770c17ffc775e1621c6414f6c44
+  docs/models/operations/head.md:
+    id: 98aa9f36f30a
+    last_write_checksum: sha1:be66af98cbdbf78fd51046441ebf7ee2fe3add2b
+    pristine_git_object: c1c6352080b570a291715ec545e736a8cf4eca46
   docs/models/operations/iban.md:
     id: cd6041cc7da1
     last_write_checksum: sha1:dbc54ed9e79945f18cc04d653f75dc9e492cb576
@@ -2149,10 +2461,10 @@ trackedFiles:
     id: c5fad3f54823
     last_write_checksum: sha1:f2f596c44793e0bf3491dbdee9e671554b94c009
     pristine_git_object: 31289dcfa9cf184c686be980dd3434e1531f58f0
-  docs/models/operations/institution.md:
-    id: 0480a66a4e59
-    last_write_checksum: sha1:d110411ddfd9f599ec345a7b0b1d04710e74daf5
-    pristine_git_object: 0b01b47ae32275c6106fc06b2551ba10b70d21bb
+  docs/models/operations/ingestion.md:
+    id: 71271e430c8b
+    last_write_checksum: sha1:e9ea5a0fdf5426ffeb391b521387ef2bb9d33ce9
+    pristine_git_object: cea64038bcdc3271d3aa3f9d592fe94392bb6efe
   docs/models/operations/invoice.md:
     id: c47ecbe5fa8c
     last_write_checksum: sha1:7442f2e1207964d54f6a16ff9e2eb45d5f9e3dba
@@ -2185,6 +2497,10 @@ trackedFiles:
     id: 97d20628477c
     last_write_checksum: sha1:f041fe93f160a52e90dc1db7510640a15718f5be
     pristine_git_object: e6d2960167ac1914f5b7fc74d12cdbb33c11c8a7
+  docs/models/operations/lifecycle.md:
+    id: 6676dad417c4
+    last_write_checksum: sha1:8edba2371ddfd22916838f157f14ea51b2a754a3
+    pristine_git_object: 54b64798921316bf7173d037da0e8be88ca84e37
   docs/models/operations/limits.md:
     id: 105131dd9257
     last_write_checksum: sha1:e12c234e9668c88c6d5ccc5e2de48bb4c80e85cb
@@ -2221,6 +2537,14 @@ trackedFiles:
     id: b10d7cacd9fc
     last_write_checksum: sha1:d27256eb7e3ad1112d090d8626f761e74aa028bd
     pristine_git_object: 653c7803cd88dcd0f7e19df53ed416805a5f3d17
+  docs/models/operations/month.md:
+    id: 930c8d2c630c
+    last_write_checksum: sha1:f4bbcc13c3030082ab06380e9a2676109b1436d2
+    pristine_git_object: 379547e531e8bbd1bdbe6febf38b17b7cbc03ba5
+  docs/models/operations/notice-state.md:
+    id: c4b6f83ad63d
+    last_write_checksum: sha1:0d35687e6127bdb795b89b2503973f8541443507
+    pristine_git_object: efeea29a7173fc52204d254135cac1ccade2a59f
   docs/models/operations/online-enum.md:
     id: 8fb23881bb79
     last_write_checksum: sha1:696ecbaa22caa25c1eb84378e44b1e3a0a8e943c
@@ -2265,6 +2589,10 @@ trackedFiles:
     id: b6128a51575f
     last_write_checksum: sha1:ad4953bf43267e88f11ad1acb411a0fe5ba336de
     pristine_git_object: b374fc723c99b8edb0133d61e7061aee5faea131
+  docs/models/operations/parent.md:
+    id: 0d67383de573
+    last_write_checksum: sha1:2b1b533be0a1a66264deca1d6a2231a5d37daf26
+    pristine_git_object: b95ecc6f04aaea2ac328eccc188341547af3e0c8
   docs/models/operations/patch-v1-etransport-declarations-uit-data.md:
     id: b54397565444
     last_write_checksum: sha1:69bd247c1550e3743ed54e63f9330e687784f5b1
@@ -2293,6 +2621,10 @@ trackedFiles:
     id: ee48e5b59987
     last_write_checksum: sha1:9263c9924f3b2e43e96e12529e2c4c9829f99529
     pristine_git_object: 69264eb2bdda836b48b858453e8e74badceb0991
+  docs/models/operations/point.md:
+    id: 898e2a64e2af
+    last_write_checksum: sha1:6903b664ac831480bbcb6516c96c4c2d350571c2
+    pristine_git_object: c3301fb71810108736c107c5a0dc076ea4d6e118
   docs/models/operations/post-v1-company-batch-address.md:
     id: 2ddf3537e032
     last_write_checksum: sha1:bff25af5ec26672dc7c7ee4a1e93f3e3e1b424ed
@@ -2873,10 +3205,18 @@ trackedFiles:
     id: dd8b4beee2b4
     last_write_checksum: sha1:c1027aabbc94c112f2fac5f91b0a7d3fb90d81b3
     pristine_git_object: 4091ee8ab2b8243b3617e2713055b1cf8001f2fd
+  docs/models/operations/presence-response.md:
+    id: 454eba2e0f09
+    last_write_checksum: sha1:e373cb4c1f9ceca8a3c680074c8b0e99d7261ef3
+    pristine_git_object: 71c150255c18cbf9aee9b31375b6aaf8b0d43215
   docs/models/operations/query-param-court.md:
     id: 5fcb0fc6dd8f
     last_write_checksum: sha1:b6cbd598a44b978c076b831290223d43980f274c
     pristine_git_object: 54db80cf01360dbc1b13096fb6976691ffb99fd9
+  docs/models/operations/query-param-dataset.md:
+    id: fb8cced6ace6
+    last_write_checksum: sha1:12ede924cfcdb377f53714ef862f3d1e8d4eaeed
+    pristine_git_object: f57a3af0c354e481d2fd29acfe65a4bcad6a09b7
   docs/models/operations/query-param-list.md:
     id: 6523de134359
     last_write_checksum: sha1:90703f61e396627c1b91ce11327891d01ca8b7fa
@@ -2885,6 +3225,14 @@ trackedFiles:
     id: 930450e9b45d
     last_write_checksum: sha1:044b9d22e2c1fa14e6e127f164d380b25f0aaf22
     pristine_git_object: 225270f4b5744d64b902b8d594aceeba2916961e
+  docs/models/operations/query-param-presence.md:
+    id: 724df1c60b2c
+    last_write_checksum: sha1:fc73ef4e7e224972f528eeff674442f6b86ffd4b
+    pristine_git_object: 578ecc7be600b2b71933caa69c3a31f07e6c0d1e
+  docs/models/operations/query-param-type.md:
+    id: b5e4855fd244
+    last_write_checksum: sha1:26b57ad43dc1d58ecee26dc9257a7ea3b81e3e00
+    pristine_git_object: c4ed30d1af21d3bf23ae22c881ccb68b242681ff
   docs/models/operations/rate.md:
     id: ed0a0fa3488e
     last_write_checksum: sha1:aa160f9604be49346957f7fd0b2983e81f9a60c1
@@ -2901,6 +3249,14 @@ trackedFiles:
     id: 98c2fd6409a4
     last_write_checksum: sha1:cccff6ade9d936c2acc09cc9142f41ed41291ff2
     pristine_git_object: 34b5c2891a61b0a52de6468101684aeb9028d424
+  docs/models/operations/section.md:
+    id: 23d113f4f75b
+    last_write_checksum: sha1:dcff5b15a26e1496ab83be94fabd318df199fd16
+    pristine_git_object: 786467b0cd54fcd2cf040ae9963d14a8182f5aec
+  docs/models/operations/sections.md:
+    id: 0fe288dc7af1
+    last_write_checksum: sha1:0c0568345990e77643e1edacfdf9e12e15f333fd
+    pristine_git_object: cdcc0f7aa9972f49c7ec7729d735e1ac6c3bf3d4
   docs/models/operations/seller-address.md:
     id: 6d395dea6810
     last_write_checksum: sha1:9e242092351c7626f683df0baee90f6fdd736a7b
@@ -2913,6 +3269,10 @@ trackedFiles:
     id: 7cc7f7d9c1b2
     last_write_checksum: sha1:6f7de85f059b0f5dea48dc90b7fe4b61b44bf898
     pristine_git_object: 2e6833f177b66bad994b3da07023801b47cf2ff5
+  docs/models/operations/series.md:
+    id: 36e19598426e
+    last_write_checksum: sha1:06a18ea304bda327592286053802af017671ccad
+    pristine_git_object: cd3d73ed017296856783604c3cc71d6c9bad1ab5
   docs/models/operations/session.md:
     id: 5296837e048e
     last_write_checksum: sha1:f1f09fe18c9e09a6e5188c529c885919c3ba9ca9
@@ -2933,6 +3293,10 @@ trackedFiles:
     id: e4ce4cb5e948
     last_write_checksum: sha1:0eee764518ae679b5103c7d44885ee0bd5cd65e0
     pristine_git_object: 6166373a3f69d9600aa7134452482b22f5112c6b
+  docs/models/operations/signals.md:
+    id: 863a439ff690
+    last_write_checksum: sha1:622f9569464e99cbdfcd9987482f7a9ab51ce936
+    pristine_git_object: 65c2589bd19e2e24c1a38a3f0a38edbbebf8ea13
   docs/models/operations/tier.md:
     id: f05b5197ece5
     last_write_checksum: sha1:77d5f440cf2d3efaa267ed5442de1077b7b7814c
@@ -2945,6 +3309,10 @@ trackedFiles:
     id: e38e8514f367
     last_write_checksum: sha1:4b4637061dd8322cf571192be81be95f8bb0ee57
     pristine_git_object: bf607cf233d472e150678422cf20169f13765b1a
+  docs/models/operations/type-response.md:
+    id: ea8be0547a3f
+    last_write_checksum: sha1:ff5040ae0d567e9a37c6abba914128734e139031
+    pristine_git_object: 186aa0d1337c30d0ccb1cbca826c4e5008d5584f
   docs/models/operations/ubl.md:
     id: b9be4a21455b
     last_write_checksum: sha1:3366f5b046362a5618aace421d8484576d0d9b93
@@ -2973,10 +3341,22 @@ trackedFiles:
     id: 92d59d7b10c5
     last_write_checksum: sha1:2df517efc64be882678630fd4c8023d732a69874
     pristine_git_object: e2d352213ee2bb24b636c6162b61e6eec2203ec9
+  docs/models/operations/versions-item.md:
+    id: 77a3728c5211
+    last_write_checksum: sha1:6a86b0ebb3080b50ce60f3d9c86d862354f8971b
+    pristine_git_object: a9f8842e97cacb023d0f7a7c45760b3ac1b1d7b1
+  docs/models/operations/versions.md:
+    id: 355b3d966db0
+    last_write_checksum: sha1:890534501540f84d518af01abc80044354da7791
+    pristine_git_object: 5dcdb45b0bb28913a2ddcd279fceeecc236146b1
   docs/models/operations/votes.md:
     id: 9732a4b5a721
     last_write_checksum: sha1:80fc08acb5817b2e8fbbca921948d13daa15a80a
     pristine_git_object: 96d881e6f62fefa29900b975a7ab94ce13d007e1
+  docs/models/operations/window.md:
+    id: 22a97bd1759f
+    last_write_checksum: sha1:e120c57e0f2a16ac332829cf1c65c98d04b2c368
+    pristine_git_object: a84b7a556ed8b8c6862e4414dd9ea581c1973026
   docs/models/operations/year.md:
     id: 4e6a379dbf3d
     last_write_checksum: sha1:52ef13903e069e1b7880ee9341b5c032f2623d9e
@@ -2991,8 +3371,8 @@ trackedFiles:
     pristine_git_object: 911c164fa9cbb0fdbdb15c944bc72e2c89755622
   docs/sdks/acts/README.md:
     id: 5ce80df1108b
-    last_write_checksum: sha1:c782ef9b033545d59c9e61b25cbce5731e4e1dcf
-    pristine_git_object: df2016dff7a84245084c7b6f093cdfb14ccb0d51
+    last_write_checksum: sha1:c4e4e1e212f4b6ad69389210d8ba671db1c8c9a4
+    pristine_git_object: a1f64904f06a582aabbc18014b1d4df5ad0cf296
   docs/sdks/bank/README.md:
     id: 98605a22e732
     last_write_checksum: sha1:bc568efecabe02c587757c8c0b3a58a6a8a7cf19
@@ -3037,10 +3417,14 @@ trackedFiles:
     id: cb9249eea88d
     last_write_checksum: sha1:deb2e45acade293cf39b4dbf87b9158d96abc0b4
     pristine_git_object: 6ee6338e2b870cd3ca7b83a63ccfc9f957d18ac8
+  docs/sdks/financialinstitutions/README.md:
+    id: 2df9ff51cca4
+    last_write_checksum: sha1:cedf92efac01671a1f42f0e40774137eef874bf5
+    pristine_git_object: 764b72779fe586b973c8c65d0bab50b74acf8a54
   docs/sdks/fx/README.md:
     id: 1732c5b9a931
-    last_write_checksum: sha1:8ed938e9f25543325927b8929417ff7d8b17203f
-    pristine_git_object: 6086d8268bb9476f5c26da9e7b72d9ed71945db1
+    last_write_checksum: sha1:73be6f38f832085142d50d7589af17c7dbbe46ba
+    pristine_git_object: c6e017b9025691819fa1fd178751746cc33aff5a
   docs/sdks/geo/README.md:
     id: 7502844bd29d
     last_write_checksum: sha1:6d1756cb6520c103900803945f2cc80524b68bf1
@@ -3063,8 +3447,12 @@ trackedFiles:
     pristine_git_object: 703c710bc662a0a3ea091a905f4ac3f5ba746e8c
   docs/sdks/procurement/README.md:
     id: 00ed3dd2d07a
-    last_write_checksum: sha1:9991cd00826bdfa3b839c68aad92e837bf927414
-    pristine_git_object: c3325f3016768b45c9d0298168d4774ba2d5f557
+    last_write_checksum: sha1:d0b0ac5c0fd5571745c8878a7b94a27646345e25
+    pristine_git_object: 51d36e6266690469a1771de7ff2f15c38f59e926
+  docs/sdks/rates/README.md:
+    id: efd8bbdefec3
+    last_write_checksum: sha1:b28d07523de6524d4167c80ec32a8f445ea0ba27
+    pristine_git_object: 7b79de4f3219d2d207a026962e1cf8c7c237cb78
   docs/sdks/regesjobs/README.md:
     id: 20892f7509fe
     last_write_checksum: sha1:f7b5ef5942014a0c69574161a8488c352f2f60c8
@@ -3079,8 +3467,8 @@ trackedFiles:
     pristine_git_object: e6678bb5edeb41cd18b108b307326cf184abdece
   docs/sdks/stats/README.md:
     id: 077d17163b5e
-    last_write_checksum: sha1:bccf3bef4deba9526aaed365ca09a032f79c2a7d
-    pristine_git_object: 77ded42670fa00d730d2da1168282cbd8170bd7d
+    last_write_checksum: sha1:8666028581a4f86f0ff5c44e166479af7d67df39
+    pristine_git_object: 3eddfc36acd1cbca9dc08ee5f63c43b06ab2bd89
   docs/sdks/vat/README.md:
     id: a831b9eafca2
     last_write_checksum: sha1:d2661c8c1eea04b1bdefc1cee1ae2794af307408
@@ -3104,8 +3492,8 @@ trackedFiles:
     pristine_git_object: 9b85865b5ec458bcb95a91e81103929980badf1e
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:9c20978d14c7fb8b2cf9340a20a3c758133437de
-    pristine_git_object: 3350bf395f3085ce8ef006b4124456d8e55856cb
+    last_write_checksum: sha1:c7276d343a4fd2431e4b98d915fb0df875d3f568
+    pristine_git_object: 2caa1cc2679cc836ecf59531d3160290bbdf7b28
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:aafbd7648e5591fac5944b44fbc0e42df88b67f1
@@ -3254,14 +3642,26 @@ trackedFiles:
     id: 55fa083bfb50
     last_write_checksum: sha1:5babd2dd3f341ba820046b1ee45f837a1e4bb98c
     pristine_git_object: 1636cd78c418f9a2a12982c3b6613f082b1c5b65
+  src/funcs/financial-institutions-get-v1-financial-institutions-payment.ts:
+    id: 847515a34baa
+    last_write_checksum: sha1:fa6b72ea59a9a07bb8bd35fa3e637e0f5130b3e0
+    pristine_git_object: c018e7fe7193acad9b9e60ed0ed15e39855ba74b
+  src/funcs/financial-institutions-get-v1-financial-institutions.ts:
+    id: d61a6f930206
+    last_write_checksum: sha1:523e88caf768b6ab14561241457c367f34861b08
+    pristine_git_object: 1e4031363d77ddb693255806e8de528704e92d0c
   src/funcs/fx-convert.ts:
     id: 1a1cec044616
-    last_write_checksum: sha1:4bcddf8ce429cbb906dfc79501f751fd1971bcdd
-    pristine_git_object: ea86e703ff5676eba142c4e8ce19044453b775a8
+    last_write_checksum: sha1:d8612643d830e287208dd6edea88603ec7652c19
+    pristine_git_object: 779cddf93c68ccb513ff01ae7841281e181b4ec1
+  src/funcs/fx-get-v1-fx-rates-series.ts:
+    id: 4822203dc869
+    last_write_checksum: sha1:119d65063af768014a6c7911a773f873fbccaa99
+    pristine_git_object: e77a4b49b79bde5f9974f93da87155bcf42b62c0
   src/funcs/fx-list-rates.ts:
     id: 152606348c2f
-    last_write_checksum: sha1:613e235ebe0901790cd172e6c340d94ce5b54b17
-    pristine_git_object: 54362424cb0777b6c1692f7ea2ab31371b2a3df5
+    last_write_checksum: sha1:dfc00635bb10c6d366b6d7adf3f416f60b58e8bb
+    pristine_git_object: fb2470638b463f4ac15c33e549e7994021e19fa6
   src/funcs/geo-get-parcel.ts:
     id: 62a223becdf5
     last_write_checksum: sha1:da90225d75d298d7a82ae8f20dfa8827a818d3cf
@@ -3300,8 +3700,8 @@ trackedFiles:
     pristine_git_object: 52caa0d2eecb717462fbc372b28ff175f35afd57
   src/funcs/legislation-acts-list-versions.ts:
     id: 02c4c68dc49d
-    last_write_checksum: sha1:c5589ca2fb021159908e439c785591a443931e67
-    pristine_git_object: 1b4ff9b12f536f98365ef70711657a816818463b
+    last_write_checksum: sha1:b0a79eacc05b6e9157a52cde004e151da80a2465
+    pristine_git_object: 322e74ec028e05212a894d15c8dd193eddbbb650
   src/funcs/legislation-acts-list.ts:
     id: fead973ef55e
     last_write_checksum: sha1:fe077fbd1c92963e1edfc5480b3dc0e6f989c069
@@ -3350,6 +3750,34 @@ trackedFiles:
     id: c0b4521084c7
     last_write_checksum: sha1:52b75ed3986f79d7ee348e75eda4a38b9ecb71b1
     pristine_git_object: f46ee3db11fa9d5f8aea4dae7da8e0e5594adc75
+  src/funcs/procurement-get-v1-procurement-coverage.ts:
+    id: 557735f4d52e
+    last_write_checksum: sha1:282f4ca8910471d2b4cafed40bca98284fd08fb5
+    pristine_git_object: 51081fef56a0fb6dd9a3e7da6512ca05ef657334
+  src/funcs/procurement-get-v1-procurement-cpv-cpv-top-authorities.ts:
+    id: 90de4ae6493f
+    last_write_checksum: sha1:4ae648efd7a07b8691d1c1abc37f69461130290d
+    pristine_git_object: 3a0b2fc94aafd2abbe2f7070ca759762aa722473
+  src/funcs/procurement-get-v1-procurement-cpv-cpv-top-suppliers.ts:
+    id: 5cddb2550115
+    last_write_checksum: sha1:47847b63d6cda7defe6588a10cd65776f26ff95a
+    pristine_git_object: ae83eb5dbe21a5a72055e7836ef90b432580ece6
+  src/funcs/procurement-get-v1-procurement-supplier-issues-ack-doc-id.ts:
+    id: 61d0776dfa4c
+    last_write_checksum: sha1:3cb969d1242481a1c242cb53baf1d005d96a82c8
+    pristine_git_object: a518ccfa93e555da10bbefad016720f56adada07
+  src/funcs/procurement-get-v1-procurement-tenders-notice-documents.ts:
+    id: f70a9d000034
+    last_write_checksum: sha1:168761f51d247bcc3e1de13182134e68f79f1644
+    pristine_git_object: ccfc8415235284e974eb97c875ac97926f362836
+  src/funcs/procurement-get-v1-procurement-tenders-notice.ts:
+    id: 2dc38173ef52
+    last_write_checksum: sha1:95960d2c41bd73273b65b79376d7feba0f7ff2e6
+    pristine_git_object: ebe8e607d4c46a02d3e37a87d776c55a1cecb9a4
+  src/funcs/procurement-get-v1-procurement-tenders.ts:
+    id: 0d22713bd270
+    last_write_checksum: sha1:2f811565ef0d75b4c492bf1d4740ff5de557aab5
+    pristine_git_object: d1a18ab97037d5688677bd09523241392b7210bc
   src/funcs/procurement-list-company-contracts.ts:
     id: 9ed328ffe0b0
     last_write_checksum: sha1:adee9edcd35fe040732549c4cc69bcd029483dad
@@ -3358,14 +3786,18 @@ trackedFiles:
     id: 317a36162cfc
     last_write_checksum: sha1:030480abb362bece62dd2cb1d1da176dc6118aa3
     pristine_git_object: 57ad2e98da4becc2569efea01a69c3fcbaadf6e4
-  src/funcs/procurement-list-company-tenders.ts:
-    id: dfe839bd798e
-    last_write_checksum: sha1:2fd080ec263fc50eea6803b00ac6ca9e3b982597
-    pristine_git_object: 4ba173873d39b5a3bb489b2e9dee4575cecc8ecd
   src/funcs/procurement-list-cpv-contracts.ts:
     id: e54a156de594
     last_write_checksum: sha1:666af08b95159e6e2f09f440aa39f5a71c5aebaa
     pristine_git_object: b661798b6fe446bc1c8375c94de237c76a08a3e1
+  src/funcs/rates-get-v1-rates-money-market.ts:
+    id: a60c5fb518c3
+    last_write_checksum: sha1:12d28453f636b2d51da73ea87b09ea8779a30fc6
+    pristine_git_object: be77ec6aa25f6a4f1ef6d180c13440266ae88014
+  src/funcs/rates-get-v1-rates-policy.ts:
+    id: 523d58769d41
+    last_write_checksum: sha1:0c84af65a80de0ff89a449e3bbaf223dac112f6c
+    pristine_git_object: e7f2ba69997ca354651d71a95ec5a448a965deb5
   src/funcs/reges-contracts-create.ts:
     id: 058229ddb8a9
     last_write_checksum: sha1:e48dd8778ddcfcae9cc93b0df6c9cb1701e2473b
@@ -3402,6 +3834,10 @@ trackedFiles:
     id: 0ef610ecadbf
     last_write_checksum: sha1:2b23616f58f769b290e1799efbfadb22b62811b9
     pristine_git_object: e995bbfa3903fa34ec06a733077e131c2dc0bec4
+  src/funcs/stats-get-v1-stats-ecb.ts:
+    id: 1a6343327053
+    last_write_checksum: sha1:12a97aa54c38c1e628a4ffd9d1810dd319431be5
+    pristine_git_object: 80d5167582005b3129a4e542518804f003c77c7f
   src/funcs/vat-validate-vies.ts:
     id: ce3f42f57fda
     last_write_checksum: sha1:b55f11993a29432b5eedd1b273e41a07fa760e44
@@ -3428,8 +3864,8 @@ trackedFiles:
     pristine_git_object: 0b2543a00780f8844dcd1fbdcbc51a91262d91bc
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:f932b6f228f08458b62b429ec85713750a1bf0e9
-    pristine_git_object: dd657b7390fb0316b7814737a6b7c1419145b1fb
+    last_write_checksum: sha1:36b71e644f0fb761619572547fe4df460aa57a32
+    pristine_git_object: b1127e0389d9c9fb68b9d02c687ab68fc5a146d4
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:b68a019ff91cf3d6e99cc0cad3f09c9517133713
@@ -3536,8 +3972,8 @@ trackedFiles:
     pristine_git_object: 13741f8b3a44060a11e486ba8c6e09bd7134748c
   src/models/operations/get-v1-bank-institutions.ts:
     id: 5f11c453e989
-    last_write_checksum: sha1:d4cb8ed5b262706ceb84032a7e258db58b9b954c
-    pristine_git_object: 38e753c49abbba0a01ba513c0cd6f0f5101d7cd9
+    last_write_checksum: sha1:a188f8a6bf69f4e3c04a67745437343cb13263dc
+    pristine_git_object: df27572308e47e81cf5b5c6ca00b07518da08862
   src/models/operations/get-v1-bank-treasury-cui.ts:
     id: 554561105eb4
     last_write_checksum: sha1:c34790003290c427552c5b5403b816729ae6fc9d
@@ -3626,14 +4062,26 @@ trackedFiles:
     id: 35f8f7570da7
     last_write_checksum: sha1:76262967732b3ef13d743c36a76c46ca717048df
     pristine_git_object: 6458acfefa44e53db708e696c3bc5255780f9ce4
+  src/models/operations/get-v1-financial-institutions-payment.ts:
+    id: 3d15def62bbd
+    last_write_checksum: sha1:942c15ad2207e24a02a6a78df0013291b352ecd8
+    pristine_git_object: 1b9cf1a14be2b5f6ead42477ce36642a0f7f9d7e
+  src/models/operations/get-v1-financial-institutions.ts:
+    id: e783467af13d
+    last_write_checksum: sha1:f0b83d302da69137bf3f31e363688f983ff9313d
+    pristine_git_object: e80bb583e34340dd2758febd8b5652a86e6c3d4f
   src/models/operations/get-v1-fx-convert.ts:
     id: 704133c9eda1
-    last_write_checksum: sha1:43e27e18b6ebc17c49103df8cbe8f43c07c749f9
-    pristine_git_object: 2e150aacac4b30678faa74350a6101cf7a0df8b3
+    last_write_checksum: sha1:ee1d37bfc33bac536266aafecea2f7994eee5fd1
+    pristine_git_object: dfc92017e9c7289cae213c75dfb6efa6a0f37037
+  src/models/operations/get-v1-fx-rates-series.ts:
+    id: 8364fb3792cd
+    last_write_checksum: sha1:255eb3adf1cd383e84f04ecf01bbfbf951ef8f46
+    pristine_git_object: 17ed45afefbc1ac7997002b1ee62bc2951e6e7df
   src/models/operations/get-v1-fx-rates.ts:
     id: 9e4b93498739
-    last_write_checksum: sha1:58424a2f36f96b7e7a0ab117d7be1a6a6148985c
-    pristine_git_object: 719ae19d6ffe9842499386277b5c2481decdbcc0
+    last_write_checksum: sha1:7f69f266f349345a7346257bf4991467f2bf92fb
+    pristine_git_object: a57d017bb849121a81ddf382ba865a6e19029f40
   src/models/operations/get-v1-geo-parcels.ts:
     id: c3570ba4b7e1
     last_write_checksum: sha1:04769b96514e619e23924345a62d29616889f00f
@@ -3722,14 +4170,14 @@ trackedFiles:
     id: 07d09c69a6b1
     last_write_checksum: sha1:5d9af8edd0fa715d998e0fc533444015ea46c829
     pristine_git_object: c553b49898f652e0ed9fb090906922a82190c5b9
-  src/models/operations/get-v1-procurement-company-cui-tenders.ts:
-    id: beda596358d3
-    last_write_checksum: sha1:dcfbb08976e5f9806a081a953ab3fb2d8fb6d3d9
-    pristine_git_object: 031102293f896459df446a675ed2d1ae5c9e0b8e
   src/models/operations/get-v1-procurement-contracts-number.ts:
     id: 020a549f72eb
     last_write_checksum: sha1:eb4c0add36b2a3083c8fb2cd6af32df62812cc05
     pristine_git_object: da4c620cced88fd358dd3359b2c77139909fd3dc
+  src/models/operations/get-v1-procurement-coverage.ts:
+    id: 68487d02d475
+    last_write_checksum: sha1:6bb41db91bcb20f6c81f0410bd16ffd753fd119d
+    pristine_git_object: 5d71e928f75092d4edb0f5ce5dee39f000bf03f7
   src/models/operations/get-v1-procurement-cpv-cpv-analysis.ts:
     id: c6c1f868357f
     last_write_checksum: sha1:353db4aa326b466ddcdaf026745314eee2a6d33c
@@ -3738,6 +4186,38 @@ trackedFiles:
     id: b33cf65488fe
     last_write_checksum: sha1:4d0928cd6d080b6c36cf80c27afcf5dae450b77b
     pristine_git_object: dd3a42c0011722edc3ceb33fca3d91a0288a9715
+  src/models/operations/get-v1-procurement-cpv-cpv-top-authorities.ts:
+    id: 468bd00a5dd3
+    last_write_checksum: sha1:6d2fec6715240bce958f8cfa9b4d1292df0319c5
+    pristine_git_object: 7e8c270bcb594d7f2336e7fa15dc6608388e1d55
+  src/models/operations/get-v1-procurement-cpv-cpv-top-suppliers.ts:
+    id: f1ebbc9c1775
+    last_write_checksum: sha1:f9ec9029c117fdf264ee50c29f806301b6de6022
+    pristine_git_object: f0ba735b5c8368da77997db799912180b8b87045
+  src/models/operations/get-v1-procurement-supplier-issues-ack-doc-id.ts:
+    id: b13e8b88c920
+    last_write_checksum: sha1:bb260f6d9d75db8f0caa2833e93547acc766218f
+    pristine_git_object: dc966e4b5a693b0c11810a7c165738b80b846315
+  src/models/operations/get-v1-procurement-tenders-notice-documents.ts:
+    id: a45dcb3789bc
+    last_write_checksum: sha1:cacf8d353c36b356fdcc2e96fb5420549feb410b
+    pristine_git_object: d7c515a8d8bada09bc442bcf482c0248d83b52cf
+  src/models/operations/get-v1-procurement-tenders-notice.ts:
+    id: 182e02a5e274
+    last_write_checksum: sha1:f72f48c7ad0eb51697e5e5a025b1ac9fbefc61f2
+    pristine_git_object: b778d0115e0b7d6a41ccfa6ce0f53f386d338ebf
+  src/models/operations/get-v1-procurement-tenders.ts:
+    id: 20d3e95ffd67
+    last_write_checksum: sha1:317884240395c1958a515374f7c55d600a3210b5
+    pristine_git_object: 9957b684a61b170f5014ad87390d28d0d77bd6fb
+  src/models/operations/get-v1-rates-money-market.ts:
+    id: 8870c5b701b1
+    last_write_checksum: sha1:b203303aff5219be90260df9fa7973e824e0ca53
+    pristine_git_object: bc6bd54d6b4ab9a72153ab335e2a1e7e8573fc05
+  src/models/operations/get-v1-rates-policy.ts:
+    id: 8c9eeb31ea22
+    last_write_checksum: sha1:3d33877ce3f2bf9d2c7aff436775345a4cce8087
+    pristine_git_object: dd3e92eb6d9c12ecd5cc265c2e35b26209e3dce4
   src/models/operations/get-v1-reges-employees.ts:
     id: 347b56e0f597
     last_write_checksum: sha1:5082b22a288dd78da89cee97cb6e35b8c61de0fd
@@ -3762,6 +4242,10 @@ trackedFiles:
     id: f0d0a6c9b597
     last_write_checksum: sha1:951da043c65c1b2e748de5dfb6149353bdfe2412
     pristine_git_object: 79eabe318f0354da17d24b9c3fb2adf119ab3279
+  src/models/operations/get-v1-stats-ecb.ts:
+    id: 4edb7c8968bb
+    last_write_checksum: sha1:2eacc36be0c96a15fae3abba745a8708671d1ce5
+    pristine_git_object: a231cec96a0dc44fdebcb534e486548354e8ce21
   src/models/operations/get-v1-stats-matrix.ts:
     id: e777c28f0725
     last_write_checksum: sha1:54ff9b4a82999c49f0f839d1ab95729fba1263a5
@@ -3772,8 +4256,8 @@ trackedFiles:
     pristine_git_object: 10866e5f31d2196bb9f89df1e71bf6919fde2dcd
   src/models/operations/index.ts:
     id: 0d9ffaf774d2
-    last_write_checksum: sha1:220f3fcddaf5ed9bc1d8eeb81c414f86b29b085d
-    pristine_git_object: d53390a878c9eaf452d28e9f2a9caa8af018e461
+    last_write_checksum: sha1:94be5509f1f6833f5b420ecd5219df7ace0b7e4b
+    pristine_git_object: d094a274068217a5180c29a22d538a734a4ea817
   src/models/operations/patch-v1-etransport-declarations-uit.ts:
     id: ee68d58f158b
     last_write_checksum: sha1:173768b564ef83ce3bf2c2d56013bdeb4d5830a0
@@ -3870,10 +4354,14 @@ trackedFiles:
     id: ffadceca44c1
     last_write_checksum: sha1:e638286bc2960e76db2eb3d35b70ae2c19f04454
     pristine_git_object: 802af0b58d709bd1c9866f9e725850b89ed1f52a
+  src/sdk/financial-institutions.ts:
+    id: 7aa06be23c95
+    last_write_checksum: sha1:783efb339b8325188a17552aa69194e024ffdba9
+    pristine_git_object: 968205dfa8761a87760c3731f3840c72fed3d692
   src/sdk/fx.ts:
     id: db68e7313216
-    last_write_checksum: sha1:163f84b1c24740d886b4d9e392e020961eca7662
-    pristine_git_object: 8191eee6e47745d67bf953108fd5aa0d366027fb
+    last_write_checksum: sha1:168783b02fa436c87afd33712e21065c93439e89
+    pristine_git_object: 26f7646e3dc89a72b3c9e0ccdb2c0ee9894dd99a
   src/sdk/geo.ts:
     id: 0f16083c1f96
     last_write_checksum: sha1:1c1695efec1cc9c0cba85d59a338cd8b95a40360
@@ -3904,8 +4392,12 @@ trackedFiles:
     pristine_git_object: fbeecf228dfdf30bc06b487b999537848a8f1e95
   src/sdk/procurement.ts:
     id: a41be9dca097
-    last_write_checksum: sha1:b0ff7539e0788ea421dbe6755d02abd6ceaaf277
-    pristine_git_object: b05825340311a3208cd15e85ed5e160aba79eb3a
+    last_write_checksum: sha1:3a54c8227fc14b09dfe12d3c96204edc6ae81944
+    pristine_git_object: 9c64bf7d853699c5f771a3af465191e46b3f528b
+  src/sdk/rates.ts:
+    id: 4c3cacefef5d
+    last_write_checksum: sha1:5d8d692ae2433063242483d036e7be61a2166a6d
+    pristine_git_object: f2916f8a619242bbdce9729c67ecf040aa47a4d3
   src/sdk/reges-jobs.ts:
     id: ad26f8031c0c
     last_write_checksum: sha1:43a3ffeb793e299dd689d84f54282a0109d79624
@@ -3916,8 +4408,8 @@ trackedFiles:
     pristine_git_object: 66c2df24ae28c27e96d77362650fa6a7f1475435
   src/sdk/sdk.ts:
     id: 784571af2f69
-    last_write_checksum: sha1:91308c8b0572db37318d7e64d5416aabf9fa223f
-    pristine_git_object: c64a0b76622a9b6c331b4f2696c4a68d0fb2fdea
+    last_write_checksum: sha1:9a4193d38e1ba3a37081b720db9850d1399f0b4c
+    pristine_git_object: e4ec06057f14ab83b7cea8864d965da2a2e2dc14
   src/sdk/search.ts:
     id: b88871d87236
     last_write_checksum: sha1:717c6bf5400450a628abb37869eefa1652a542f0
@@ -3928,8 +4420,8 @@ trackedFiles:
     pristine_git_object: e597bc95e5e361d8d782bcf9a9e1a1361e3fe6e5
   src/sdk/stats.ts:
     id: e140d810b0ba
-    last_write_checksum: sha1:3e7bc0e64039531d59b33f2b8327c3ba11f171fb
-    pristine_git_object: ffc02a393f85745abce7687d9181af6f2eff4d29
+    last_write_checksum: sha1:86cb6d9a723a12814667b02791ad49b6b5dd7922
+    pristine_git_object: 983bd08af090991a72355ce46367bf8f362182e0
   src/sdk/vat.ts:
     id: f1f181d5ec73
     last_write_checksum: sha1:b2fb039cdff092637e7bba9fcc0a82a22c4c95c4
@@ -4200,6 +4692,8 @@ examples:
         "502":
           application/json: {"error": {"code": "<value>", "message": "<value>"}}
         "503":
+          application/json: {"error": {"code": "vault_unavailable", "message": "<value>"}}
+        "400":
           application/json: {"error": {"code": "vault_unavailable", "message": "<value>"}}
   get_v1_fx_convert:
     speakeasy-default-get-v1-fx-convert:
@@ -5584,4 +6078,196 @@ examples:
           application/json: {"error": {"code": "submissions_paused", "message": "<value>"}}
         "503":
           application/json: {"error": {"code": "submissions_paused", "message": "<value>"}}
+  get_v1_fx_rates_series:
+    speakeasy-default-get-v1-fx-rates-series:
+      parameters:
+        query:
+          currency: "Namibia Dollar"
+          from: "<value>"
+          to: "<value>"
+      responses:
+        "200":
+          application/json: {"data": {"base": "RON", "currency": "Seychelles Rupee", "from": "<value>", "to": "<value>", "points": [], "source": "BNR", "checkedAt": "2024-11-26T00:36:49.070Z"}}
+        "400":
+          application/json: {"error": {"code": "conflict", "message": "<value>"}}
+        "429":
+          application/json: {"error": {"code": "conflict", "message": "<value>"}}
+        "500":
+          application/json: {"error": {"code": "conflict", "message": "<value>"}}
+        "503":
+          application/json: {"error": {"code": "conflict", "message": "<value>"}}
+  get_v1_rates_policy:
+    speakeasy-default-get-v1-rates-policy:
+      responses:
+        "200":
+          application/json: {"data": {"country": "RO", "rate": 1515.06, "effectiveFrom": "<value>", "asOf": "<value>", "unit": "percent_per_year", "changes": [], "source": "<value>", "sourceUrl": "https://creamy-gray.org", "licence": "<value>"}}
+        "400":
+          application/json: {"error": {"code": "scope_required", "message": "<value>"}}
+        "429":
+          application/json: {"error": {"code": "scope_required", "message": "<value>"}}
+        "500":
+          application/json: {"error": {"code": "scope_required", "message": "<value>"}}
+        "503":
+          application/json: {"error": {"code": "scope_required", "message": "<value>"}}
+  get_v1_rates_money_market:
+    speakeasy-default-get-v1-rates-money-market:
+      responses:
+        "200":
+          application/json: {"data": {"country": "RO", "unit": "percent_per_year", "averaging": "monthly_average", "latestMonth": "<value>", "months": [{"month": "<value>", "overnight": 219.49, "m1": 2260.28, "m3": 9803.4, "m6": 7319.41, "m12": 9116.8}], "source": "<value>", "sourceUrl": "https://slushy-recommendation.net", "licence": "<value>", "doi": "<value>"}}
+        "400":
+          application/json: {"error": {"code": "source_unavailable", "message": "<value>"}}
+        "429":
+          application/json: {"error": {"code": "source_unavailable", "message": "<value>"}}
+        "500":
+          application/json: {"error": {"code": "source_unavailable", "message": "<value>"}}
+        "503":
+          application/json: {"error": {"code": "source_unavailable", "message": "<value>"}}
+  get_v1_financial_institutions:
+    speakeasy-default-get-v1-financial-institutions:
+      responses:
+        "200":
+          application/json: {"data": {"listDate": "<value>", "count": 992950, "institutions": [{"riadCode": "<value>", "lei": "<value>", "name": "<value>", "address": "42635 Boyle Grove", "postalCode": "15911-3517", "city": "Welchcester", "category": "<value>", "head": {"country": "Liberia", "name": "<value>", "riadCode": "<value>", "lei": "<value>"}}], "source": "<value>", "sourceUrl": "https://mindless-reconsideration.net", "licence": "<value>"}}
+        "400":
+          application/json: {"error": {"code": "vault_unavailable", "message": "<value>"}}
+        "429":
+          application/json: {"error": {"code": "vault_unavailable", "message": "<value>"}}
+        "500":
+          application/json: {"error": {"code": "vault_unavailable", "message": "<value>"}}
+        "503":
+          application/json: {"error": {"code": "vault_unavailable", "message": "<value>"}}
+  get_v1_financial_institutions_payment:
+    speakeasy-default-get-v1-financial-institutions-payment:
+      responses:
+        "200":
+          application/json: {"data": {"publishedAt": "<value>", "checkedAt": "<value>", "fileSha256": "<value>", "count": 516256, "institutions": [], "source": "<value>", "sourceUrl": "https://wasteful-contrail.net", "licence": "<value>", "disclaimer": "<value>"}}
+        "400":
+          application/json: {"error": {"code": "rate_limited", "message": "<value>"}}
+        "429":
+          application/json: {"error": {"code": "rate_limited", "message": "<value>"}}
+        "500":
+          application/json: {"error": {"code": "rate_limited", "message": "<value>"}}
+        "503":
+          application/json: {"error": {"code": "rate_limited", "message": "<value>"}}
+  get_v1_procurement_cpv_cpv_top_suppliers:
+    speakeasy-default-get-v1-procurement-cpv-cpv-top-suppliers:
+      parameters:
+        path:
+          cpv: "<value>"
+      responses:
+        "200":
+          application/json: {"data": {"cpv": "<value>", "valueBasis": "<value>", "valueCaveat": "<value>", "source": null, "source_url": null, "rows": [{"supplierCui": "<value>", "supplierName": "<value>", "contractCount": 278378, "totalValueRon": 3745.55, "latestDate": "<value>"}]}}
+        "400":
+          application/json: {"error": {"code": "connection_unauthorized", "message": "<value>"}}
+        "429":
+          application/json: {"error": {"code": "connection_unauthorized", "message": "<value>"}}
+        "500":
+          application/json: {"error": {"code": "connection_unauthorized", "message": "<value>"}}
+        "503":
+          application/json: {"error": {"code": "connection_unauthorized", "message": "<value>"}}
+  get_v1_procurement_cpv_cpv_top_authorities:
+    speakeasy-default-get-v1-procurement-cpv-cpv-top-authorities:
+      parameters:
+        path:
+          cpv: "<value>"
+      responses:
+        "200":
+          application/json: {"data": {"cpv": "<value>", "valueBasis": "<value>", "valueCaveat": "<value>", "source": null, "source_url": null, "rows": []}}
+        "400":
+          application/json: {"error": {"code": "authentication_unavailable", "message": "<value>"}}
+        "429":
+          application/json: {"error": {"code": "authentication_unavailable", "message": "<value>"}}
+        "500":
+          application/json: {"error": {"code": "authentication_unavailable", "message": "<value>"}}
+        "503":
+          application/json: {"error": {"code": "authentication_unavailable", "message": "<value>"}}
+  get_v1_procurement_supplier_issues_ackDocId:
+    speakeasy-default-get-v1-procurement-supplier-issues-ack-doc-id:
+      parameters:
+        path:
+          ackDocId: "<id>"
+      responses:
+        "200":
+          application/json: {"data": {"document": {"ack_doc_id": "<id>", "notice_no": "<value>", "publication_date": "<value>", "authority_cui": "<value>", "authority_name": "<value>", "supplier_cui": "<value>", "supplier_name": "<value>", "contract_no": "<value>", "contract_name": "<value>", "prev_notice_no": "<value>", "ca_notice_no": "<value>", "procedure_type": "<value>", "ack_doc_category": "<value>", "notice_state": "<value>", "has_damages": true, "document_name": "<value>", "list_fetched_at": "<value>"}, "source": null, "source_url": null}}
+        "400":
+          application/json: {"error": {"code": "operation_pending", "message": "<value>"}}
+        "429":
+          application/json: {"error": {"code": "operation_pending", "message": "<value>"}}
+        "500":
+          application/json: {"error": {"code": "operation_pending", "message": "<value>"}}
+        "503":
+          application/json: {"error": {"code": "operation_pending", "message": "<value>"}}
+  get_v1_procurement_tenders:
+    speakeasy-default-get-v1-procurement-tenders:
+      parameters:
+        query:
+          limit: 50
+      responses:
+        "200":
+          application/json: {"data": {"items": [], "next_cursor": "<value>", "read_context": {"as_of": "2025-02-08T03:40:33.702Z", "coverage": "partial"}}}
+        "400":
+          application/json: {"error": {"code": "forbidden", "message": "<value>"}}
+        "429":
+          application/json: {"error": {"code": "forbidden", "message": "<value>"}}
+        "500":
+          application/json: {"error": {"code": "forbidden", "message": "<value>"}}
+  get_v1_procurement_tenders_notice:
+    speakeasy-default-get-v1-procurement-tenders-notice:
+      parameters:
+        path:
+          notice: "<value>"
+        query:
+          details_limit: 20
+      responses:
+        "200":
+          application/json: {"data": {"notice": "<value>", "notice_no": "<value>", "source_procedure_id": 271290, "title": "<value>", "authority_id": 706786, "authority_name": "<value>", "authority_cui": "<value>", "cpv_code": "<value>", "cpv_name": "<value>", "procedure_type": {"id": 427069, "text": "<value>", "locale_key": null}, "status": {"id": 867053, "text": "<value>", "locale_key": "<value>"}, "contract_type": {"id": 834880, "text": "<value>", "locale_key": null}, "estimated_value": 979.77, "max_estimated_value": 5305.21, "currency": "Dong", "published_at": null, "deadline_at": "2026-07-31T19:53:14.158Z", "rejected_at": "2024-06-25T12:47:57.463Z", "notice_version": null, "current_version_id": "d3985906-c01f-4f5f-9ff1-45f801ff4aa3", "version_created_at": "2026-04-02T20:49:46.278Z", "fetched_at": "2025-06-07T18:38:51.870Z", "is_published": true, "notice_state": {"id": 993783, "text": "<value>", "locale_key": "<value>"}, "sections": {"versions": null, "deadlines": {"items": [{"kind": "tender_receipt", "at": "2026-03-18T09:13:04.651Z"}], "next_cursor": "<value>"}}, "read_context": {"as_of": "2025-11-17T02:37:34.530Z", "coverage": "complete"}}}
+        "400":
+          application/json: {"error": {"code": "feature_state_unknown", "message": "<value>"}}
+        "429":
+          application/json: {"error": {"code": "feature_state_unknown", "message": "<value>"}}
+        "500":
+          application/json: {"error": {"code": "feature_state_unknown", "message": "<value>"}}
+  get_v1_procurement_tenders_notice_documents:
+    speakeasy-default-get-v1-procurement-tenders-notice-documents:
+      parameters:
+        path:
+          notice: "<value>"
+        query:
+          limit: 50
+      responses:
+        "200":
+          application/json: {"data": {"items": [{"ack_doc_id": 515772, "notice_no": "<value>", "document_name": "<value>", "category": "<value>", "published_at": "2025-08-21T18:29:53.556Z", "state": {"id": 278684, "text": "<value>", "locale_key": "<value>"}, "authority_id": 260537, "authority_name": "<value>", "authority_cui": "<value>", "supplier_name": "<value>", "supplier_cui": "<value>", "previous_publication_number": "<value>", "ca_notice_publication_number": "<value>", "lifecycle": "withdrawn", "first_seen_at": "2025-09-26T07:05:50.370Z", "last_seen_at": "2024-03-16T22:24:58.861Z", "acquisition": "blocked", "acquisition_reason": "not_acquired_rights_unverified"}], "next_cursor": "<value>", "notice": "<value>", "version_id": "e2b9fafe-7e4d-4982-a801-e9b8588003fc", "signals": {"has_eforms_documents": false, "has_errata": true, "has_notice_changes": false, "df_documents_present": true, "bundle_link_present": true, "linked_ack_ids": [185899]}, "read_context": {"as_of": "2026-03-05T08:40:24.921Z", "coverage": "complete"}}}
+        "400":
+          application/json: {"error": {"code": "business_offboarding", "message": "<value>"}}
+        "429":
+          application/json: {"error": {"code": "business_offboarding", "message": "<value>"}}
+        "500":
+          application/json: {"error": {"code": "business_offboarding", "message": "<value>"}}
+  get_v1_procurement_coverage:
+    speakeasy-default-get-v1-procurement-coverage:
+      responses:
+        "200":
+          application/json: {"data": {"families": [{"family": "<value>", "ingestion": "enabled", "coverage": "partial", "window": {"from": "<value>", "to": "<value>"}, "last_success_at": "2025-06-23T20:20:53.884Z", "lag_seconds": 8225, "gaps": []}], "read_context": {"as_of": "2024-11-04T06:32:22.781Z", "coverage": "unknown"}}}
+        "401":
+          application/json: {"error": {"code": "passkey_required", "message": "<value>"}}
+        "429":
+          application/json: {"error": {"code": "passkey_required", "message": "<value>"}}
+        "500":
+          application/json: {"error": {"code": "passkey_required", "message": "<value>"}}
+  get_v1_stats_ecb:
+    speakeasy-default-get-v1-stats-ecb:
+      parameters:
+        query:
+          dataset: "BSI"
+          key: "<key>"
+      responses:
+        "200":
+          application/json: {"data": {"dataset": "IRS", "series": [{"key": "<key>", "title": "<value>", "titleComplete": null, "unit": "hertz", "unitMultiplier": null, "frequency": "<value>", "observations": []}], "source": "<value>", "sourceUrl": "https://puny-championship.com", "licence": "<value>"}}
+        "400":
+          application/json: {"error": {"code": "edge_binding_rejected", "message": "<value>"}}
+        "429":
+          application/json: {"error": {"code": "edge_binding_rejected", "message": "<value>"}}
+        "500":
+          application/json: {"error": {"code": "edge_binding_rejected", "message": "<value>"}}
+        "503":
+          application/json: {"error": {"code": "edge_binding_rejected", "message": "<value>"}}
 examplesVersion: 1.0.2
