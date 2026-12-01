@@ -187,7 +187,7 @@ async function $do(
       operations.GetV1LegislationActsIdVersionsResponse$inboundSchema,
       { key: "Result" },
     ),
-    M.jsonErr([400, 401, 403], errors.ErrorEnvelope$inboundSchema),
+    M.jsonErr([400, 401, 403, 404], errors.ErrorEnvelope$inboundSchema),
     M.jsonErr(429, errors.ErrorEnvelope$inboundSchema, { hdrs: true }),
     M.jsonErr(500, errors.ErrorEnvelope$inboundSchema),
     M.jsonErr(503, errors.ErrorEnvelope$inboundSchema, { hdrs: true }),
