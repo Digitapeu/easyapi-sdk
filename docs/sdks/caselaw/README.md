@@ -4,11 +4,11 @@
 
 ### Available Operations
 
-* [getV1CaseLawDecisions](#getv1caselawdecisions) - List ICCJ and CCR decisions
-* [getV1CaseLawDecisionsChanges](#getv1caselawdecisionschanges) - Poll the court decisions change-feed since a given timestamp
-* [getV1CaseLawDecisionsId](#getv1caselawdecisionsid) - Get one court decision
+* [listDecisions](#listdecisions) - List ICCJ and CCR decisions
+* [listDecisionChanges](#listdecisionchanges) - Poll the court decisions change-feed since a given timestamp
+* [getDecision](#getdecision) - Get one court decision
 
-## getV1CaseLawDecisions
+## listDecisions
 
 List ICCJ and CCR decisions
 
@@ -23,9 +23,11 @@ const easyApi = new EasyApi({
 });
 
 async function run() {
-  const result = await easyApi.caseLaw.getV1CaseLawDecisions({});
+  const result = await easyApi.caseLaw.listDecisions({});
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -37,7 +39,7 @@ The standalone function version of this method:
 
 ```typescript
 import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
-import { caseLawGetV1CaseLawDecisions } from "@digitap.eu/easyapi/funcs/case-law-get-v1-case-law-decisions.js";
+import { caseLawListDecisions } from "@digitap.eu/easyapi/funcs/case-law-list-decisions.js";
 
 // Use `EasyApiCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -46,12 +48,14 @@ const easyApi = new EasyApiCore({
 });
 
 async function run() {
-  const res = await caseLawGetV1CaseLawDecisions(easyApi, {});
+  const res = await caseLawListDecisions(easyApi, {});
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
-    console.log("caseLawGetV1CaseLawDecisions failed:", res.error);
+    console.log("caseLawListDecisions failed:", res.error);
   }
 }
 
@@ -81,7 +85,7 @@ run();
 | errors.ErrorEnvelope       | 503                        | application/json           |
 | errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
 
-## getV1CaseLawDecisionsChanges
+## listDecisionChanges
 
 Poll the court decisions change-feed since a given timestamp
 
@@ -96,11 +100,13 @@ const easyApi = new EasyApi({
 });
 
 async function run() {
-  const result = await easyApi.caseLaw.getV1CaseLawDecisionsChanges({
+  const result = await easyApi.caseLaw.listDecisionChanges({
     since: new Date("2024-05-01T05:09:55.115Z"),
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -112,7 +118,7 @@ The standalone function version of this method:
 
 ```typescript
 import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
-import { caseLawGetV1CaseLawDecisionsChanges } from "@digitap.eu/easyapi/funcs/case-law-get-v1-case-law-decisions-changes.js";
+import { caseLawListDecisionChanges } from "@digitap.eu/easyapi/funcs/case-law-list-decision-changes.js";
 
 // Use `EasyApiCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -121,14 +127,16 @@ const easyApi = new EasyApiCore({
 });
 
 async function run() {
-  const res = await caseLawGetV1CaseLawDecisionsChanges(easyApi, {
+  const res = await caseLawListDecisionChanges(easyApi, {
     since: new Date("2024-05-01T05:09:55.115Z"),
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
-    console.log("caseLawGetV1CaseLawDecisionsChanges failed:", res.error);
+    console.log("caseLawListDecisionChanges failed:", res.error);
   }
 }
 
@@ -158,7 +166,7 @@ run();
 | errors.ErrorEnvelope       | 503                        | application/json           |
 | errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
 
-## getV1CaseLawDecisionsId
+## getDecision
 
 Get one court decision
 
@@ -173,7 +181,7 @@ const easyApi = new EasyApi({
 });
 
 async function run() {
-  const result = await easyApi.caseLaw.getV1CaseLawDecisionsId("<id>");
+  const result = await easyApi.caseLaw.getDecision("<id>");
 
   console.log(result);
 }
@@ -187,7 +195,7 @@ The standalone function version of this method:
 
 ```typescript
 import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
-import { caseLawGetV1CaseLawDecisionsId } from "@digitap.eu/easyapi/funcs/case-law-get-v1-case-law-decisions-id.js";
+import { caseLawGetDecision } from "@digitap.eu/easyapi/funcs/case-law-get-decision.js";
 
 // Use `EasyApiCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -196,12 +204,12 @@ const easyApi = new EasyApiCore({
 });
 
 async function run() {
-  const res = await caseLawGetV1CaseLawDecisionsId(easyApi, "<id>");
+  const res = await caseLawGetDecision(easyApi, "<id>");
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("caseLawGetV1CaseLawDecisionsId failed:", res.error);
+    console.log("caseLawGetDecision failed:", res.error);
   }
 }
 

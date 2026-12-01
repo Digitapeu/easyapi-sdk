@@ -7,7 +7,7 @@ BNR reference exchange rates and conversion.
 ### Available Operations
 
 * [listRates](#listrates) - List the latest BNR reference rates, or the rates for a date
-* [getV1FxRatesSeries](#getv1fxratesseries) - List one currency's BNR rate for every publication day in a date range
+* [getRateSeries](#getrateseries) - List one currency's BNR rate for every publication day in a date range
 * [convert](#convert) - Convert an amount between currencies at the latest rates, or at the rates for a date
 
 ## listRates
@@ -83,7 +83,7 @@ run();
 | errors.ErrorEnvelope       | 503                        | application/json           |
 | errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
 
-## getV1FxRatesSeries
+## getRateSeries
 
 List one currency's BNR rate for every publication day in a date range
 
@@ -98,7 +98,7 @@ const easyApi = new EasyApi({
 });
 
 async function run() {
-  const result = await easyApi.fx.getV1FxRatesSeries({
+  const result = await easyApi.fx.getRateSeries({
     currency: "Namibia Dollar",
     from: "<value>",
     to: "<value>",
@@ -116,7 +116,7 @@ The standalone function version of this method:
 
 ```typescript
 import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
-import { fxGetV1FxRatesSeries } from "@digitap.eu/easyapi/funcs/fx-get-v1-fx-rates-series.js";
+import { fxGetRateSeries } from "@digitap.eu/easyapi/funcs/fx-get-rate-series.js";
 
 // Use `EasyApiCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -125,7 +125,7 @@ const easyApi = new EasyApiCore({
 });
 
 async function run() {
-  const res = await fxGetV1FxRatesSeries(easyApi, {
+  const res = await fxGetRateSeries(easyApi, {
     currency: "Namibia Dollar",
     from: "<value>",
     to: "<value>",
@@ -134,7 +134,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("fxGetV1FxRatesSeries failed:", res.error);
+    console.log("fxGetRateSeries failed:", res.error);
   }
 }
 

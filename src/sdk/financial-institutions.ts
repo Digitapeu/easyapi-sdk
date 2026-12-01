@@ -3,8 +3,8 @@
  * @generated-id: 7aa06be23c95
  */
 
-import { financialInstitutionsGetV1FinancialInstitutionsPayment } from "../funcs/financial-institutions-get-v1-financial-institutions-payment.js";
-import { financialInstitutionsGetV1FinancialInstitutions } from "../funcs/financial-institutions-get-v1-financial-institutions.js";
+import { financialInstitutionsListPayment } from "../funcs/financial-institutions-list-payment.js";
+import { financialInstitutionsList } from "../funcs/financial-institutions-list.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
@@ -13,12 +13,12 @@ export class FinancialInstitutions extends ClientSDK {
   /**
    * List Romanian monetary financial institutions from the ECB list, optionally by category or name
    */
-  async getV1FinancialInstitutions(
+  async list(
     category?: string | undefined,
     q?: string | undefined,
     options?: RequestOptions,
   ): Promise<operations.GetV1FinancialInstitutionsResponse> {
-    return unwrapAsync(financialInstitutionsGetV1FinancialInstitutions(
+    return unwrapAsync(financialInstitutionsList(
       this,
       category,
       q,
@@ -29,11 +29,11 @@ export class FinancialInstitutions extends ClientSDK {
   /**
    * List payment institutions, e-money institutions and their branches present in Romania, from the EBA PSD2 register
    */
-  async getV1FinancialInstitutionsPayment(
+  async listPayment(
     request?: operations.GetV1FinancialInstitutionsPaymentRequest | undefined,
     options?: RequestOptions,
   ): Promise<operations.GetV1FinancialInstitutionsPaymentResponse> {
-    return unwrapAsync(financialInstitutionsGetV1FinancialInstitutionsPayment(
+    return unwrapAsync(financialInstitutionsListPayment(
       this,
       request,
       options,

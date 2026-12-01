@@ -7,17 +7,22 @@ Public procurement contracts, tenders, direct purchases and CPV analysis.
 ### Available Operations
 
 * [listCompanyContracts](#listcompanycontracts) - List a company's public procurement contracts by CUI
+* [listCompanyTenders](#listcompanytenders) - List a company's public procurement tenders by CUI
 * [listCompanyDirectPurchases](#listcompanydirectpurchases) - List a company's public procurement direct purchases by CUI
 * [listCpvContracts](#listcpvcontracts) - List public procurement contracts for a CPV code
 * [getCpvAnalysis](#getcpvanalysis) - Get market analysis for a CPV code
 * [getContract](#getcontract) - Get a single public procurement contract's detail by number
-* [getV1ProcurementCpvCpvTopSuppliers](#getv1procurementcpvcpvtopsuppliers) - Top suppliers for a CPV code by reported award value
-* [getV1ProcurementCpvCpvTopAuthorities](#getv1procurementcpvcpvtopauthorities) - Top contracting authorities for a CPV code by reported award value
-* [getV1ProcurementSupplierIssuesAckDocId](#getv1procurementsupplierissuesackdocid) - Get one supplier issue (document constatator) by its ack_doc_id
-* [getV1ProcurementTenders](#getv1procurementtenders) - List SICAP tenders
-* [getV1ProcurementTendersNotice](#getv1procurementtendersnotice) - Get a SICAP tender with its versions and deadlines
-* [getV1ProcurementTendersNoticeDocuments](#getv1procurementtendersnoticedocuments) - Get a SICAP tender's document signals and acknowledgement documents
-* [getV1ProcurementCoverage](#getv1procurementcoverage) - Report SICAP ingestion and coverage state per source family
+* [getCpvTopSuppliers](#getcpvtopsuppliers) - Top suppliers for a CPV code by reported award value
+* [getCpvTopAuthorities](#getcpvtopauthorities) - Top contracting authorities for a CPV code by reported award value
+* [listCpvDirectPurchases](#listcpvdirectpurchases) - List direct purchases for a CPV code
+* [listCpvDirectPurchaseAwards](#listcpvdirectpurchaseawards) - List direct-purchase awards for a CPV code
+* [listCompanyDirectPurchaseAwards](#listcompanydirectpurchaseawards) - List a company's direct-purchase awards by CUI
+* [listCompanySupplierIssues](#listcompanysupplierissues) - List the supplier issues (documente constatatoare) recorded for a company by CUI
+* [getSupplierIssue](#getsupplierissue) - Get one supplier issue (document constatator) by its ack_doc_id
+* [listTenders](#listtenders) - List SICAP tenders
+* [getTender](#gettender) - Get a SICAP tender with its versions and deadlines
+* [listTenderDocuments](#listtenderdocuments) - Get a SICAP tender's document signals and acknowledgement documents
+* [getCoverage](#getcoverage) - Report SICAP ingestion and coverage state per source family
 
 ## listCompanyContracts
 
@@ -89,6 +94,87 @@ run();
 ### Response
 
 **Promise\<[operations.GetV1ProcurementCompanyCuiContractsResponse](../../models/operations/get-v1-procurement-company-cui-contracts-response.md)\>**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| errors.ErrorEnvelope       | 400, 401, 403              | application/json           |
+| errors.ErrorEnvelope       | 429                        | application/json           |
+| errors.ErrorEnvelope       | 500, 502                   | application/json           |
+| errors.ErrorEnvelope       | 503                        | application/json           |
+| errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
+
+## listCompanyTenders
+
+List a company's public procurement tenders by CUI
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="get_v1_procurement_company_cui_tenders" method="get" path="/v1/procurement/company/{cui}/tenders" -->
+```typescript
+import { EasyApi } from "@digitap.eu/easyapi";
+
+const easyApi = new EasyApi({
+  apiKey: "<YOUR_BEARER_TOKEN_HERE>",
+});
+
+async function run() {
+  const result = await easyApi.procurement.listCompanyTenders({
+    cui: "<value>",
+  });
+
+  for await (const page of result) {
+    console.log(page);
+  }
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
+import { procurementListCompanyTenders } from "@digitap.eu/easyapi/funcs/procurement-list-company-tenders.js";
+
+// Use `EasyApiCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const easyApi = new EasyApiCore({
+  apiKey: "<YOUR_BEARER_TOKEN_HERE>",
+});
+
+async function run() {
+  const res = await procurementListCompanyTenders(easyApi, {
+    cui: "<value>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    for await (const page of result) {
+    console.log(page);
+  }
+  } else {
+    console.log("procurementListCompanyTenders failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetV1ProcurementCompanyCuiTendersRequest](../../models/operations/get-v1-procurement-company-cui-tenders-request.md)                                               | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.GetV1ProcurementCompanyCuiTendersResponse](../../models/operations/get-v1-procurement-company-cui-tenders-response.md)\>**
 
 ### Errors
 
@@ -412,7 +498,7 @@ run();
 | errors.ErrorEnvelope       | 503                        | application/json           |
 | errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
 
-## getV1ProcurementCpvCpvTopSuppliers
+## getCpvTopSuppliers
 
 Top suppliers for a CPV code by reported award value
 
@@ -427,7 +513,7 @@ const easyApi = new EasyApi({
 });
 
 async function run() {
-  const result = await easyApi.procurement.getV1ProcurementCpvCpvTopSuppliers("<value>");
+  const result = await easyApi.procurement.getCpvTopSuppliers("<value>");
 
   console.log(result);
 }
@@ -441,7 +527,7 @@ The standalone function version of this method:
 
 ```typescript
 import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
-import { procurementGetV1ProcurementCpvCpvTopSuppliers } from "@digitap.eu/easyapi/funcs/procurement-get-v1-procurement-cpv-cpv-top-suppliers.js";
+import { procurementGetCpvTopSuppliers } from "@digitap.eu/easyapi/funcs/procurement-get-cpv-top-suppliers.js";
 
 // Use `EasyApiCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -450,12 +536,12 @@ const easyApi = new EasyApiCore({
 });
 
 async function run() {
-  const res = await procurementGetV1ProcurementCpvCpvTopSuppliers(easyApi, "<value>");
+  const res = await procurementGetCpvTopSuppliers(easyApi, "<value>");
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("procurementGetV1ProcurementCpvCpvTopSuppliers failed:", res.error);
+    console.log("procurementGetCpvTopSuppliers failed:", res.error);
   }
 }
 
@@ -486,7 +572,7 @@ run();
 | errors.ErrorEnvelope       | 503                        | application/json           |
 | errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
 
-## getV1ProcurementCpvCpvTopAuthorities
+## getCpvTopAuthorities
 
 Top contracting authorities for a CPV code by reported award value
 
@@ -501,7 +587,7 @@ const easyApi = new EasyApi({
 });
 
 async function run() {
-  const result = await easyApi.procurement.getV1ProcurementCpvCpvTopAuthorities("<value>");
+  const result = await easyApi.procurement.getCpvTopAuthorities("<value>");
 
   console.log(result);
 }
@@ -515,7 +601,7 @@ The standalone function version of this method:
 
 ```typescript
 import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
-import { procurementGetV1ProcurementCpvCpvTopAuthorities } from "@digitap.eu/easyapi/funcs/procurement-get-v1-procurement-cpv-cpv-top-authorities.js";
+import { procurementGetCpvTopAuthorities } from "@digitap.eu/easyapi/funcs/procurement-get-cpv-top-authorities.js";
 
 // Use `EasyApiCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -524,12 +610,12 @@ const easyApi = new EasyApiCore({
 });
 
 async function run() {
-  const res = await procurementGetV1ProcurementCpvCpvTopAuthorities(easyApi, "<value>");
+  const res = await procurementGetCpvTopAuthorities(easyApi, "<value>");
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("procurementGetV1ProcurementCpvCpvTopAuthorities failed:", res.error);
+    console.log("procurementGetCpvTopAuthorities failed:", res.error);
   }
 }
 
@@ -560,7 +646,331 @@ run();
 | errors.ErrorEnvelope       | 503                        | application/json           |
 | errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
 
-## getV1ProcurementSupplierIssuesAckDocId
+## listCpvDirectPurchases
+
+List direct purchases for a CPV code
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="get_v1_procurement_cpv_cpv_direct_purchases" method="get" path="/v1/procurement/cpv/{cpv}/direct-purchases" -->
+```typescript
+import { EasyApi } from "@digitap.eu/easyapi";
+
+const easyApi = new EasyApi({
+  apiKey: "<YOUR_BEARER_TOKEN_HERE>",
+});
+
+async function run() {
+  const result = await easyApi.procurement.listCpvDirectPurchases({
+    cpv: "<value>",
+  });
+
+  for await (const page of result) {
+    console.log(page);
+  }
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
+import { procurementListCpvDirectPurchases } from "@digitap.eu/easyapi/funcs/procurement-list-cpv-direct-purchases.js";
+
+// Use `EasyApiCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const easyApi = new EasyApiCore({
+  apiKey: "<YOUR_BEARER_TOKEN_HERE>",
+});
+
+async function run() {
+  const res = await procurementListCpvDirectPurchases(easyApi, {
+    cpv: "<value>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    for await (const page of result) {
+    console.log(page);
+  }
+  } else {
+    console.log("procurementListCpvDirectPurchases failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetV1ProcurementCpvCpvDirectPurchasesRequest](../../models/operations/get-v1-procurement-cpv-cpv-direct-purchases-request.md)                                      | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.GetV1ProcurementCpvCpvDirectPurchasesResponse](../../models/operations/get-v1-procurement-cpv-cpv-direct-purchases-response.md)\>**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| errors.ErrorEnvelope       | 400, 401, 403              | application/json           |
+| errors.ErrorEnvelope       | 429                        | application/json           |
+| errors.ErrorEnvelope       | 500, 502                   | application/json           |
+| errors.ErrorEnvelope       | 503                        | application/json           |
+| errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
+
+## listCpvDirectPurchaseAwards
+
+List direct-purchase awards for a CPV code
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="get_v1_procurement_cpv_cpv_direct_purchase_awards" method="get" path="/v1/procurement/cpv/{cpv}/direct-purchase-awards" -->
+```typescript
+import { EasyApi } from "@digitap.eu/easyapi";
+
+const easyApi = new EasyApi({
+  apiKey: "<YOUR_BEARER_TOKEN_HERE>",
+});
+
+async function run() {
+  const result = await easyApi.procurement.listCpvDirectPurchaseAwards({
+    cpv: "<value>",
+  });
+
+  for await (const page of result) {
+    console.log(page);
+  }
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
+import { procurementListCpvDirectPurchaseAwards } from "@digitap.eu/easyapi/funcs/procurement-list-cpv-direct-purchase-awards.js";
+
+// Use `EasyApiCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const easyApi = new EasyApiCore({
+  apiKey: "<YOUR_BEARER_TOKEN_HERE>",
+});
+
+async function run() {
+  const res = await procurementListCpvDirectPurchaseAwards(easyApi, {
+    cpv: "<value>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    for await (const page of result) {
+    console.log(page);
+  }
+  } else {
+    console.log("procurementListCpvDirectPurchaseAwards failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetV1ProcurementCpvCpvDirectPurchaseAwardsRequest](../../models/operations/get-v1-procurement-cpv-cpv-direct-purchase-awards-request.md)                           | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.GetV1ProcurementCpvCpvDirectPurchaseAwardsResponse](../../models/operations/get-v1-procurement-cpv-cpv-direct-purchase-awards-response.md)\>**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| errors.ErrorEnvelope       | 400, 401, 403              | application/json           |
+| errors.ErrorEnvelope       | 429                        | application/json           |
+| errors.ErrorEnvelope       | 500, 502                   | application/json           |
+| errors.ErrorEnvelope       | 503                        | application/json           |
+| errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
+
+## listCompanyDirectPurchaseAwards
+
+List a company's direct-purchase awards by CUI
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="get_v1_procurement_company_cui_direct_purchase_awards" method="get" path="/v1/procurement/company/{cui}/direct-purchase-awards" -->
+```typescript
+import { EasyApi } from "@digitap.eu/easyapi";
+
+const easyApi = new EasyApi({
+  apiKey: "<YOUR_BEARER_TOKEN_HERE>",
+});
+
+async function run() {
+  const result = await easyApi.procurement.listCompanyDirectPurchaseAwards({
+    cui: "<value>",
+  });
+
+  for await (const page of result) {
+    console.log(page);
+  }
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
+import { procurementListCompanyDirectPurchaseAwards } from "@digitap.eu/easyapi/funcs/procurement-list-company-direct-purchase-awards.js";
+
+// Use `EasyApiCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const easyApi = new EasyApiCore({
+  apiKey: "<YOUR_BEARER_TOKEN_HERE>",
+});
+
+async function run() {
+  const res = await procurementListCompanyDirectPurchaseAwards(easyApi, {
+    cui: "<value>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    for await (const page of result) {
+    console.log(page);
+  }
+  } else {
+    console.log("procurementListCompanyDirectPurchaseAwards failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetV1ProcurementCompanyCuiDirectPurchaseAwardsRequest](../../models/operations/get-v1-procurement-company-cui-direct-purchase-awards-request.md)                   | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.GetV1ProcurementCompanyCuiDirectPurchaseAwardsResponse](../../models/operations/get-v1-procurement-company-cui-direct-purchase-awards-response.md)\>**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| errors.ErrorEnvelope       | 400, 401, 403              | application/json           |
+| errors.ErrorEnvelope       | 429                        | application/json           |
+| errors.ErrorEnvelope       | 500, 502                   | application/json           |
+| errors.ErrorEnvelope       | 503                        | application/json           |
+| errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
+
+## listCompanySupplierIssues
+
+List the supplier issues (documente constatatoare) recorded for a company by CUI
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="get_v1_procurement_company_cui_supplier_issues" method="get" path="/v1/procurement/company/{cui}/supplier-issues" -->
+```typescript
+import { EasyApi } from "@digitap.eu/easyapi";
+
+const easyApi = new EasyApi({
+  apiKey: "<YOUR_BEARER_TOKEN_HERE>",
+});
+
+async function run() {
+  const result = await easyApi.procurement.listCompanySupplierIssues({
+    cui: "<value>",
+  });
+
+  for await (const page of result) {
+    console.log(page);
+  }
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
+import { procurementListCompanySupplierIssues } from "@digitap.eu/easyapi/funcs/procurement-list-company-supplier-issues.js";
+
+// Use `EasyApiCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const easyApi = new EasyApiCore({
+  apiKey: "<YOUR_BEARER_TOKEN_HERE>",
+});
+
+async function run() {
+  const res = await procurementListCompanySupplierIssues(easyApi, {
+    cui: "<value>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    for await (const page of result) {
+    console.log(page);
+  }
+  } else {
+    console.log("procurementListCompanySupplierIssues failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetV1ProcurementCompanyCuiSupplierIssuesRequest](../../models/operations/get-v1-procurement-company-cui-supplier-issues-request.md)                                | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.GetV1ProcurementCompanyCuiSupplierIssuesResponse](../../models/operations/get-v1-procurement-company-cui-supplier-issues-response.md)\>**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| errors.ErrorEnvelope       | 400, 401, 403              | application/json           |
+| errors.ErrorEnvelope       | 429                        | application/json           |
+| errors.ErrorEnvelope       | 500, 502                   | application/json           |
+| errors.ErrorEnvelope       | 503                        | application/json           |
+| errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
+
+## getSupplierIssue
 
 Get one supplier issue (document constatator) by its ack_doc_id
 
@@ -575,7 +985,7 @@ const easyApi = new EasyApi({
 });
 
 async function run() {
-  const result = await easyApi.procurement.getV1ProcurementSupplierIssuesAckDocId("<id>");
+  const result = await easyApi.procurement.getSupplierIssue("<id>");
 
   console.log(result);
 }
@@ -589,7 +999,7 @@ The standalone function version of this method:
 
 ```typescript
 import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
-import { procurementGetV1ProcurementSupplierIssuesAckDocId } from "@digitap.eu/easyapi/funcs/procurement-get-v1-procurement-supplier-issues-ack-doc-id.js";
+import { procurementGetSupplierIssue } from "@digitap.eu/easyapi/funcs/procurement-get-supplier-issue.js";
 
 // Use `EasyApiCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -598,12 +1008,12 @@ const easyApi = new EasyApiCore({
 });
 
 async function run() {
-  const res = await procurementGetV1ProcurementSupplierIssuesAckDocId(easyApi, "<id>");
+  const res = await procurementGetSupplierIssue(easyApi, "<id>");
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("procurementGetV1ProcurementSupplierIssuesAckDocId failed:", res.error);
+    console.log("procurementGetSupplierIssue failed:", res.error);
   }
 }
 
@@ -633,7 +1043,7 @@ run();
 | errors.ErrorEnvelope       | 503                        | application/json           |
 | errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
 
-## getV1ProcurementTenders
+## listTenders
 
 List SICAP tenders
 
@@ -648,9 +1058,11 @@ const easyApi = new EasyApi({
 });
 
 async function run() {
-  const result = await easyApi.procurement.getV1ProcurementTenders({});
+  const result = await easyApi.procurement.listTenders({});
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -662,7 +1074,7 @@ The standalone function version of this method:
 
 ```typescript
 import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
-import { procurementGetV1ProcurementTenders } from "@digitap.eu/easyapi/funcs/procurement-get-v1-procurement-tenders.js";
+import { procurementListTenders } from "@digitap.eu/easyapi/funcs/procurement-list-tenders.js";
 
 // Use `EasyApiCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -671,12 +1083,14 @@ const easyApi = new EasyApiCore({
 });
 
 async function run() {
-  const res = await procurementGetV1ProcurementTenders(easyApi, {});
+  const res = await procurementListTenders(easyApi, {});
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
-    console.log("procurementGetV1ProcurementTenders failed:", res.error);
+    console.log("procurementListTenders failed:", res.error);
   }
 }
 
@@ -705,7 +1119,7 @@ run();
 | errors.ErrorEnvelope       | 500                        | application/json           |
 | errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
 
-## getV1ProcurementTendersNotice
+## getTender
 
 Get a SICAP tender with its versions and deadlines
 
@@ -720,7 +1134,7 @@ const easyApi = new EasyApi({
 });
 
 async function run() {
-  const result = await easyApi.procurement.getV1ProcurementTendersNotice({
+  const result = await easyApi.procurement.getTender({
     notice: "<value>",
   });
 
@@ -736,7 +1150,7 @@ The standalone function version of this method:
 
 ```typescript
 import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
-import { procurementGetV1ProcurementTendersNotice } from "@digitap.eu/easyapi/funcs/procurement-get-v1-procurement-tenders-notice.js";
+import { procurementGetTender } from "@digitap.eu/easyapi/funcs/procurement-get-tender.js";
 
 // Use `EasyApiCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -745,14 +1159,14 @@ const easyApi = new EasyApiCore({
 });
 
 async function run() {
-  const res = await procurementGetV1ProcurementTendersNotice(easyApi, {
+  const res = await procurementGetTender(easyApi, {
     notice: "<value>",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("procurementGetV1ProcurementTendersNotice failed:", res.error);
+    console.log("procurementGetTender failed:", res.error);
   }
 }
 
@@ -781,7 +1195,7 @@ run();
 | errors.ErrorEnvelope       | 500                        | application/json           |
 | errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
 
-## getV1ProcurementTendersNoticeDocuments
+## listTenderDocuments
 
 Get a SICAP tender's document signals and acknowledgement documents
 
@@ -796,11 +1210,13 @@ const easyApi = new EasyApi({
 });
 
 async function run() {
-  const result = await easyApi.procurement.getV1ProcurementTendersNoticeDocuments({
+  const result = await easyApi.procurement.listTenderDocuments({
     notice: "<value>",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -812,7 +1228,7 @@ The standalone function version of this method:
 
 ```typescript
 import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
-import { procurementGetV1ProcurementTendersNoticeDocuments } from "@digitap.eu/easyapi/funcs/procurement-get-v1-procurement-tenders-notice-documents.js";
+import { procurementListTenderDocuments } from "@digitap.eu/easyapi/funcs/procurement-list-tender-documents.js";
 
 // Use `EasyApiCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -821,14 +1237,16 @@ const easyApi = new EasyApiCore({
 });
 
 async function run() {
-  const res = await procurementGetV1ProcurementTendersNoticeDocuments(easyApi, {
+  const res = await procurementListTenderDocuments(easyApi, {
     notice: "<value>",
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
-    console.log("procurementGetV1ProcurementTendersNoticeDocuments failed:", res.error);
+    console.log("procurementListTenderDocuments failed:", res.error);
   }
 }
 
@@ -857,7 +1275,7 @@ run();
 | errors.ErrorEnvelope       | 500                        | application/json           |
 | errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
 
-## getV1ProcurementCoverage
+## getCoverage
 
 Report SICAP ingestion and coverage state per source family
 
@@ -872,7 +1290,7 @@ const easyApi = new EasyApi({
 });
 
 async function run() {
-  const result = await easyApi.procurement.getV1ProcurementCoverage();
+  const result = await easyApi.procurement.getCoverage();
 
   console.log(result);
 }
@@ -886,7 +1304,7 @@ The standalone function version of this method:
 
 ```typescript
 import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
-import { procurementGetV1ProcurementCoverage } from "@digitap.eu/easyapi/funcs/procurement-get-v1-procurement-coverage.js";
+import { procurementGetCoverage } from "@digitap.eu/easyapi/funcs/procurement-get-coverage.js";
 
 // Use `EasyApiCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -895,12 +1313,12 @@ const easyApi = new EasyApiCore({
 });
 
 async function run() {
-  const res = await procurementGetV1ProcurementCoverage(easyApi);
+  const res = await procurementGetCoverage(easyApi);
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("procurementGetV1ProcurementCoverage failed:", res.error);
+    console.log("procurementGetCoverage failed:", res.error);
   }
 }
 

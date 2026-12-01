@@ -3,8 +3,8 @@
  * @generated-id: 4c3cacefef5d
  */
 
-import { ratesGetV1RatesMoneyMarket } from "../funcs/rates-get-v1-rates-money-market.js";
-import { ratesGetV1RatesPolicy } from "../funcs/rates-get-v1-rates-policy.js";
+import { ratesGetMoneyMarket } from "../funcs/rates-get-money-market.js";
+import { ratesGetPolicy } from "../funcs/rates-get-policy.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
@@ -13,12 +13,12 @@ export class Rates extends ClientSDK {
   /**
    * Get Romania's policy rate, with the change points in a date range
    */
-  async getV1RatesPolicy(
+  async getPolicy(
     from?: string | undefined,
     to?: string | undefined,
     options?: RequestOptions,
   ): Promise<operations.GetV1RatesPolicyResponse> {
-    return unwrapAsync(ratesGetV1RatesPolicy(
+    return unwrapAsync(ratesGetPolicy(
       this,
       from,
       to,
@@ -29,12 +29,12 @@ export class Rates extends ClientSDK {
   /**
    * List Romania's interbank money market rates, monthly averages, as published by Eurostat
    */
-  async getV1RatesMoneyMarket(
+  async getMoneyMarket(
     from?: string | undefined,
     to?: string | undefined,
     options?: RequestOptions,
   ): Promise<operations.GetV1RatesMoneyMarketResponse> {
-    return unwrapAsync(ratesGetV1RatesMoneyMarket(
+    return unwrapAsync(ratesGetMoneyMarket(
       this,
       from,
       to,

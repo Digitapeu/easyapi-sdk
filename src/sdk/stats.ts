@@ -3,8 +3,8 @@
  * @generated-id: e140d810b0ba
  */
 
+import { statsGetEcbSeries } from "../funcs/stats-get-ecb-series.js";
 import { statsGetMatrix } from "../funcs/stats-get-matrix.js";
-import { statsGetV1StatsEcb } from "../funcs/stats-get-v1-stats-ecb.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
@@ -29,11 +29,11 @@ export class Stats extends ClientSDK {
   /**
    * Get ECB Data Portal series for Romania (datasets BSI, MIR, IRS) by series key and period
    */
-  async getV1StatsEcb(
+  async getEcbSeries(
     request: operations.GetV1StatsEcbRequest,
     options?: RequestOptions,
   ): Promise<operations.GetV1StatsEcbResponse> {
-    return unwrapAsync(statsGetV1StatsEcb(
+    return unwrapAsync(statsGetEcbSeries(
       this,
       request,
       options,

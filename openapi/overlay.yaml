@@ -607,6 +607,199 @@ actions:
     update:
       x-speakeasy-group: stats
       x-speakeasy-name-override: getMatrix
+  - target: '$.paths.*.*.parameters[?(@.schema.not)]'
+    description: 'A parameter the API rejects (schema "not: {}") is not part of the SDK; Speakeasy skips the whole operation on a "not" schema'
+    remove: true
+  - target: '$.paths[''/v1/company/{cui}/insolvency''].get'
+    description: 'company.insolvency'
+    update:
+      x-speakeasy-group: company
+      x-speakeasy-name-override: insolvency
+  - target: '$.paths[''/v1/company/{cui}/lei''].get'
+    description: 'company.lei'
+    update:
+      x-speakeasy-group: company
+      x-speakeasy-name-override: lei
+  - target: '$.paths[''/v1/fx/rates/series''].get'
+    description: 'fx.getRateSeries'
+    update:
+      x-speakeasy-group: fx
+      x-speakeasy-name-override: getRateSeries
+  - target: '$.paths[''/v1/rates/policy''].get'
+    description: 'rates.getPolicy'
+    update:
+      x-speakeasy-group: rates
+      x-speakeasy-name-override: getPolicy
+  - target: '$.paths[''/v1/rates/money-market''].get'
+    description: 'rates.getMoneyMarket'
+    update:
+      x-speakeasy-group: rates
+      x-speakeasy-name-override: getMoneyMarket
+  - target: '$.paths[''/v1/financial-institutions''].get'
+    description: 'financialInstitutions.list'
+    update:
+      x-speakeasy-group: financialInstitutions
+      x-speakeasy-name-override: list
+  - target: '$.paths[''/v1/financial-institutions/payment''].get'
+    description: 'financialInstitutions.listPayment'
+    update:
+      x-speakeasy-group: financialInstitutions
+      x-speakeasy-name-override: listPayment
+  - target: '$.paths[''/v1/stats/ecb''].get'
+    description: 'stats.getEcbSeries'
+    update:
+      x-speakeasy-group: stats
+      x-speakeasy-name-override: getEcbSeries
+  - target: '$.paths[''/v1/case-law/decisions''].get'
+    description: 'caseLaw.listDecisions'
+    update:
+      x-speakeasy-group: caseLaw
+      x-speakeasy-name-override: listDecisions
+      x-speakeasy-pagination:
+        type: cursor
+        inputs:
+          - name: cursor
+            in: parameters
+            type: cursor
+        outputs:
+          nextCursor: $.data.next_cursor
+          results: $.data.items
+  - target: '$.paths[''/v1/case-law/decisions/changes''].get'
+    description: 'caseLaw.listDecisionChanges'
+    update:
+      x-speakeasy-group: caseLaw
+      x-speakeasy-name-override: listDecisionChanges
+      x-speakeasy-pagination:
+        type: cursor
+        inputs:
+          - name: cursor
+            in: parameters
+            type: cursor
+        outputs:
+          nextCursor: $.data.next_cursor
+          results: $.data.items
+  - target: '$.paths[''/v1/case-law/decisions/{id}''].get'
+    description: 'caseLaw.getDecision'
+    update:
+      x-speakeasy-group: caseLaw
+      x-speakeasy-name-override: getDecision
+  - target: '$.paths[''/v1/procurement/coverage''].get'
+    description: 'procurement.getCoverage'
+    update:
+      x-speakeasy-group: procurement
+      x-speakeasy-name-override: getCoverage
+  - target: '$.paths[''/v1/procurement/cpv/{cpv}/top-suppliers''].get'
+    description: 'procurement.getCpvTopSuppliers'
+    update:
+      x-speakeasy-group: procurement
+      x-speakeasy-name-override: getCpvTopSuppliers
+  - target: '$.paths[''/v1/procurement/cpv/{cpv}/top-authorities''].get'
+    description: 'procurement.getCpvTopAuthorities'
+    update:
+      x-speakeasy-group: procurement
+      x-speakeasy-name-override: getCpvTopAuthorities
+  - target: '$.paths[''/v1/procurement/cpv/{cpv}/direct-purchases''].get'
+    description: 'procurement.listCpvDirectPurchases'
+    update:
+      x-speakeasy-group: procurement
+      x-speakeasy-name-override: listCpvDirectPurchases
+      x-speakeasy-pagination:
+        type: offsetLimit
+        inputs:
+          - name: offset
+            in: parameters
+            type: offset
+          - name: limit
+            in: parameters
+            type: limit
+        outputs:
+          results: $.data.rows
+  - target: '$.paths[''/v1/procurement/cpv/{cpv}/direct-purchase-awards''].get'
+    description: 'procurement.listCpvDirectPurchaseAwards'
+    update:
+      x-speakeasy-group: procurement
+      x-speakeasy-name-override: listCpvDirectPurchaseAwards
+      x-speakeasy-pagination:
+        type: offsetLimit
+        inputs:
+          - name: offset
+            in: parameters
+            type: offset
+          - name: limit
+            in: parameters
+            type: limit
+        outputs:
+          results: $.data.rows
+  - target: '$.paths[''/v1/procurement/company/{cui}/direct-purchase-awards''].get'
+    description: 'procurement.listCompanyDirectPurchaseAwards'
+    update:
+      x-speakeasy-group: procurement
+      x-speakeasy-name-override: listCompanyDirectPurchaseAwards
+      x-speakeasy-pagination:
+        type: offsetLimit
+        inputs:
+          - name: offset
+            in: parameters
+            type: offset
+          - name: limit
+            in: parameters
+            type: limit
+        outputs:
+          results: $.data.rows
+  - target: '$.paths[''/v1/procurement/company/{cui}/supplier-issues''].get'
+    description: 'procurement.listCompanySupplierIssues'
+    update:
+      x-speakeasy-group: procurement
+      x-speakeasy-name-override: listCompanySupplierIssues
+      x-speakeasy-pagination:
+        type: offsetLimit
+        inputs:
+          - name: offset
+            in: parameters
+            type: offset
+          - name: limit
+            in: parameters
+            type: limit
+        outputs:
+          results: $.data.rows
+  - target: '$.paths[''/v1/procurement/supplier-issues/{ackDocId}''].get'
+    description: 'procurement.getSupplierIssue'
+    update:
+      x-speakeasy-group: procurement
+      x-speakeasy-name-override: getSupplierIssue
+  - target: '$.paths[''/v1/procurement/tenders''].get'
+    description: 'procurement.listTenders'
+    update:
+      x-speakeasy-group: procurement
+      x-speakeasy-name-override: listTenders
+      x-speakeasy-pagination:
+        type: cursor
+        inputs:
+          - name: cursor
+            in: parameters
+            type: cursor
+        outputs:
+          nextCursor: $.data.next_cursor
+          results: $.data.items
+  - target: '$.paths[''/v1/procurement/tenders/{notice}''].get'
+    description: 'procurement.getTender'
+    update:
+      x-speakeasy-group: procurement
+      x-speakeasy-name-override: getTender
+  - target: '$.paths[''/v1/procurement/tenders/{notice}/documents''].get'
+    description: 'procurement.listTenderDocuments'
+    update:
+      x-speakeasy-group: procurement
+      x-speakeasy-name-override: listTenderDocuments
+      x-speakeasy-pagination:
+        type: cursor
+        inputs:
+          - name: cursor
+            in: parameters
+            type: cursor
+        outputs:
+          nextCursor: $.data.next_cursor
+          results: $.data.items
   - target: '$.paths.*.get'
     description: 'Retry reads on throttling and transient upstream failures; the SDK honors Retry-After automatically'
     update:

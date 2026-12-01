@@ -7,7 +7,7 @@ TEMPO statistical matrices.
 ### Available Operations
 
 * [getMatrix](#getmatrix) - Fetch a TEMPO matrix dataset with optional dimension filters
-* [getV1StatsEcb](#getv1statsecb) - Get ECB Data Portal series for Romania (datasets BSI, MIR, IRS) by series key and period
+* [getEcbSeries](#getecbseries) - Get ECB Data Portal series for Romania (datasets BSI, MIR, IRS) by series key and period
 
 ## getMatrix
 
@@ -83,7 +83,7 @@ run();
 | errors.ErrorEnvelope       | 503                        | application/json           |
 | errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
 
-## getV1StatsEcb
+## getEcbSeries
 
 Get ECB Data Portal series for Romania (datasets BSI, MIR, IRS) by series key and period
 
@@ -98,7 +98,7 @@ const easyApi = new EasyApi({
 });
 
 async function run() {
-  const result = await easyApi.stats.getV1StatsEcb({
+  const result = await easyApi.stats.getEcbSeries({
     dataset: "BSI",
     key: "<key>",
   });
@@ -115,7 +115,7 @@ The standalone function version of this method:
 
 ```typescript
 import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
-import { statsGetV1StatsEcb } from "@digitap.eu/easyapi/funcs/stats-get-v1-stats-ecb.js";
+import { statsGetEcbSeries } from "@digitap.eu/easyapi/funcs/stats-get-ecb-series.js";
 
 // Use `EasyApiCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -124,7 +124,7 @@ const easyApi = new EasyApiCore({
 });
 
 async function run() {
-  const res = await statsGetV1StatsEcb(easyApi, {
+  const res = await statsGetEcbSeries(easyApi, {
     dataset: "BSI",
     key: "<key>",
   });
@@ -132,7 +132,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("statsGetV1StatsEcb failed:", res.error);
+    console.log("statsGetEcbSeries failed:", res.error);
   }
 }
 

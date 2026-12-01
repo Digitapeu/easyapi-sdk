@@ -314,9 +314,9 @@ run();
 
 ### [CaseLaw](docs/sdks/caselaw/README.md)
 
-* [getV1CaseLawDecisions](docs/sdks/caselaw/README.md#getv1caselawdecisions) - List ICCJ and CCR decisions
-* [getV1CaseLawDecisionsChanges](docs/sdks/caselaw/README.md#getv1caselawdecisionschanges) - Poll the court decisions change-feed since a given timestamp
-* [getV1CaseLawDecisionsId](docs/sdks/caselaw/README.md#getv1caselawdecisionsid) - Get one court decision
+* [listDecisions](docs/sdks/caselaw/README.md#listdecisions) - List ICCJ and CCR decisions
+* [listDecisionChanges](docs/sdks/caselaw/README.md#listdecisionchanges) - Poll the court decisions change-feed since a given timestamp
+* [getDecision](docs/sdks/caselaw/README.md#getdecision) - Get one court decision
 
 ### [Company](docs/sdks/company/README.md)
 
@@ -325,8 +325,8 @@ run();
 * [balance](docs/sdks/company/README.md#balance) - Get a company's last filed bilanț years in one call
 * [vatStatus](docs/sdks/company/README.md#vatstatus) - Get a company's focused VAT/registry status by CUI
 * [litigation](docs/sdks/company/README.md#litigation) - Find ECRIS court cases matching this company's legal name
-* [getV1CompanyCuiInsolvency](docs/sdks/company/README.md#getv1companycuiinsolvency) - List the insolvency cases (ECRIS) matching this company's legal name
-* [getV1CompanyCuiLei](docs/sdks/company/README.md#getv1companycuilei) - Find the GLEIF LEI record and parent entities for a company by CUI
+* [insolvency](docs/sdks/company/README.md#insolvency) - List the insolvency cases (ECRIS) matching this company's legal name
+* [lei](docs/sdks/company/README.md#lei) - Find the GLEIF LEI record and parent entities for a company by CUI
 * [batchGet](docs/sdks/company/README.md#batchget) - Look up up to 100 companies by CUI in one call
 
 ### [Connections](docs/sdks/connections/README.md)
@@ -365,13 +365,13 @@ run();
 
 ### [FinancialInstitutions](docs/sdks/financialinstitutions/README.md)
 
-* [getV1FinancialInstitutions](docs/sdks/financialinstitutions/README.md#getv1financialinstitutions) - List Romanian monetary financial institutions from the ECB list, optionally by category or name
-* [getV1FinancialInstitutionsPayment](docs/sdks/financialinstitutions/README.md#getv1financialinstitutionspayment) - List payment institutions, e-money institutions and their branches present in Romania, from the EBA PSD2 register
+* [list](docs/sdks/financialinstitutions/README.md#list) - List Romanian monetary financial institutions from the ECB list, optionally by category or name
+* [listPayment](docs/sdks/financialinstitutions/README.md#listpayment) - List payment institutions, e-money institutions and their branches present in Romania, from the EBA PSD2 register
 
 ### [Fx](docs/sdks/fx/README.md)
 
 * [listRates](docs/sdks/fx/README.md#listrates) - List the latest BNR reference rates, or the rates for a date
-* [getV1FxRatesSeries](docs/sdks/fx/README.md#getv1fxratesseries) - List one currency's BNR rate for every publication day in a date range
+* [getRateSeries](docs/sdks/fx/README.md#getrateseries) - List one currency's BNR rate for every publication day in a date range
 * [convert](docs/sdks/fx/README.md#convert) - Convert an amount between currencies at the latest rates, or at the rates for a date
 
 ### [Geo](docs/sdks/geo/README.md)
@@ -418,22 +418,27 @@ run();
 ### [Procurement](docs/sdks/procurement/README.md)
 
 * [listCompanyContracts](docs/sdks/procurement/README.md#listcompanycontracts) - List a company's public procurement contracts by CUI
+* [listCompanyTenders](docs/sdks/procurement/README.md#listcompanytenders) - List a company's public procurement tenders by CUI
 * [listCompanyDirectPurchases](docs/sdks/procurement/README.md#listcompanydirectpurchases) - List a company's public procurement direct purchases by CUI
 * [listCpvContracts](docs/sdks/procurement/README.md#listcpvcontracts) - List public procurement contracts for a CPV code
 * [getCpvAnalysis](docs/sdks/procurement/README.md#getcpvanalysis) - Get market analysis for a CPV code
 * [getContract](docs/sdks/procurement/README.md#getcontract) - Get a single public procurement contract's detail by number
-* [getV1ProcurementCpvCpvTopSuppliers](docs/sdks/procurement/README.md#getv1procurementcpvcpvtopsuppliers) - Top suppliers for a CPV code by reported award value
-* [getV1ProcurementCpvCpvTopAuthorities](docs/sdks/procurement/README.md#getv1procurementcpvcpvtopauthorities) - Top contracting authorities for a CPV code by reported award value
-* [getV1ProcurementSupplierIssuesAckDocId](docs/sdks/procurement/README.md#getv1procurementsupplierissuesackdocid) - Get one supplier issue (document constatator) by its ack_doc_id
-* [getV1ProcurementTenders](docs/sdks/procurement/README.md#getv1procurementtenders) - List SICAP tenders
-* [getV1ProcurementTendersNotice](docs/sdks/procurement/README.md#getv1procurementtendersnotice) - Get a SICAP tender with its versions and deadlines
-* [getV1ProcurementTendersNoticeDocuments](docs/sdks/procurement/README.md#getv1procurementtendersnoticedocuments) - Get a SICAP tender's document signals and acknowledgement documents
-* [getV1ProcurementCoverage](docs/sdks/procurement/README.md#getv1procurementcoverage) - Report SICAP ingestion and coverage state per source family
+* [getCpvTopSuppliers](docs/sdks/procurement/README.md#getcpvtopsuppliers) - Top suppliers for a CPV code by reported award value
+* [getCpvTopAuthorities](docs/sdks/procurement/README.md#getcpvtopauthorities) - Top contracting authorities for a CPV code by reported award value
+* [listCpvDirectPurchases](docs/sdks/procurement/README.md#listcpvdirectpurchases) - List direct purchases for a CPV code
+* [listCpvDirectPurchaseAwards](docs/sdks/procurement/README.md#listcpvdirectpurchaseawards) - List direct-purchase awards for a CPV code
+* [listCompanyDirectPurchaseAwards](docs/sdks/procurement/README.md#listcompanydirectpurchaseawards) - List a company's direct-purchase awards by CUI
+* [listCompanySupplierIssues](docs/sdks/procurement/README.md#listcompanysupplierissues) - List the supplier issues (documente constatatoare) recorded for a company by CUI
+* [getSupplierIssue](docs/sdks/procurement/README.md#getsupplierissue) - Get one supplier issue (document constatator) by its ack_doc_id
+* [listTenders](docs/sdks/procurement/README.md#listtenders) - List SICAP tenders
+* [getTender](docs/sdks/procurement/README.md#gettender) - Get a SICAP tender with its versions and deadlines
+* [listTenderDocuments](docs/sdks/procurement/README.md#listtenderdocuments) - Get a SICAP tender's document signals and acknowledgement documents
+* [getCoverage](docs/sdks/procurement/README.md#getcoverage) - Report SICAP ingestion and coverage state per source family
 
 ### [Rates](docs/sdks/rates/README.md)
 
-* [getV1RatesPolicy](docs/sdks/rates/README.md#getv1ratespolicy) - Get Romania's policy rate, with the change points in a date range
-* [getV1RatesMoneyMarket](docs/sdks/rates/README.md#getv1ratesmoneymarket) - List Romania's interbank money market rates, monthly averages, as published by Eurostat
+* [getPolicy](docs/sdks/rates/README.md#getpolicy) - Get Romania's policy rate, with the change points in a date range
+* [getMoneyMarket](docs/sdks/rates/README.md#getmoneymarket) - List Romania's interbank money market rates, monthly averages, as published by Eurostat
 
 ### [Reges.Contracts](docs/sdks/contracts/README.md)
 
@@ -461,7 +466,7 @@ run();
 ### [Stats](docs/sdks/stats/README.md)
 
 * [getMatrix](docs/sdks/stats/README.md#getmatrix) - Fetch a TEMPO matrix dataset with optional dimension filters
-* [getV1StatsEcb](docs/sdks/stats/README.md#getv1statsecb) - Get ECB Data Portal series for Romania (datasets BSI, MIR, IRS) by series key and period
+* [getEcbSeries](docs/sdks/stats/README.md#getecbseries) - Get ECB Data Portal series for Romania (datasets BSI, MIR, IRS) by series key and period
 
 ### [Vat](docs/sdks/vat/README.md)
 
@@ -491,15 +496,15 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`bankGetTreasury`](docs/sdks/bank/README.md#gettreasury) - Look up ANAF treasury IBANs for a CUI
 - [`bankListInstitutions`](docs/sdks/bank/README.md#listinstitutions) - List the bank institutions available for a connection
 - [`bankValidateIban`](docs/sdks/bank/README.md#validateiban) - Validate an IBAN's structure and resolve its RO bank code
-- [`caseLawGetV1CaseLawDecisions`](docs/sdks/caselaw/README.md#getv1caselawdecisions) - List ICCJ and CCR decisions
-- [`caseLawGetV1CaseLawDecisionsChanges`](docs/sdks/caselaw/README.md#getv1caselawdecisionschanges) - Poll the court decisions change-feed since a given timestamp
-- [`caseLawGetV1CaseLawDecisionsId`](docs/sdks/caselaw/README.md#getv1caselawdecisionsid) - Get one court decision
+- [`caseLawGetDecision`](docs/sdks/caselaw/README.md#getdecision) - Get one court decision
+- [`caseLawListDecisionChanges`](docs/sdks/caselaw/README.md#listdecisionchanges) - Poll the court decisions change-feed since a given timestamp
+- [`caseLawListDecisions`](docs/sdks/caselaw/README.md#listdecisions) - List ICCJ and CCR decisions
 - [`companyBalance`](docs/sdks/company/README.md#balance) - Get a company's last filed bilanț years in one call
 - [`companyBalanceByYear`](docs/sdks/company/README.md#balancebyyear) - Get a company's ANAF bilanț for a single filing year
 - [`companyBatchGet`](docs/sdks/company/README.md#batchget) - Look up up to 100 companies by CUI in one call
 - [`companyGet`](docs/sdks/company/README.md#get) - Look up a company's identity and VAT status by CUI
-- [`companyGetV1CompanyCuiInsolvency`](docs/sdks/company/README.md#getv1companycuiinsolvency) - List the insolvency cases (ECRIS) matching this company's legal name
-- [`companyGetV1CompanyCuiLei`](docs/sdks/company/README.md#getv1companycuilei) - Find the GLEIF LEI record and parent entities for a company by CUI
+- [`companyInsolvency`](docs/sdks/company/README.md#insolvency) - List the insolvency cases (ECRIS) matching this company's legal name
+- [`companyLei`](docs/sdks/company/README.md#lei) - Find the GLEIF LEI record and parent entities for a company by CUI
 - [`companyLitigation`](docs/sdks/company/README.md#litigation) - Find ECRIS court cases matching this company's legal name
 - [`companyVatStatus`](docs/sdks/company/README.md#vatstatus) - Get a company's focused VAT/registry status by CUI
 - [`connectionsCreate`](docs/sdks/connections/README.md#create) - Request a gov connection (returns the dashboard consent URL)
@@ -521,10 +526,10 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`etransportJobsGet`](docs/sdks/etransportjobs/README.md#get) - Read one e-Transport submission job
 - [`etransportJobsList`](docs/sdks/etransportjobs/README.md#list) - List e-Transport submission jobs, newest first
 - [`etransportModify`](docs/sdks/etransport/README.md#modify) - Modify an e-Transport declaration by UIT
-- [`financialInstitutionsGetV1FinancialInstitutions`](docs/sdks/financialinstitutions/README.md#getv1financialinstitutions) - List Romanian monetary financial institutions from the ECB list, optionally by category or name
-- [`financialInstitutionsGetV1FinancialInstitutionsPayment`](docs/sdks/financialinstitutions/README.md#getv1financialinstitutionspayment) - List payment institutions, e-money institutions and their branches present in Romania, from the EBA PSD2 register
+- [`financialInstitutionsList`](docs/sdks/financialinstitutions/README.md#list) - List Romanian monetary financial institutions from the ECB list, optionally by category or name
+- [`financialInstitutionsListPayment`](docs/sdks/financialinstitutions/README.md#listpayment) - List payment institutions, e-money institutions and their branches present in Romania, from the EBA PSD2 register
 - [`fxConvert`](docs/sdks/fx/README.md#convert) - Convert an amount between currencies at the latest rates, or at the rates for a date
-- [`fxGetV1FxRatesSeries`](docs/sdks/fx/README.md#getv1fxratesseries) - List one currency's BNR rate for every publication day in a date range
+- [`fxGetRateSeries`](docs/sdks/fx/README.md#getrateseries) - List one currency's BNR rate for every publication day in a date range
 - [`fxListRates`](docs/sdks/fx/README.md#listrates) - List the latest BNR reference rates, or the rates for a date
 - [`geoGetParcel`](docs/sdks/geo/README.md#getparcel) - Look up a cadastral parcel by coordinates or INSPIRE id
 - [`healthCheck`](docs/sdks/health/README.md#check) - Report db/redis/ANAF reachability
@@ -547,19 +552,24 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`legislationMonitorulOficialListIssues`](docs/sdks/monitoruloficial/README.md#listissues) - List Monitorul Oficial issues
 - [`meGet`](docs/sdks/me/README.md#get) - Get the resolved business, tier, effective scopes, and limits
 - [`procurementGetContract`](docs/sdks/procurement/README.md#getcontract) - Get a single public procurement contract's detail by number
+- [`procurementGetCoverage`](docs/sdks/procurement/README.md#getcoverage) - Report SICAP ingestion and coverage state per source family
 - [`procurementGetCpvAnalysis`](docs/sdks/procurement/README.md#getcpvanalysis) - Get market analysis for a CPV code
-- [`procurementGetV1ProcurementCoverage`](docs/sdks/procurement/README.md#getv1procurementcoverage) - Report SICAP ingestion and coverage state per source family
-- [`procurementGetV1ProcurementCpvCpvTopAuthorities`](docs/sdks/procurement/README.md#getv1procurementcpvcpvtopauthorities) - Top contracting authorities for a CPV code by reported award value
-- [`procurementGetV1ProcurementCpvCpvTopSuppliers`](docs/sdks/procurement/README.md#getv1procurementcpvcpvtopsuppliers) - Top suppliers for a CPV code by reported award value
-- [`procurementGetV1ProcurementSupplierIssuesAckDocId`](docs/sdks/procurement/README.md#getv1procurementsupplierissuesackdocid) - Get one supplier issue (document constatator) by its ack_doc_id
-- [`procurementGetV1ProcurementTenders`](docs/sdks/procurement/README.md#getv1procurementtenders) - List SICAP tenders
-- [`procurementGetV1ProcurementTendersNotice`](docs/sdks/procurement/README.md#getv1procurementtendersnotice) - Get a SICAP tender with its versions and deadlines
-- [`procurementGetV1ProcurementTendersNoticeDocuments`](docs/sdks/procurement/README.md#getv1procurementtendersnoticedocuments) - Get a SICAP tender's document signals and acknowledgement documents
+- [`procurementGetCpvTopAuthorities`](docs/sdks/procurement/README.md#getcpvtopauthorities) - Top contracting authorities for a CPV code by reported award value
+- [`procurementGetCpvTopSuppliers`](docs/sdks/procurement/README.md#getcpvtopsuppliers) - Top suppliers for a CPV code by reported award value
+- [`procurementGetSupplierIssue`](docs/sdks/procurement/README.md#getsupplierissue) - Get one supplier issue (document constatator) by its ack_doc_id
+- [`procurementGetTender`](docs/sdks/procurement/README.md#gettender) - Get a SICAP tender with its versions and deadlines
 - [`procurementListCompanyContracts`](docs/sdks/procurement/README.md#listcompanycontracts) - List a company's public procurement contracts by CUI
+- [`procurementListCompanyDirectPurchaseAwards`](docs/sdks/procurement/README.md#listcompanydirectpurchaseawards) - List a company's direct-purchase awards by CUI
 - [`procurementListCompanyDirectPurchases`](docs/sdks/procurement/README.md#listcompanydirectpurchases) - List a company's public procurement direct purchases by CUI
+- [`procurementListCompanySupplierIssues`](docs/sdks/procurement/README.md#listcompanysupplierissues) - List the supplier issues (documente constatatoare) recorded for a company by CUI
+- [`procurementListCompanyTenders`](docs/sdks/procurement/README.md#listcompanytenders) - List a company's public procurement tenders by CUI
 - [`procurementListCpvContracts`](docs/sdks/procurement/README.md#listcpvcontracts) - List public procurement contracts for a CPV code
-- [`ratesGetV1RatesMoneyMarket`](docs/sdks/rates/README.md#getv1ratesmoneymarket) - List Romania's interbank money market rates, monthly averages, as published by Eurostat
-- [`ratesGetV1RatesPolicy`](docs/sdks/rates/README.md#getv1ratespolicy) - Get Romania's policy rate, with the change points in a date range
+- [`procurementListCpvDirectPurchaseAwards`](docs/sdks/procurement/README.md#listcpvdirectpurchaseawards) - List direct-purchase awards for a CPV code
+- [`procurementListCpvDirectPurchases`](docs/sdks/procurement/README.md#listcpvdirectpurchases) - List direct purchases for a CPV code
+- [`procurementListTenderDocuments`](docs/sdks/procurement/README.md#listtenderdocuments) - Get a SICAP tender's document signals and acknowledgement documents
+- [`procurementListTenders`](docs/sdks/procurement/README.md#listtenders) - List SICAP tenders
+- [`ratesGetMoneyMarket`](docs/sdks/rates/README.md#getmoneymarket) - List Romania's interbank money market rates, monthly averages, as published by Eurostat
+- [`ratesGetPolicy`](docs/sdks/rates/README.md#getpolicy) - Get Romania's policy rate, with the change points in a date range
 - [`regesContractsCreate`](docs/sdks/contracts/README.md#create) - Register a REGES employment contract, async
 - [`regesContractsTerminate`](docs/sdks/contracts/README.md#terminate) - Terminate a REGES employment contract, async
 - [`regesEmployeesList`](docs/sdks/employees/README.md#list) - List REGES employees for a connected company (CNP masked)
@@ -568,8 +578,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`spvDownloadDocument`](docs/sdks/spv/README.md#downloaddocument) - Download one SPV document as a binary stream
 - [`spvGetEtvaDecont`](docs/sdks/spv/README.md#getetvadecont) - Fetch the e-TVA pre-completed VAT return for a period
 - [`spvListMessages`](docs/sdks/spv/README.md#listmessages) - List SPV inbox messages
+- [`statsGetEcbSeries`](docs/sdks/stats/README.md#getecbseries) - Get ECB Data Portal series for Romania (datasets BSI, MIR, IRS) by series key and period
 - [`statsGetMatrix`](docs/sdks/stats/README.md#getmatrix) - Fetch a TEMPO matrix dataset with optional dimension filters
-- [`statsGetV1StatsEcb`](docs/sdks/stats/README.md#getv1statsecb) - Get ECB Data Portal series for Romania (datasets BSI, MIR, IRS) by series key and period
 - [`vatValidateVies`](docs/sdks/vat/README.md#validatevies) - Validate an EU VAT number against VIES
 
 </details>

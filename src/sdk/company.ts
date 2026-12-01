@@ -6,9 +6,9 @@
 import { companyBalanceByYear } from "../funcs/company-balance-by-year.js";
 import { companyBalance } from "../funcs/company-balance.js";
 import { companyBatchGet } from "../funcs/company-batch-get.js";
-import { companyGetV1CompanyCuiInsolvency } from "../funcs/company-get-v1-company-cui-insolvency.js";
-import { companyGetV1CompanyCuiLei } from "../funcs/company-get-v1-company-cui-lei.js";
 import { companyGet } from "../funcs/company-get.js";
+import { companyInsolvency } from "../funcs/company-insolvency.js";
+import { companyLei } from "../funcs/company-lei.js";
 import { companyLitigation } from "../funcs/company-litigation.js";
 import { companyVatStatus } from "../funcs/company-vat-status.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
@@ -91,11 +91,11 @@ export class Company extends ClientSDK {
   /**
    * List the insolvency cases (ECRIS) matching this company's legal name
    */
-  async getV1CompanyCuiInsolvency(
+  async insolvency(
     request: operations.GetV1CompanyCuiInsolvencyRequest,
     options?: RequestOptions,
   ): Promise<operations.GetV1CompanyCuiInsolvencyResponse> {
-    return unwrapAsync(companyGetV1CompanyCuiInsolvency(
+    return unwrapAsync(companyInsolvency(
       this,
       request,
       options,
@@ -105,11 +105,11 @@ export class Company extends ClientSDK {
   /**
    * Find the GLEIF LEI record and parent entities for a company by CUI
    */
-  async getV1CompanyCuiLei(
+  async lei(
     cui: string,
     options?: RequestOptions,
   ): Promise<operations.GetV1CompanyCuiLeiResponse> {
-    return unwrapAsync(companyGetV1CompanyCuiLei(
+    return unwrapAsync(companyLei(
       this,
       cui,
       options,

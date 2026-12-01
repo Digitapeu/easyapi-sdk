@@ -4,7 +4,7 @@
  */
 
 import { fxConvert } from "../funcs/fx-convert.js";
-import { fxGetV1FxRatesSeries } from "../funcs/fx-get-v1-fx-rates-series.js";
+import { fxGetRateSeries } from "../funcs/fx-get-rate-series.js";
 import { fxListRates } from "../funcs/fx-list-rates.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "../models/operations/index.js";
@@ -28,11 +28,11 @@ export class Fx extends ClientSDK {
   /**
    * List one currency's BNR rate for every publication day in a date range
    */
-  async getV1FxRatesSeries(
+  async getRateSeries(
     request: operations.GetV1FxRatesSeriesRequest,
     options?: RequestOptions,
   ): Promise<operations.GetV1FxRatesSeriesResponse> {
-    return unwrapAsync(fxGetV1FxRatesSeries(
+    return unwrapAsync(fxGetRateSeries(
       this,
       request,
       options,
