@@ -3,22 +3,25 @@
  * @generated-id: 4c218e106bc3
  */
 
-import { caseLawGetV1CaseLawDecisionsChanges } from "../funcs/case-law-get-v1-case-law-decisions-changes.js";
-import { caseLawGetV1CaseLawDecisionsId } from "../funcs/case-law-get-v1-case-law-decisions-id.js";
-import { caseLawGetV1CaseLawDecisions } from "../funcs/case-law-get-v1-case-law-decisions.js";
+import { caseLawGetDecision } from "../funcs/case-law-get-decision.js";
+import { caseLawListDecisionChanges } from "../funcs/case-law-list-decision-changes.js";
+import { caseLawListDecisions } from "../funcs/case-law-list-decisions.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
+import { PageIterator, unwrapResultIterator } from "../types/operations.js";
 
 export class CaseLaw extends ClientSDK {
   /**
    * List ICCJ and CCR decisions
    */
-  async getV1CaseLawDecisions(
+  async listDecisions(
     request?: operations.GetV1CaseLawDecisionsRequest | undefined,
     options?: RequestOptions,
-  ): Promise<operations.GetV1CaseLawDecisionsResponse> {
-    return unwrapAsync(caseLawGetV1CaseLawDecisions(
+  ): Promise<
+    PageIterator<operations.GetV1CaseLawDecisionsResponse, { cursor: string }>
+  > {
+    return unwrapResultIterator(caseLawListDecisions(
       this,
       request,
       options,
@@ -28,11 +31,16 @@ export class CaseLaw extends ClientSDK {
   /**
    * Poll the court decisions change-feed since a given timestamp
    */
-  async getV1CaseLawDecisionsChanges(
+  async listDecisionChanges(
     request: operations.GetV1CaseLawDecisionsChangesRequest,
     options?: RequestOptions,
-  ): Promise<operations.GetV1CaseLawDecisionsChangesResponse> {
-    return unwrapAsync(caseLawGetV1CaseLawDecisionsChanges(
+  ): Promise<
+    PageIterator<
+      operations.GetV1CaseLawDecisionsChangesResponse,
+      { cursor: string }
+    >
+  > {
+    return unwrapResultIterator(caseLawListDecisionChanges(
       this,
       request,
       options,
@@ -42,12 +50,12 @@ export class CaseLaw extends ClientSDK {
   /**
    * Get one court decision
    */
-  async getV1CaseLawDecisionsId(
+  async getDecision(
     id: string,
     include?: operations.Include | undefined,
     options?: RequestOptions,
   ): Promise<operations.GetV1CaseLawDecisionsIdResponse> {
-    return unwrapAsync(caseLawGetV1CaseLawDecisionsId(
+    return unwrapAsync(caseLawGetDecision(
       this,
       id,
       include,

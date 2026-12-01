@@ -4,10 +4,10 @@
 
 ### Available Operations
 
-* [getV1RatesPolicy](#getv1ratespolicy) - Get Romania's policy rate, with the change points in a date range
-* [getV1RatesMoneyMarket](#getv1ratesmoneymarket) - List Romania's interbank money market rates, monthly averages, as published by Eurostat
+* [getPolicy](#getpolicy) - Get Romania's policy rate, with the change points in a date range
+* [getMoneyMarket](#getmoneymarket) - List Romania's interbank money market rates, monthly averages, as published by Eurostat
 
-## getV1RatesPolicy
+## getPolicy
 
 Get Romania's policy rate, with the change points in a date range
 
@@ -22,7 +22,7 @@ const easyApi = new EasyApi({
 });
 
 async function run() {
-  const result = await easyApi.rates.getV1RatesPolicy();
+  const result = await easyApi.rates.getPolicy();
 
   console.log(result);
 }
@@ -36,7 +36,7 @@ The standalone function version of this method:
 
 ```typescript
 import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
-import { ratesGetV1RatesPolicy } from "@digitap.eu/easyapi/funcs/rates-get-v1-rates-policy.js";
+import { ratesGetPolicy } from "@digitap.eu/easyapi/funcs/rates-get-policy.js";
 
 // Use `EasyApiCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -45,12 +45,12 @@ const easyApi = new EasyApiCore({
 });
 
 async function run() {
-  const res = await ratesGetV1RatesPolicy(easyApi);
+  const res = await ratesGetPolicy(easyApi);
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("ratesGetV1RatesPolicy failed:", res.error);
+    console.log("ratesGetPolicy failed:", res.error);
   }
 }
 
@@ -81,7 +81,7 @@ run();
 | errors.ErrorEnvelope       | 503                        | application/json           |
 | errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
 
-## getV1RatesMoneyMarket
+## getMoneyMarket
 
 List Romania's interbank money market rates, monthly averages, as published by Eurostat
 
@@ -96,7 +96,7 @@ const easyApi = new EasyApi({
 });
 
 async function run() {
-  const result = await easyApi.rates.getV1RatesMoneyMarket();
+  const result = await easyApi.rates.getMoneyMarket();
 
   console.log(result);
 }
@@ -110,7 +110,7 @@ The standalone function version of this method:
 
 ```typescript
 import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
-import { ratesGetV1RatesMoneyMarket } from "@digitap.eu/easyapi/funcs/rates-get-v1-rates-money-market.js";
+import { ratesGetMoneyMarket } from "@digitap.eu/easyapi/funcs/rates-get-money-market.js";
 
 // Use `EasyApiCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -119,12 +119,12 @@ const easyApi = new EasyApiCore({
 });
 
 async function run() {
-  const res = await ratesGetV1RatesMoneyMarket(easyApi);
+  const res = await ratesGetMoneyMarket(easyApi);
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("ratesGetV1RatesMoneyMarket failed:", res.error);
+    console.log("ratesGetMoneyMarket failed:", res.error);
   }
 }
 

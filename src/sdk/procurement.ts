@@ -4,17 +4,22 @@
  */
 
 import { procurementGetContract } from "../funcs/procurement-get-contract.js";
+import { procurementGetCoverage } from "../funcs/procurement-get-coverage.js";
 import { procurementGetCpvAnalysis } from "../funcs/procurement-get-cpv-analysis.js";
-import { procurementGetV1ProcurementCoverage } from "../funcs/procurement-get-v1-procurement-coverage.js";
-import { procurementGetV1ProcurementCpvCpvTopAuthorities } from "../funcs/procurement-get-v1-procurement-cpv-cpv-top-authorities.js";
-import { procurementGetV1ProcurementCpvCpvTopSuppliers } from "../funcs/procurement-get-v1-procurement-cpv-cpv-top-suppliers.js";
-import { procurementGetV1ProcurementSupplierIssuesAckDocId } from "../funcs/procurement-get-v1-procurement-supplier-issues-ack-doc-id.js";
-import { procurementGetV1ProcurementTendersNoticeDocuments } from "../funcs/procurement-get-v1-procurement-tenders-notice-documents.js";
-import { procurementGetV1ProcurementTendersNotice } from "../funcs/procurement-get-v1-procurement-tenders-notice.js";
-import { procurementGetV1ProcurementTenders } from "../funcs/procurement-get-v1-procurement-tenders.js";
+import { procurementGetCpvTopAuthorities } from "../funcs/procurement-get-cpv-top-authorities.js";
+import { procurementGetCpvTopSuppliers } from "../funcs/procurement-get-cpv-top-suppliers.js";
+import { procurementGetSupplierIssue } from "../funcs/procurement-get-supplier-issue.js";
+import { procurementGetTender } from "../funcs/procurement-get-tender.js";
 import { procurementListCompanyContracts } from "../funcs/procurement-list-company-contracts.js";
+import { procurementListCompanyDirectPurchaseAwards } from "../funcs/procurement-list-company-direct-purchase-awards.js";
 import { procurementListCompanyDirectPurchases } from "../funcs/procurement-list-company-direct-purchases.js";
+import { procurementListCompanySupplierIssues } from "../funcs/procurement-list-company-supplier-issues.js";
+import { procurementListCompanyTenders } from "../funcs/procurement-list-company-tenders.js";
 import { procurementListCpvContracts } from "../funcs/procurement-list-cpv-contracts.js";
+import { procurementListCpvDirectPurchaseAwards } from "../funcs/procurement-list-cpv-direct-purchase-awards.js";
+import { procurementListCpvDirectPurchases } from "../funcs/procurement-list-cpv-direct-purchases.js";
+import { procurementListTenderDocuments } from "../funcs/procurement-list-tender-documents.js";
+import { procurementListTenders } from "../funcs/procurement-list-tenders.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
@@ -34,6 +39,25 @@ export class Procurement extends ClientSDK {
     >
   > {
     return unwrapResultIterator(procurementListCompanyContracts(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List a company's public procurement tenders by CUI
+   */
+  async listCompanyTenders(
+    request: operations.GetV1ProcurementCompanyCuiTendersRequest,
+    options?: RequestOptions,
+  ): Promise<
+    PageIterator<
+      operations.GetV1ProcurementCompanyCuiTendersResponse,
+      { offset: number }
+    >
+  > {
+    return unwrapResultIterator(procurementListCompanyTenders(
       this,
       request,
       options,
@@ -109,12 +133,12 @@ export class Procurement extends ClientSDK {
   /**
    * Top suppliers for a CPV code by reported award value
    */
-  async getV1ProcurementCpvCpvTopSuppliers(
+  async getCpvTopSuppliers(
     cpv: string,
     limit?: number | undefined,
     options?: RequestOptions,
   ): Promise<operations.GetV1ProcurementCpvCpvTopSuppliersResponse> {
-    return unwrapAsync(procurementGetV1ProcurementCpvCpvTopSuppliers(
+    return unwrapAsync(procurementGetCpvTopSuppliers(
       this,
       cpv,
       limit,
@@ -125,12 +149,12 @@ export class Procurement extends ClientSDK {
   /**
    * Top contracting authorities for a CPV code by reported award value
    */
-  async getV1ProcurementCpvCpvTopAuthorities(
+  async getCpvTopAuthorities(
     cpv: string,
     limit?: number | undefined,
     options?: RequestOptions,
   ): Promise<operations.GetV1ProcurementCpvCpvTopAuthoritiesResponse> {
-    return unwrapAsync(procurementGetV1ProcurementCpvCpvTopAuthorities(
+    return unwrapAsync(procurementGetCpvTopAuthorities(
       this,
       cpv,
       limit,
@@ -139,13 +163,89 @@ export class Procurement extends ClientSDK {
   }
 
   /**
+   * List direct purchases for a CPV code
+   */
+  async listCpvDirectPurchases(
+    request: operations.GetV1ProcurementCpvCpvDirectPurchasesRequest,
+    options?: RequestOptions,
+  ): Promise<
+    PageIterator<
+      operations.GetV1ProcurementCpvCpvDirectPurchasesResponse,
+      { offset: number }
+    >
+  > {
+    return unwrapResultIterator(procurementListCpvDirectPurchases(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List direct-purchase awards for a CPV code
+   */
+  async listCpvDirectPurchaseAwards(
+    request: operations.GetV1ProcurementCpvCpvDirectPurchaseAwardsRequest,
+    options?: RequestOptions,
+  ): Promise<
+    PageIterator<
+      operations.GetV1ProcurementCpvCpvDirectPurchaseAwardsResponse,
+      { offset: number }
+    >
+  > {
+    return unwrapResultIterator(procurementListCpvDirectPurchaseAwards(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List a company's direct-purchase awards by CUI
+   */
+  async listCompanyDirectPurchaseAwards(
+    request: operations.GetV1ProcurementCompanyCuiDirectPurchaseAwardsRequest,
+    options?: RequestOptions,
+  ): Promise<
+    PageIterator<
+      operations.GetV1ProcurementCompanyCuiDirectPurchaseAwardsResponse,
+      { offset: number }
+    >
+  > {
+    return unwrapResultIterator(procurementListCompanyDirectPurchaseAwards(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List the supplier issues (documente constatatoare) recorded for a company by CUI
+   */
+  async listCompanySupplierIssues(
+    request: operations.GetV1ProcurementCompanyCuiSupplierIssuesRequest,
+    options?: RequestOptions,
+  ): Promise<
+    PageIterator<
+      operations.GetV1ProcurementCompanyCuiSupplierIssuesResponse,
+      { offset: number }
+    >
+  > {
+    return unwrapResultIterator(procurementListCompanySupplierIssues(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Get one supplier issue (document constatator) by its ack_doc_id
    */
-  async getV1ProcurementSupplierIssuesAckDocId(
+  async getSupplierIssue(
     ackDocId: string,
     options?: RequestOptions,
   ): Promise<operations.GetV1ProcurementSupplierIssuesAckDocIdResponse> {
-    return unwrapAsync(procurementGetV1ProcurementSupplierIssuesAckDocId(
+    return unwrapAsync(procurementGetSupplierIssue(
       this,
       ackDocId,
       options,
@@ -155,11 +255,13 @@ export class Procurement extends ClientSDK {
   /**
    * List SICAP tenders
    */
-  async getV1ProcurementTenders(
+  async listTenders(
     request?: operations.GetV1ProcurementTendersRequest | undefined,
     options?: RequestOptions,
-  ): Promise<operations.GetV1ProcurementTendersResponse> {
-    return unwrapAsync(procurementGetV1ProcurementTenders(
+  ): Promise<
+    PageIterator<operations.GetV1ProcurementTendersResponse, { cursor: string }>
+  > {
+    return unwrapResultIterator(procurementListTenders(
       this,
       request,
       options,
@@ -169,11 +271,11 @@ export class Procurement extends ClientSDK {
   /**
    * Get a SICAP tender with its versions and deadlines
    */
-  async getV1ProcurementTendersNotice(
+  async getTender(
     request: operations.GetV1ProcurementTendersNoticeRequest,
     options?: RequestOptions,
   ): Promise<operations.GetV1ProcurementTendersNoticeResponse> {
-    return unwrapAsync(procurementGetV1ProcurementTendersNotice(
+    return unwrapAsync(procurementGetTender(
       this,
       request,
       options,
@@ -183,11 +285,16 @@ export class Procurement extends ClientSDK {
   /**
    * Get a SICAP tender's document signals and acknowledgement documents
    */
-  async getV1ProcurementTendersNoticeDocuments(
+  async listTenderDocuments(
     request: operations.GetV1ProcurementTendersNoticeDocumentsRequest,
     options?: RequestOptions,
-  ): Promise<operations.GetV1ProcurementTendersNoticeDocumentsResponse> {
-    return unwrapAsync(procurementGetV1ProcurementTendersNoticeDocuments(
+  ): Promise<
+    PageIterator<
+      operations.GetV1ProcurementTendersNoticeDocumentsResponse,
+      { cursor: string }
+    >
+  > {
+    return unwrapResultIterator(procurementListTenderDocuments(
       this,
       request,
       options,
@@ -197,10 +304,10 @@ export class Procurement extends ClientSDK {
   /**
    * Report SICAP ingestion and coverage state per source family
    */
-  async getV1ProcurementCoverage(
+  async getCoverage(
     options?: RequestOptions,
   ): Promise<operations.GetV1ProcurementCoverageResponse> {
-    return unwrapAsync(procurementGetV1ProcurementCoverage(
+    return unwrapAsync(procurementGetCoverage(
       this,
       options,
     ));

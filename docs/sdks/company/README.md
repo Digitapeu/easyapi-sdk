@@ -11,8 +11,8 @@ Company identity, VAT status, balance sheets and litigation by CUI.
 * [balance](#balance) - Get a company's last filed bilanț years in one call
 * [vatStatus](#vatstatus) - Get a company's focused VAT/registry status by CUI
 * [litigation](#litigation) - Find ECRIS court cases matching this company's legal name
-* [getV1CompanyCuiInsolvency](#getv1companycuiinsolvency) - List the insolvency cases (ECRIS) matching this company's legal name
-* [getV1CompanyCuiLei](#getv1companycuilei) - Find the GLEIF LEI record and parent entities for a company by CUI
+* [insolvency](#insolvency) - List the insolvency cases (ECRIS) matching this company's legal name
+* [lei](#lei) - Find the GLEIF LEI record and parent entities for a company by CUI
 * [batchGet](#batchget) - Look up up to 100 companies by CUI in one call
 
 ## get
@@ -385,7 +385,7 @@ run();
 | errors.ErrorEnvelope       | 503                        | application/json           |
 | errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
 
-## getV1CompanyCuiInsolvency
+## insolvency
 
 List the insolvency cases (ECRIS) matching this company's legal name
 
@@ -400,7 +400,7 @@ const easyApi = new EasyApi({
 });
 
 async function run() {
-  const result = await easyApi.company.getV1CompanyCuiInsolvency({
+  const result = await easyApi.company.insolvency({
     cui: "<value>",
   });
 
@@ -416,7 +416,7 @@ The standalone function version of this method:
 
 ```typescript
 import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
-import { companyGetV1CompanyCuiInsolvency } from "@digitap.eu/easyapi/funcs/company-get-v1-company-cui-insolvency.js";
+import { companyInsolvency } from "@digitap.eu/easyapi/funcs/company-insolvency.js";
 
 // Use `EasyApiCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -425,14 +425,14 @@ const easyApi = new EasyApiCore({
 });
 
 async function run() {
-  const res = await companyGetV1CompanyCuiInsolvency(easyApi, {
+  const res = await companyInsolvency(easyApi, {
     cui: "<value>",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("companyGetV1CompanyCuiInsolvency failed:", res.error);
+    console.log("companyInsolvency failed:", res.error);
   }
 }
 
@@ -462,7 +462,7 @@ run();
 | errors.ErrorEnvelope       | 503                        | application/json           |
 | errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
 
-## getV1CompanyCuiLei
+## lei
 
 Find the GLEIF LEI record and parent entities for a company by CUI
 
@@ -477,7 +477,7 @@ const easyApi = new EasyApi({
 });
 
 async function run() {
-  const result = await easyApi.company.getV1CompanyCuiLei("<value>");
+  const result = await easyApi.company.lei("<value>");
 
   console.log(result);
 }
@@ -491,7 +491,7 @@ The standalone function version of this method:
 
 ```typescript
 import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
-import { companyGetV1CompanyCuiLei } from "@digitap.eu/easyapi/funcs/company-get-v1-company-cui-lei.js";
+import { companyLei } from "@digitap.eu/easyapi/funcs/company-lei.js";
 
 // Use `EasyApiCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -500,12 +500,12 @@ const easyApi = new EasyApiCore({
 });
 
 async function run() {
-  const res = await companyGetV1CompanyCuiLei(easyApi, "<value>");
+  const res = await companyLei(easyApi, "<value>");
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("companyGetV1CompanyCuiLei failed:", res.error);
+    console.log("companyLei failed:", res.error);
   }
 }
 

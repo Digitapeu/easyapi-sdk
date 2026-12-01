@@ -4,10 +4,10 @@
 
 ### Available Operations
 
-* [getV1FinancialInstitutions](#getv1financialinstitutions) - List Romanian monetary financial institutions from the ECB list, optionally by category or name
-* [getV1FinancialInstitutionsPayment](#getv1financialinstitutionspayment) - List payment institutions, e-money institutions and their branches present in Romania, from the EBA PSD2 register
+* [list](#list) - List Romanian monetary financial institutions from the ECB list, optionally by category or name
+* [listPayment](#listpayment) - List payment institutions, e-money institutions and their branches present in Romania, from the EBA PSD2 register
 
-## getV1FinancialInstitutions
+## list
 
 List Romanian monetary financial institutions from the ECB list, optionally by category or name
 
@@ -22,7 +22,7 @@ const easyApi = new EasyApi({
 });
 
 async function run() {
-  const result = await easyApi.financialInstitutions.getV1FinancialInstitutions();
+  const result = await easyApi.financialInstitutions.list();
 
   console.log(result);
 }
@@ -36,7 +36,7 @@ The standalone function version of this method:
 
 ```typescript
 import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
-import { financialInstitutionsGetV1FinancialInstitutions } from "@digitap.eu/easyapi/funcs/financial-institutions-get-v1-financial-institutions.js";
+import { financialInstitutionsList } from "@digitap.eu/easyapi/funcs/financial-institutions-list.js";
 
 // Use `EasyApiCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -45,12 +45,12 @@ const easyApi = new EasyApiCore({
 });
 
 async function run() {
-  const res = await financialInstitutionsGetV1FinancialInstitutions(easyApi);
+  const res = await financialInstitutionsList(easyApi);
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("financialInstitutionsGetV1FinancialInstitutions failed:", res.error);
+    console.log("financialInstitutionsList failed:", res.error);
   }
 }
 
@@ -81,7 +81,7 @@ run();
 | errors.ErrorEnvelope       | 503                        | application/json           |
 | errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
 
-## getV1FinancialInstitutionsPayment
+## listPayment
 
 List payment institutions, e-money institutions and their branches present in Romania, from the EBA PSD2 register
 
@@ -96,7 +96,7 @@ const easyApi = new EasyApi({
 });
 
 async function run() {
-  const result = await easyApi.financialInstitutions.getV1FinancialInstitutionsPayment();
+  const result = await easyApi.financialInstitutions.listPayment();
 
   console.log(result);
 }
@@ -110,7 +110,7 @@ The standalone function version of this method:
 
 ```typescript
 import { EasyApiCore } from "@digitap.eu/easyapi/core.js";
-import { financialInstitutionsGetV1FinancialInstitutionsPayment } from "@digitap.eu/easyapi/funcs/financial-institutions-get-v1-financial-institutions-payment.js";
+import { financialInstitutionsListPayment } from "@digitap.eu/easyapi/funcs/financial-institutions-list-payment.js";
 
 // Use `EasyApiCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -119,12 +119,12 @@ const easyApi = new EasyApiCore({
 });
 
 async function run() {
-  const res = await financialInstitutionsGetV1FinancialInstitutionsPayment(easyApi);
+  const res = await financialInstitutionsListPayment(easyApi);
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("financialInstitutionsGetV1FinancialInstitutionsPayment failed:", res.error);
+    console.log("financialInstitutionsListPayment failed:", res.error);
   }
 }
 
