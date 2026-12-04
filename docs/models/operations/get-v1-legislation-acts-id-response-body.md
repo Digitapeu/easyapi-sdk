@@ -35,6 +35,15 @@ let value: GetV1LegislationActsIdResponseBody = {
     coverageNote: "<value>",
     body: [],
     bodyText: "<value>",
+    repealObservation: {
+      result: "not_observed",
+      repealingActs: [],
+      wholeActEvents: [],
+      observedAt: new Date("2024-07-26T17:30:00.871Z"),
+      changedAt: null,
+      lastAttemptAt: new Date("2026-07-10T05:26:45.515Z"),
+      lastAttemptFailed: true,
+    },
   },
 };
 ```

@@ -35,7 +35,7 @@ export type ActId = {
   reason: string | null;
 };
 
-export type Act = {
+export type GetV1LegislationMonitorulOficialIssuesAct = {
   actId: ActId;
   title: string;
   type: string;
@@ -46,7 +46,7 @@ export type GetV1LegislationMonitorulOficialIssuesItem = {
   part: number;
   number: string;
   issuedOn: string;
-  acts: Array<Act>;
+  acts: Array<GetV1LegislationMonitorulOficialIssuesAct>;
   sourceUrl: string;
   sourceKind: "derived";
   documentVersion: string;
@@ -139,26 +139,33 @@ export function actIdFromJSON(
 }
 
 /** @internal */
-export const Act$inboundSchema: z.ZodMiniType<Act, unknown> = z.pipe(
-  z.object({
-    act_id: z.lazy(() => ActId$inboundSchema),
-    title: types.string(),
-    type: types.string(),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "act_id": "actId",
-    });
-  }),
-);
+export const GetV1LegislationMonitorulOficialIssuesAct$inboundSchema:
+  z.ZodMiniType<GetV1LegislationMonitorulOficialIssuesAct, unknown> = z.pipe(
+    z.object({
+      act_id: z.lazy(() => ActId$inboundSchema),
+      title: types.string(),
+      type: types.string(),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "act_id": "actId",
+      });
+    }),
+  );
 
-export function actFromJSON(
+export function getV1LegislationMonitorulOficialIssuesActFromJSON(
   jsonString: string,
-): SafeParseResult<Act, SDKValidationError> {
+): SafeParseResult<
+  GetV1LegislationMonitorulOficialIssuesAct,
+  SDKValidationError
+> {
   return safeParse(
     jsonString,
-    (x) => Act$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Act' from JSON`,
+    (x) =>
+      GetV1LegislationMonitorulOficialIssuesAct$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetV1LegislationMonitorulOficialIssuesAct' from JSON`,
   );
 }
 
@@ -170,7 +177,9 @@ export const GetV1LegislationMonitorulOficialIssuesItem$inboundSchema:
       part: types.number(),
       number: types.string(),
       issued_on: types.string(),
-      acts: z.array(z.lazy(() => Act$inboundSchema)),
+      acts: z.array(z.lazy(() =>
+        GetV1LegislationMonitorulOficialIssuesAct$inboundSchema
+      )),
       source_url: types.string(),
       source_kind: types.literal("derived"),
       document_version: types.string(),

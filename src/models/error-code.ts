@@ -28,6 +28,7 @@ export const ErrorCode = {
   ConnectionLimitReached: "connection_limit_reached",
   BusinessOffboarding: "business_offboarding",
   ConnectInProgress: "connect_in_progress",
+  CheckoutInProgress: "checkout_in_progress",
   ConnectionUnsupported: "connection_unsupported",
   ConnectExpired: "connect_expired",
   ScopeRetired: "scope_retired",
