@@ -1,16 +1,16 @@
 lockVersion: 2.0.0
 id: 71fb6f95-d3be-4d6a-a157-8d95e8c89923
 management:
-  docChecksum: 2f8e3175f8d28bb0fbe4382cb0c0ddfe
+  docChecksum: 6f1e51540ce750bdd3965b082c583b24
   docVersion: 1.0.0
   speakeasyVersion: 1.800.1
   generationVersion: 2.943.0
-  releaseVersion: 0.5.0
-  configChecksum: 4069d031fdc0aa63ef59bbb2e7426c3c
+  releaseVersion: 0.5.1
+  configChecksum: 2c4496ad22a130a4fa3a13ad61ed41dc
 persistentEdits:
-  generation_id: e8641540-a418-44fe-b75a-2e841f63b4a5
-  pristine_commit_hash: b992a41912da3ea3c8700192f22cd780a761a03c
-  pristine_tree_hash: b9cef995577386bf5e0ccec2faaaf0012b96321b
+  generation_id: 00a905ac-f92f-4a88-a3bb-fa35b73af1ae
+  pristine_commit_hash: 5958b6e75dbbc0f1be9853e365b63a1e907de65b
+  pristine_tree_hash: a5cf9c8f0a2ae884907123b5b9627e80f0f99b71
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -67,8 +67,8 @@ trackedFiles:
     pristine_git_object: 08f95f4552349360b2c0b01802aa71ec3a55d2c2
   docs/models/error-code.md:
     id: a7fa0b50b903
-    last_write_checksum: sha1:add6134f5b62b45e5b820d730aedf62aa55011e6
-    pristine_git_object: 7c5468abe4f26a787a34de4b9a9212846966a55d
+    last_write_checksum: sha1:2b2906a8a6cad546a0466681b0284e46a209916d
+    pristine_git_object: 9e85a22e1f41c338cdfe94ff3b3728040aaa17dc
   docs/models/error-t.md:
     id: 7fb5e56408dd
     last_write_checksum: sha1:5f63e91db88c1fa7b3ac8c2f4e9143baf1a46b65
@@ -85,10 +85,6 @@ trackedFiles:
     id: 9f11f332c047
     last_write_checksum: sha1:2fce8237756dfa27c73d88225a7c815aa8a454f8
     pristine_git_object: 1e6c30b91138ba7fbe1252bdb421943e2a0f0103
-  docs/models/operations/act.md:
-    id: 35dc78948165
-    last_write_checksum: sha1:832b1c8850b95a517732d4cda6865deb7158ba72
-    pristine_git_object: e5e8d454411be4559229b4439752f386a923e940
   docs/models/operations/allowance-vat-category.md:
     id: 39589f955007
     last_write_checksum: sha1:2308772319a56275db3515ff2e7f7f6219547c86
@@ -149,6 +145,10 @@ trackedFiles:
     id: d331a771851c
     last_write_checksum: sha1:29c32ba87490103f5b0f4a3b55a602f4917d1c5f
     pristine_git_object: a9dda60c284b05a7b0aae84cb5f7c20d5b2cc97b
+  docs/models/operations/class.md:
+    id: 0e1035817c69
+    last_write_checksum: sha1:6866b7f672eb1200486c00f169c571846b723972
+    pristine_git_object: d9dcd0af6386e12816bd9dc4e2f26a0df226f75a
   docs/models/operations/classification.md:
     id: 373bd044d69e
     last_write_checksum: sha1:c0ea46e7b0fd2170e84ea5e87064b39ccf0a14cd
@@ -1537,14 +1537,18 @@ trackedFiles:
     id: cf4ef42225f1
     last_write_checksum: sha1:f6df9abb482a127fbf72dddfba11056c4113e555
     pristine_git_object: ab4851db6fb5fd244e059cea6af5557951842251
+  docs/models/operations/get-v1-legislation-acts-id-act.md:
+    id: d6d8ab891bf1
+    last_write_checksum: sha1:88a24d12ed88f41e0ed40f981e0f6a3705f01f7c
+    pristine_git_object: 932fa4c372d763c15f26b4f258b3637563311175
   docs/models/operations/get-v1-legislation-acts-id-body.md:
     id: 8f055b28be40
     last_write_checksum: sha1:820d4a2461a28a0219d12ce3c5e792923600c28e
     pristine_git_object: d397f9b37227f6cde878b317304272c464303ceb
   docs/models/operations/get-v1-legislation-acts-id-data.md:
     id: 2285c5b73c14
-    last_write_checksum: sha1:1d98470d69815d280af1c586188a18164d054d4f
-    pristine_git_object: 85b688562202659cc2059a175826c4bb24152869
+    last_write_checksum: sha1:2ac0d85e66ac531897c495c7d5fa0400b83e38e5
+    pristine_git_object: 9159fc96a55ec759512c96ec93707018f23eeafb
   docs/models/operations/get-v1-legislation-acts-id-kind.md:
     id: bb4a976a6b71
     last_write_checksum: sha1:be1bb613f7513076600743ef590a3ce882c4207d
@@ -1563,12 +1567,16 @@ trackedFiles:
     pristine_git_object: dbac72bcb1319440c5ffbc247b754d6f411db05e
   docs/models/operations/get-v1-legislation-acts-id-response-body.md:
     id: 88a36bbde77a
-    last_write_checksum: sha1:fb8425283b592654ab3e50eed94cc824327c0800
-    pristine_git_object: d63028ecdf77c02bc3bd3e4d799c2a98fa3aebe7
+    last_write_checksum: sha1:03409a682d15ba3e5b17255b60bc9cddf121dc27
+    pristine_git_object: 2204529d6bd269a37bb6b47d8e0b0a7764102c9e
   docs/models/operations/get-v1-legislation-acts-id-response.md:
     id: d825baaca5e8
-    last_write_checksum: sha1:1a1c4ba2c6a64da80f02e5c6172ada925dd23c02
-    pristine_git_object: c0703996b79a8b49e848f3ee2214af27126cbdb7
+    last_write_checksum: sha1:31d5de512a157ae116a5a18583d6c516a23bb10f
+    pristine_git_object: 24eb2f6cc1936818379663c412941882f69f427d
+  docs/models/operations/get-v1-legislation-acts-id-result.md:
+    id: a39ad82d64ca
+    last_write_checksum: sha1:1567f4ee8544fcc732ec3bd541094dc29c487eb7
+    pristine_git_object: f79eeadc85650b8577dec8bdba3f0ddababd13d4
   docs/models/operations/get-v1-legislation-acts-id-source-kind.md:
     id: 99887c87839b
     last_write_checksum: sha1:37810006bcd14ca1fc1f343eaa5c3d39c5167b6a
@@ -1655,8 +1663,8 @@ trackedFiles:
     pristine_git_object: 4912869a83a48b13c266bd5b4468186385f12be5
   docs/models/operations/get-v1-legislation-acts-item.md:
     id: 25158e79ad39
-    last_write_checksum: sha1:869d7a558ec4bc0718065292a86e73e6403f06f3
-    pristine_git_object: 380f07d91eb7597e8a89e66d5230d49826a4d2d7
+    last_write_checksum: sha1:3054dd94984a3745804eca473f6a63944a8d79c8
+    pristine_git_object: 2023a8cb29032ca8c131e5ed3b2296b1fad1e36e
   docs/models/operations/get-v1-legislation-acts-link.md:
     id: efdf41bbf579
     last_write_checksum: sha1:e9c3ddee78fed70e4b504402c07e49e209f2a52f
@@ -1667,8 +1675,8 @@ trackedFiles:
     pristine_git_object: 0e874fcc5312cf91a75fb5c1fa66b001691c1661
   docs/models/operations/get-v1-legislation-acts-request.md:
     id: c8eee728ca03
-    last_write_checksum: sha1:59b9cb22eba2610e2ffd50ceaa4a98e1dcd9a857
-    pristine_git_object: 74a3e86b956c0916e79d3c9a6fb44d2e2ed613d6
+    last_write_checksum: sha1:9a10273b133229e120bba353e8c1d9778286e2a5
+    pristine_git_object: ac1328a1a822665a0864ed1bc344a8168cdb4f11
   docs/models/operations/get-v1-legislation-acts-response-body.md:
     id: 40b38beb4840
     last_write_checksum: sha1:db5d5930977cbf4e21e7b1ba1d15735a736c2e53
@@ -1929,14 +1937,18 @@ trackedFiles:
     id: 485c0e317528
     last_write_checksum: sha1:dc83adc230c57e47cdf9239793b14bdd9482bb9c
     pristine_git_object: c11d5b313737f3aa66e806f6f914dee5e8050504
+  docs/models/operations/get-v1-legislation-monitorul-oficial-issues-act.md:
+    id: 7ee1b4ef07fe
+    last_write_checksum: sha1:30d527ed3c721f074b56169b6c4ee868d953dc21
+    pristine_git_object: 78f47a66ab05e06fc2d789fe655db4b5a7940f08
   docs/models/operations/get-v1-legislation-monitorul-oficial-issues-data.md:
     id: 60bcf80a1b54
     last_write_checksum: sha1:87bfb0bd7a6fc62fa708dd5b92bac238e4c65fca
     pristine_git_object: 04e9053ec12a25eca867b08540cbaa94d649da46
   docs/models/operations/get-v1-legislation-monitorul-oficial-issues-item.md:
     id: 01efd9221b22
-    last_write_checksum: sha1:f31a14db3501feaad227caabe82876f4afc7086e
-    pristine_git_object: a687fb150ba12993de5208688ad64243e61b1fdb
+    last_write_checksum: sha1:aeb8db15207820e336c7b02c4380335c82d307aa
+    pristine_git_object: c46fcf0efe4e091910e5c375d7d6f38b43b1788f
   docs/models/operations/get-v1-legislation-monitorul-oficial-issues-request.md:
     id: 2992d968eaf0
     last_write_checksum: sha1:29f7fc158bf6465263374b58247f9185e5eff261
@@ -3389,6 +3401,18 @@ trackedFiles:
     id: 3692450e13b3
     last_write_checksum: sha1:ff403713d0f508b75f4e1eee287c7aa702f277dc
     pristine_git_object: d8e8ece491b1bfc6661d12add1646241dac6ff1e
+  docs/models/operations/repeal-observation.md:
+    id: bc0cf121fc68
+    last_write_checksum: sha1:9c1b826ecc8a89ceae95b742368622c91cc8880d
+    pristine_git_object: cb8253b500f277e1349128a28068d6dae8458ad4
+  docs/models/operations/repeal-result.md:
+    id: 1dd7883b0529
+    last_write_checksum: sha1:eee31976c9116e4d75604feee4747d65af5184e7
+    pristine_git_object: beb9a96838bc0d95c8940bba93bb1ddd3aa8f5b6
+  docs/models/operations/repealing-act.md:
+    id: 50e38d0e7efe
+    last_write_checksum: sha1:af6011ce1bbf64f69e205d51b33970d2690b1273
+    pristine_git_object: 28806e801a94b34f4bc346e9cfc3b364df32fb50
   docs/models/operations/scope.md:
     id: 98c2fd6409a4
     last_write_checksum: sha1:cccff6ade9d936c2acc09cc9142f41ed41291ff2
@@ -3497,6 +3521,10 @@ trackedFiles:
     id: 9732a4b5a721
     last_write_checksum: sha1:80fc08acb5817b2e8fbbca921948d13daa15a80a
     pristine_git_object: 96d881e6f62fefa29900b975a7ab94ce13d007e1
+  docs/models/operations/whole-act-event.md:
+    id: 5448073ea46c
+    last_write_checksum: sha1:d6e81ba861fd4723b29c907b07cf197723de5d4d
+    pristine_git_object: 47a92be2d8727bf21a2715bf9b1ef10e7697ca2f
   docs/models/operations/window.md:
     id: 22a97bd1759f
     last_write_checksum: sha1:e120c57e0f2a16ac332829cf1c65c98d04b2c368
@@ -3621,6 +3649,7 @@ trackedFiles:
     id: 52cbe5afed92
     last_write_checksum: sha1:26657fafc7bc45ad91dd16d9ddb0db41c88804e9
     pristine_git_object: a0871c9273af4366cb95fab24eae3cce16009229
+    deleted: true
   examples/README.md:
     id: 9d0f69d6e677
     last_write_checksum: sha1:3e08627262c7e5f16ee3d7c77609a3200c7fb5d8
@@ -3635,8 +3664,8 @@ trackedFiles:
     pristine_git_object: 9b85865b5ec458bcb95a91e81103929980badf1e
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:c7276d343a4fd2431e4b98d915fb0df875d3f568
-    pristine_git_object: 2caa1cc2679cc836ecf59531d3160290bbdf7b28
+    last_write_checksum: sha1:2a26932e3c315ffff2bee0019f99ec4d2b170d19
+    pristine_git_object: f82d3d0e4875071a4f6a80547eb18106595204d8
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:aafbd7648e5591fac5944b44fbc0e42df88b67f1
@@ -3847,8 +3876,8 @@ trackedFiles:
     pristine_git_object: 322e74ec028e05212a894d15c8dd193eddbbb650
   src/funcs/legislation-acts-list.ts:
     id: fead973ef55e
-    last_write_checksum: sha1:fe077fbd1c92963e1edfc5480b3dc0e6f989c069
-    pristine_git_object: d4b24837fbb002e822899afcd8b515b73ebdc4ca
+    last_write_checksum: sha1:412c3040463bd7ec863cb01bf6531fbdee882c3e
+    pristine_git_object: 34a7067be583fccc2f1e1d6c55a970adad6b4b37
   src/funcs/legislation-bills-get.ts:
     id: c1c2b93f474a
     last_write_checksum: sha1:3d2122cce064a8840aa8b977edfd9bde2aaf8188
@@ -4027,8 +4056,8 @@ trackedFiles:
     pristine_git_object: 0b2543a00780f8844dcd1fbdcbc51a91262d91bc
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:36b71e644f0fb761619572547fe4df460aa57a32
-    pristine_git_object: b1127e0389d9c9fb68b9d02c687ab68fc5a146d4
+    last_write_checksum: sha1:5ab0fe0d0bb3a45a36df7663413873a02c48b62c
+    pristine_git_object: c8c285487e39ad5a338cac09c31fc28abe2bbb1e
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:b68a019ff91cf3d6e99cc0cad3f09c9517133713
@@ -4075,8 +4104,8 @@ trackedFiles:
     pristine_git_object: e4f870ddddfb3745e52ab6b53c168025243e28c3
   src/models/error-code.ts:
     id: 5d75f99d432b
-    last_write_checksum: sha1:a380e442d0e073c9191c87fe6f699d97daee13c4
-    pristine_git_object: c8a0c2861503758b05dedb2a7e217af72155ccae
+    last_write_checksum: sha1:113425f0c09b4b4a2a7deeaa2594719b0ef223ae
+    pristine_git_object: 60e9bd7d48cd199b7d0096a2fef5b04ad5e58ac3
   src/models/error-envelope.ts:
     id: 1925d97ab6b3
     last_write_checksum: sha1:03f0e7bdaeb12e74e78e377ca0b800bcf3e02d6d
@@ -4283,12 +4312,12 @@ trackedFiles:
     pristine_git_object: aa1b7b0806abd245c8d95ba6e0e74a5b5fb8f2be
   src/models/operations/get-v1-legislation-acts-id.ts:
     id: e44a0fa3321f
-    last_write_checksum: sha1:3da3b37852939c03e4c4297a7b08a86c7c95d655
-    pristine_git_object: bba30dd444cc5a670b6f321b66cf0aa33c1eb81e
+    last_write_checksum: sha1:8a85937a2a344c4e5e6a8e516808dd531a0aa555
+    pristine_git_object: c6a409b50b87509ab1d1a07cbad54699b8ab96fd
   src/models/operations/get-v1-legislation-acts.ts:
     id: ad9ab992be4d
-    last_write_checksum: sha1:c3b6d3d5b07b4d024a733b9a2209d719ad35750a
-    pristine_git_object: 7fae295072222ec4402223b49d352c6b16492079
+    last_write_checksum: sha1:b1d2023d301c40d30afacb8dffbc5cc00b5c4feb
+    pristine_git_object: 2e56f9240843daa3c4af92c38d0bc1108f3a9e30
   src/models/operations/get-v1-legislation-bills-changes.ts:
     id: 4f4acf818a97
     last_write_checksum: sha1:7fbabb8f6f69e813b2ecc7d5a207abf34ddc2d72
@@ -4319,8 +4348,8 @@ trackedFiles:
     pristine_git_object: 421222f3e46332c3d86bec80dba27799c6297b8b
   src/models/operations/get-v1-legislation-monitorul-oficial-issues.ts:
     id: 1667e869e66c
-    last_write_checksum: sha1:0f49dda9d70e65fc3bf2c2ff5ff1544bdf095d7e
-    pristine_git_object: ec05c9e258e7a0cceaf35bd5c480aa78db725597
+    last_write_checksum: sha1:80efaaa0aa2936a794f28389259798eb6d3c0ac7
+    pristine_git_object: f0fb9e57322fb9b3c164e0e015e83ef660efb5d7
   src/models/operations/get-v1-me.ts:
     id: e7cae2f9da33
     last_write_checksum: sha1:1f9950a80ba0cc7f694a5b4f97d2242397809102
@@ -5140,7 +5169,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"data": {"id": "<id>", "type": "<value>", "number": "<value>", "year": 276865, "title": "<value>", "issuer": "visa", "mo_reference": {"part": 124588, "number": "<value>", "issued_on": "<value>", "link": {"id": "<id>", "status": "unresolved", "reason": "<value>"}}, "in_force_on": "<value>", "current_version": "<value>", "source_url": "https://sentimental-bowler.net/", "source_kind": "senat", "document_version": "<value>", "retrieved_at": "2026-06-28T07:21:26.940Z", "content_hash": "<value>", "coverage_note": "<value>", "body": [], "body_text": "<value>"}}
+          application/json: {"data": {"id": "<id>", "type": "<value>", "number": "<value>", "year": 276865, "title": "<value>", "issuer": "visa", "mo_reference": {"part": 124588, "number": "<value>", "issued_on": "<value>", "link": {"id": "<id>", "status": "unresolved", "reason": "<value>"}}, "in_force_on": "<value>", "current_version": "<value>", "source_url": "https://sentimental-bowler.net/", "source_kind": "senat", "document_version": "<value>", "retrieved_at": "2026-06-28T07:21:26.940Z", "content_hash": "<value>", "coverage_note": "<value>", "body": [], "body_text": "<value>", "repeal_observation": {"result": "no_repeal_recorded", "repealing_acts": [], "whole_act_events": [{"section": "<value>", "label": "<value>", "class": "partial_repeal", "act": {"id": "<id>", "type": "<value>", "number": "<value>", "document_date": "<value>"}}], "observed_at": "2025-11-30T16:54:01.406Z", "changed_at": "2026-03-22T16:23:50.668Z", "last_attempt_at": "2025-12-26T05:09:01.425Z", "last_attempt_failed": true}}}
         "400":
           application/json: {"error": {"code": "hardening_gate_unmet", "message": "<value>"}}
         "401":

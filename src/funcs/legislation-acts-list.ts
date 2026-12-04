@@ -112,6 +112,7 @@ async function $do(
     "cursor": payload?.cursor,
     "limit": payload?.limit,
     "number": payload?.number,
+    "repeal_changed_since": payload?.repeal_changed_since,
     "type": payload?.type,
     "updated_since": payload?.updated_since,
     "year": payload?.year,

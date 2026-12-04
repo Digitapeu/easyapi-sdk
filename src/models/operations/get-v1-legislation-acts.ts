@@ -17,6 +17,10 @@ export type GetV1LegislationActsRequest = {
   number?: string | undefined;
   year?: number | undefined;
   updatedSince?: Date | undefined;
+  /**
+   * Only acts whose repeal observation changed at or after this instant, ordered by that instant (repeal_changed_at, id). An act at exactly that instant can repeat, never be missed. Cannot be combined with `updated_since`: that answers 400 validation_error.
+   */
+  repealChangedSince?: Date | undefined;
   cursor?: string | undefined;
   limit?: number | undefined;
 };
@@ -52,6 +56,20 @@ export type GetV1LegislationActsSourceKind = OpenEnum<
   typeof GetV1LegislationActsSourceKind
 >;
 
+/**
+ * What Portal Legislativ's 'Actiuni suferite' list records for the whole act, as of `observed_at`. `document_date` is the acting document's date, not the date the repeal took effect. `no_repeal_recorded` does not prove the act is in force: a repeal with exceptions is recorded per article.
+ */
+export const RepealResult = {
+  RepealRecorded: "repeal_recorded",
+  NoRepealRecorded: "no_repeal_recorded",
+  Indeterminate: "indeterminate",
+  NotObserved: "not_observed",
+} as const;
+/**
+ * What Portal Legislativ's 'Actiuni suferite' list records for the whole act, as of `observed_at`. `document_date` is the acting document's date, not the date the repeal took effect. `no_repeal_recorded` does not prove the act is in force: a repeal with exceptions is recorded per article.
+ */
+export type RepealResult = OpenEnum<typeof RepealResult>;
+
 export type GetV1LegislationActsItem = {
   id: string;
   type: string;
@@ -68,6 +86,18 @@ export type GetV1LegislationActsItem = {
   retrievedAt: Date;
   contentHash: string;
   coverageNote: string | null;
+  /**
+   * What Portal Legislativ's 'Actiuni suferite' list records for the whole act, as of `observed_at`. `document_date` is the acting document's date, not the date the repeal took effect. `no_repeal_recorded` does not prove the act is in force: a repeal with exceptions is recorded per article.
+   */
+  repealResult: RepealResult;
+  /**
+   * Last successful read of the act's 'Actiuni suferite' list.
+   */
+  repealObservedAt: Date | null;
+  /**
+   * Last time the repeal observation changed; the key for `repeal_changed_since` polling.
+   */
+  repealChangedAt: Date | null;
 };
 
 export type GetV1LegislationActsData = {
@@ -93,6 +123,7 @@ export type GetV1LegislationActsRequest$Outbound = {
   number?: string | undefined;
   year?: number | undefined;
   updated_since?: string | undefined;
+  repeal_changed_since?: string | undefined;
   cursor?: string | undefined;
   limit: number;
 };
@@ -109,12 +140,16 @@ export const GetV1LegislationActsRequest$outboundSchema: z.ZodMiniType<
     updatedSince: z.optional(
       z.pipe(z.date(), z.transform(v => v.toISOString())),
     ),
+    repealChangedSince: z.optional(
+      z.pipe(z.date(), z.transform(v => v.toISOString())),
+    ),
     cursor: z.optional(z.string()),
     limit: z._default(z.int(), 50),
   }),
   z.transform((v) => {
     return remap$(v, {
       updatedSince: "updated_since",
+      repealChangedSince: "repeal_changed_since",
     });
   }),
 );
@@ -190,6 +225,10 @@ export const GetV1LegislationActsSourceKind$inboundSchema: z.ZodMiniType<
 > = openEnums.inboundSchema(GetV1LegislationActsSourceKind);
 
 /** @internal */
+export const RepealResult$inboundSchema: z.ZodMiniType<RepealResult, unknown> =
+  openEnums.inboundSchema(RepealResult);
+
+/** @internal */
 export const GetV1LegislationActsItem$inboundSchema: z.ZodMiniType<
   GetV1LegislationActsItem,
   unknown
@@ -212,6 +251,9 @@ export const GetV1LegislationActsItem$inboundSchema: z.ZodMiniType<
     retrieved_at: types.date(),
     content_hash: types.string(),
     coverage_note: types.nullable(types.string()),
+    repeal_result: RepealResult$inboundSchema,
+    repeal_observed_at: types.nullable(types.date()),
+    repeal_changed_at: types.nullable(types.date()),
   }),
   z.transform((v) => {
     return remap$(v, {
@@ -224,6 +266,9 @@ export const GetV1LegislationActsItem$inboundSchema: z.ZodMiniType<
       "retrieved_at": "retrievedAt",
       "content_hash": "contentHash",
       "coverage_note": "coverageNote",
+      "repeal_result": "repealResult",
+      "repeal_observed_at": "repealObservedAt",
+      "repeal_changed_at": "repealChangedAt",
     });
   }),
 );

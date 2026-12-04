@@ -1,11 +1,11 @@
-# Act
+# GetV1LegislationMonitorulOficialIssuesAct
 
 ## Example Usage
 
 ```typescript
-import { Act } from "@digitap.eu/easyapi/models/operations";
+import { GetV1LegislationMonitorulOficialIssuesAct } from "@digitap.eu/easyapi/models/operations";
 
-let value: Act = {
+let value: GetV1LegislationMonitorulOficialIssuesAct = {
   actId: {
     id: "<id>",
     status: "resolved",

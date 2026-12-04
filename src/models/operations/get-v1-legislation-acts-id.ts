@@ -70,6 +70,80 @@ export type GetV1LegislationActsIdBody = {
   children: Array<any>;
 };
 
+/**
+ * What Portal Legislativ's 'Actiuni suferite' list records for the whole act, as of `observed_at`. `document_date` is the acting document's date, not the date the repeal took effect. `no_repeal_recorded` does not prove the act is in force: a repeal with exceptions is recorded per article.
+ */
+export const GetV1LegislationActsIdResult = {
+  RepealRecorded: "repeal_recorded",
+  NoRepealRecorded: "no_repeal_recorded",
+  Indeterminate: "indeterminate",
+  NotObserved: "not_observed",
+} as const;
+/**
+ * What Portal Legislativ's 'Actiuni suferite' list records for the whole act, as of `observed_at`. `document_date` is the acting document's date, not the date the repeal took effect. `no_repeal_recorded` does not prove the act is in force: a repeal with exceptions is recorded per article.
+ */
+export type GetV1LegislationActsIdResult = OpenEnum<
+  typeof GetV1LegislationActsIdResult
+>;
+
+export type RepealingAct = {
+  id: string;
+  type: string;
+  /**
+   * The acting document's number as the portal prints it; null for an act the portal lists without one.
+   */
+  number: string | null;
+  /**
+   * The acting document's own date, not the date the repeal took effect.
+   */
+  documentDate: string;
+};
+
+export const Class = {
+  Repeal: "repeal",
+  Restore: "restore",
+  PartialRepeal: "partial_repeal",
+  Neutral: "neutral",
+  Unrecognized: "unrecognized",
+} as const;
+export type Class = OpenEnum<typeof Class>;
+
+export type GetV1LegislationActsIdAct = {
+  id: string;
+  type: string;
+  /**
+   * The acting document's number as the portal prints it; null for an act the portal lists without one.
+   */
+  number: string | null;
+  /**
+   * The acting document's own date, not the date the repeal took effect.
+   */
+  documentDate: string;
+};
+
+export type WholeActEvent = {
+  section: string;
+  label: string;
+  class: Class;
+  act: GetV1LegislationActsIdAct;
+};
+
+/**
+ * What Portal Legislativ's 'Actiuni suferite' list records for the whole act, as of `observed_at`. `document_date` is the acting document's date, not the date the repeal took effect. `no_repeal_recorded` does not prove the act is in force: a repeal with exceptions is recorded per article.
+ */
+export type RepealObservation = {
+  /**
+   * What Portal Legislativ's 'Actiuni suferite' list records for the whole act, as of `observed_at`. `document_date` is the acting document's date, not the date the repeal took effect. `no_repeal_recorded` does not prove the act is in force: a repeal with exceptions is recorded per article.
+   */
+  result: GetV1LegislationActsIdResult;
+  repealingActs: Array<RepealingAct>;
+  wholeActEvents: Array<WholeActEvent>;
+  observedAt: Date | null;
+  changedAt: Date | null;
+  lastAttemptAt: Date | null;
+  lastAttemptFailed: boolean | null;
+};
+
 export type GetV1LegislationActsIdData = {
   id: string;
   type: string;
@@ -88,6 +162,10 @@ export type GetV1LegislationActsIdData = {
   coverageNote: string | null;
   body: Array<GetV1LegislationActsIdBody>;
   bodyText: string;
+  /**
+   * What Portal Legislativ's 'Actiuni suferite' list records for the whole act, as of `observed_at`. `document_date` is the acting document's date, not the date the repeal took effect. `no_repeal_recorded` does not prove the act is in force: a repeal with exceptions is recorded per article.
+   */
+  repealObservation: RepealObservation;
 };
 
 /**
@@ -215,6 +293,127 @@ export function getV1LegislationActsIdBodyFromJSON(
 }
 
 /** @internal */
+export const GetV1LegislationActsIdResult$inboundSchema: z.ZodMiniType<
+  GetV1LegislationActsIdResult,
+  unknown
+> = openEnums.inboundSchema(GetV1LegislationActsIdResult);
+
+/** @internal */
+export const RepealingAct$inboundSchema: z.ZodMiniType<RepealingAct, unknown> =
+  z.pipe(
+    z.object({
+      id: types.string(),
+      type: types.string(),
+      number: types.nullable(types.string()),
+      document_date: types.string(),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "document_date": "documentDate",
+      });
+    }),
+  );
+
+export function repealingActFromJSON(
+  jsonString: string,
+): SafeParseResult<RepealingAct, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RepealingAct$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RepealingAct' from JSON`,
+  );
+}
+
+/** @internal */
+export const Class$inboundSchema: z.ZodMiniType<Class, unknown> = openEnums
+  .inboundSchema(Class);
+
+/** @internal */
+export const GetV1LegislationActsIdAct$inboundSchema: z.ZodMiniType<
+  GetV1LegislationActsIdAct,
+  unknown
+> = z.pipe(
+  z.object({
+    id: types.string(),
+    type: types.string(),
+    number: types.nullable(types.string()),
+    document_date: types.string(),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "document_date": "documentDate",
+    });
+  }),
+);
+
+export function getV1LegislationActsIdActFromJSON(
+  jsonString: string,
+): SafeParseResult<GetV1LegislationActsIdAct, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetV1LegislationActsIdAct$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetV1LegislationActsIdAct' from JSON`,
+  );
+}
+
+/** @internal */
+export const WholeActEvent$inboundSchema: z.ZodMiniType<
+  WholeActEvent,
+  unknown
+> = z.object({
+  section: types.string(),
+  label: types.string(),
+  class: Class$inboundSchema,
+  act: z.lazy(() => GetV1LegislationActsIdAct$inboundSchema),
+});
+
+export function wholeActEventFromJSON(
+  jsonString: string,
+): SafeParseResult<WholeActEvent, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => WholeActEvent$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'WholeActEvent' from JSON`,
+  );
+}
+
+/** @internal */
+export const RepealObservation$inboundSchema: z.ZodMiniType<
+  RepealObservation,
+  unknown
+> = z.pipe(
+  z.object({
+    result: GetV1LegislationActsIdResult$inboundSchema,
+    repealing_acts: z.array(z.lazy(() => RepealingAct$inboundSchema)),
+    whole_act_events: z.array(z.lazy(() => WholeActEvent$inboundSchema)),
+    observed_at: types.nullable(types.date()),
+    changed_at: types.nullable(types.date()),
+    last_attempt_at: types.nullable(types.date()),
+    last_attempt_failed: types.nullable(types.boolean()),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "repealing_acts": "repealingActs",
+      "whole_act_events": "wholeActEvents",
+      "observed_at": "observedAt",
+      "changed_at": "changedAt",
+      "last_attempt_at": "lastAttemptAt",
+      "last_attempt_failed": "lastAttemptFailed",
+    });
+  }),
+);
+
+export function repealObservationFromJSON(
+  jsonString: string,
+): SafeParseResult<RepealObservation, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RepealObservation$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RepealObservation' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetV1LegislationActsIdData$inboundSchema: z.ZodMiniType<
   GetV1LegislationActsIdData,
   unknown
@@ -239,6 +438,7 @@ export const GetV1LegislationActsIdData$inboundSchema: z.ZodMiniType<
     coverage_note: types.nullable(types.string()),
     body: z.array(z.lazy(() => GetV1LegislationActsIdBody$inboundSchema)),
     body_text: types.string(),
+    repeal_observation: z.lazy(() => RepealObservation$inboundSchema),
   }),
   z.transform((v) => {
     return remap$(v, {
@@ -252,6 +452,7 @@ export const GetV1LegislationActsIdData$inboundSchema: z.ZodMiniType<
       "content_hash": "contentHash",
       "coverage_note": "coverageNote",
       "body_text": "bodyText",
+      "repeal_observation": "repealObservation",
     });
   }),
 );
