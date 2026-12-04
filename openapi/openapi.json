@@ -36,6 +36,7 @@
           "connection_limit_reached",
           "business_offboarding",
           "connect_in_progress",
+          "checkout_in_progress",
           "connection_unsupported",
           "connect_expired",
           "scope_retired",
@@ -8019,6 +8020,40 @@
                                   "string",
                                   "null"
                                 ]
+                              },
+                              "repeal_result": {
+                                "type": "string",
+                                "enum": [
+                                  "repeal_recorded",
+                                  "no_repeal_recorded",
+                                  "indeterminate",
+                                  "not_observed"
+                                ],
+                                "description": "What Portal Legislativ's 'Actiuni suferite' list records for the whole act, as of `observed_at`. `document_date` is the acting document's date, not the date the repeal took effect. `no_repeal_recorded` does not prove the act is in force: a repeal with exceptions is recorded per article."
+                              },
+                              "repeal_observed_at": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "Last successful read of the act's 'Actiuni suferite' list."
+                              },
+                              "repeal_changed_at": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "Last time the repeal observation changed; the key for `repeal_changed_since` polling."
                               }
                             },
                             "required": [
@@ -8036,7 +8071,10 @@
                               "document_version",
                               "retrieved_at",
                               "content_hash",
-                              "coverage_note"
+                              "coverage_note",
+                              "repeal_result",
+                              "repeal_observed_at",
+                              "repeal_changed_at"
                             ],
                             "additionalProperties": false
                           }
@@ -8167,6 +8205,16 @@
           {
             "name": "updated_since",
             "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "repeal_changed_since",
+            "in": "query",
+            "description": "Only acts whose repeal observation changed at or after this instant, ordered by that instant (repeal_changed_at, id). An act at exactly that instant can repeat, never be missed. Cannot be combined with `updated_since`: that answers 400 validation_error.",
             "required": false,
             "schema": {
               "type": "string",
@@ -8662,6 +8710,179 @@
                         },
                         "body_text": {
                           "type": "string"
+                        },
+                        "repeal_observation": {
+                          "type": "object",
+                          "properties": {
+                            "result": {
+                              "type": "string",
+                              "enum": [
+                                "repeal_recorded",
+                                "no_repeal_recorded",
+                                "indeterminate",
+                                "not_observed"
+                              ],
+                              "description": "What Portal Legislativ's 'Actiuni suferite' list records for the whole act, as of `observed_at`. `document_date` is the acting document's date, not the date the repeal took effect. `no_repeal_recorded` does not prove the act is in force: a repeal with exceptions is recorded per article."
+                            },
+                            "repealing_acts": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "maxLength": 200
+                                  },
+                                  "number": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "maxLength": 200
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ],
+                                    "description": "The acting document's number as the portal prints it; null for an act the portal lists without one."
+                                  },
+                                  "document_date": {
+                                    "type": "string",
+                                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                    "description": "The acting document's own date, not the date the repeal took effect."
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "type",
+                                  "number",
+                                  "document_date"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "whole_act_events": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "section": {
+                                    "type": "string",
+                                    "maxLength": 200
+                                  },
+                                  "label": {
+                                    "type": "string",
+                                    "maxLength": 200
+                                  },
+                                  "class": {
+                                    "type": "string",
+                                    "enum": [
+                                      "repeal",
+                                      "restore",
+                                      "partial_repeal",
+                                      "neutral",
+                                      "unrecognized"
+                                    ]
+                                  },
+                                  "act": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "type": {
+                                        "type": "string",
+                                        "maxLength": 200
+                                      },
+                                      "number": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string",
+                                            "maxLength": 200
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ],
+                                        "description": "The acting document's number as the portal prints it; null for an act the portal lists without one."
+                                      },
+                                      "document_date": {
+                                        "type": "string",
+                                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                        "description": "The acting document's own date, not the date the repeal took effect."
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "type",
+                                      "number",
+                                      "document_date"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "section",
+                                  "label",
+                                  "class",
+                                  "act"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "observed_at": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "format": "date-time"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "changed_at": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "format": "date-time"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "last_attempt_at": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "format": "date-time"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "last_attempt_failed": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "result",
+                            "repealing_acts",
+                            "whole_act_events",
+                            "observed_at",
+                            "changed_at",
+                            "last_attempt_at",
+                            "last_attempt_failed"
+                          ],
+                          "additionalProperties": false,
+                          "description": "What Portal Legislativ's 'Actiuni suferite' list records for the whole act, as of `observed_at`. `document_date` is the acting document's date, not the date the repeal took effect. `no_repeal_recorded` does not prove the act is in force: a repeal with exceptions is recorded per article."
                         }
                       },
                       "required": [
@@ -8681,7 +8902,8 @@
                         "content_hash",
                         "coverage_note",
                         "body",
-                        "body_text"
+                        "body_text",
+                        "repeal_observation"
                       ],
                       "additionalProperties": false
                     }
