@@ -1,10 +1,11 @@
 {
-  "revision": "e053edfba9a2feeea40cdf5f18c5a8e52a3ddf00",
+  "revision": "0725bf075159933d483f4846c183fba3872053a6",
   "previousRevision": "eee2de5740e15fa1572cb9e4bb6bc94ae5d07849",
-  "level": "minor",
-  "version": "0.5.1",
-  "floor": "additive",
+  "level": "major",
+  "version": "0.6.0",
+  "floor": "breaking",
   "reasons": [
+    "GET /v1/health: response 200 application/json field data.checks removed",
     "GET /v1/legislation/acts: optional parameter query:repeal_changed_since added",
     "GET /v1/legislation/acts: response 200 application/json field data.items[].repeal_result added",
     "GET /v1/legislation/acts: response 200 application/json field data.items[].repeal_observed_at added",
@@ -12,6 +13,7 @@
     "GET /v1/legislation/acts/{id}: response 200 application/json field data.repeal_observation added"
   ],
   "trailers": [
+    "minor",
     "minor"
   ]
 }
