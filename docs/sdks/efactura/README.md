@@ -85,13 +85,13 @@ run();
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.ErrorEnvelope       | 400, 401, 403, 404, 409    | application/json           |
-| errors.ErrorEnvelope       | 429                        | application/json           |
-| errors.ErrorEnvelope       | 500, 502                   | application/json           |
-| errors.ErrorEnvelope       | 503                        | application/json           |
-| errors.EasyAPIDefaultError | 4XX, 5XX                   | \*/\*                      |
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| errors.ErrorEnvelope         | 400, 401, 403, 404, 409, 415 | application/json             |
+| errors.ErrorEnvelope         | 429                          | application/json             |
+| errors.ErrorEnvelope         | 500, 502                     | application/json             |
+| errors.ErrorEnvelope         | 503                          | application/json             |
+| errors.EasyAPIDefaultError   | 4XX, 5XX                     | \*/\*                        |
 
 ## status
 
@@ -471,7 +471,7 @@ run();
 
 | Error Type                 | Status Code                | Content Type               |
 | -------------------------- | -------------------------- | -------------------------- |
-| errors.ErrorEnvelope       | 400, 401, 403, 409         | application/json           |
+| errors.ErrorEnvelope       | 400, 401, 403, 409, 415    | application/json           |
 | errors.ErrorEnvelope       | 429                        | application/json           |
 | errors.ErrorEnvelope       | 500, 502                   | application/json           |
 | errors.ErrorEnvelope       | 503                        | application/json           |

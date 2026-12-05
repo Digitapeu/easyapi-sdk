@@ -15,11 +15,6 @@ let value: GetV1HealthResponse = {
   result: {
     data: {
       status: "degraded",
-      checks: {
-        db: "down",
-        redis: "ok",
-        anaf: "down",
-      },
     },
   },
 };

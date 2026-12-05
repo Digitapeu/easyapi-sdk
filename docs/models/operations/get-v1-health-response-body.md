@@ -10,11 +10,6 @@ import { GetV1HealthResponseBody } from "@digitap.eu/easyapi/models/operations";
 let value: GetV1HealthResponseBody = {
   data: {
     status: "degraded",
-    checks: {
-      db: "down",
-      redis: "ok",
-      anaf: "down",
-    },
   },
 };
 ```
