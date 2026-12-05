@@ -151,7 +151,7 @@ async function $do(
     M.json(200, operations.GetV1ProcurementCoverageResponse$inboundSchema, {
       key: "Result",
     }),
-    M.jsonErr([401, 403], errors.ErrorEnvelope$inboundSchema),
+    M.jsonErr([400, 401, 403], errors.ErrorEnvelope$inboundSchema),
     M.jsonErr(429, errors.ErrorEnvelope$inboundSchema, { hdrs: true }),
     M.jsonErr(500, errors.ErrorEnvelope$inboundSchema),
     M.fail("4XX"),

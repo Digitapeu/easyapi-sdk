@@ -189,7 +189,10 @@ async function $do(
       operations.PostV1RegesContractsIdTerminateResponse$inboundSchema,
       { key: "Result" },
     ),
-    M.jsonErr([400, 401, 403, 404, 409], errors.ErrorEnvelope$inboundSchema),
+    M.jsonErr(
+      [400, 401, 403, 404, 409, 415],
+      errors.ErrorEnvelope$inboundSchema,
+    ),
     M.jsonErr(429, errors.ErrorEnvelope$inboundSchema, { hdrs: true }),
     M.jsonErr(500, errors.ErrorEnvelope$inboundSchema),
     M.jsonErr(503, errors.ErrorEnvelope$inboundSchema, { hdrs: true }),

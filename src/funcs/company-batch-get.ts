@@ -186,7 +186,7 @@ async function $do(
     M.json(200, operations.PostV1CompanyBatchResponse$inboundSchema, {
       key: "Result",
     }),
-    M.jsonErr([400, 401, 403, 409], errors.ErrorEnvelope$inboundSchema),
+    M.jsonErr([400, 401, 403, 409, 415], errors.ErrorEnvelope$inboundSchema),
     M.jsonErr(429, errors.ErrorEnvelope$inboundSchema, { hdrs: true }),
     M.jsonErr([500, 502], errors.ErrorEnvelope$inboundSchema),
     M.jsonErr(503, errors.ErrorEnvelope$inboundSchema, { hdrs: true }),

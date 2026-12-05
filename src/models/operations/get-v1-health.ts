@@ -18,36 +18,8 @@ export const GetV1HealthStatus = {
 } as const;
 export type GetV1HealthStatus = OpenEnum<typeof GetV1HealthStatus>;
 
-export const Db = {
-  Ok: "ok",
-  Degraded: "degraded",
-  Down: "down",
-} as const;
-export type Db = OpenEnum<typeof Db>;
-
-export const Redis = {
-  Ok: "ok",
-  Degraded: "degraded",
-  Down: "down",
-} as const;
-export type Redis = OpenEnum<typeof Redis>;
-
-export const Anaf = {
-  Ok: "ok",
-  Degraded: "degraded",
-  Down: "down",
-} as const;
-export type Anaf = OpenEnum<typeof Anaf>;
-
-export type Checks = {
-  db: Db;
-  redis: Redis;
-  anaf: Anaf;
-};
-
 export type GetV1HealthData = {
   status: GetV1HealthStatus;
-  checks: Checks;
 };
 
 /**
@@ -69,41 +41,11 @@ export const GetV1HealthStatus$inboundSchema: z.ZodMiniType<
 > = openEnums.inboundSchema(GetV1HealthStatus);
 
 /** @internal */
-export const Db$inboundSchema: z.ZodMiniType<Db, unknown> = openEnums
-  .inboundSchema(Db);
-
-/** @internal */
-export const Redis$inboundSchema: z.ZodMiniType<Redis, unknown> = openEnums
-  .inboundSchema(Redis);
-
-/** @internal */
-export const Anaf$inboundSchema: z.ZodMiniType<Anaf, unknown> = openEnums
-  .inboundSchema(Anaf);
-
-/** @internal */
-export const Checks$inboundSchema: z.ZodMiniType<Checks, unknown> = z.object({
-  db: Db$inboundSchema,
-  redis: Redis$inboundSchema,
-  anaf: Anaf$inboundSchema,
-});
-
-export function checksFromJSON(
-  jsonString: string,
-): SafeParseResult<Checks, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => Checks$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Checks' from JSON`,
-  );
-}
-
-/** @internal */
 export const GetV1HealthData$inboundSchema: z.ZodMiniType<
   GetV1HealthData,
   unknown
 > = z.object({
   status: GetV1HealthStatus$inboundSchema,
-  checks: z.lazy(() => Checks$inboundSchema),
 });
 
 export function getV1HealthDataFromJSON(

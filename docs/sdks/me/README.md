@@ -74,7 +74,7 @@ run();
 
 | Error Type                 | Status Code                | Content Type               |
 | -------------------------- | -------------------------- | -------------------------- |
-| errors.ErrorEnvelope       | 401, 403                   | application/json           |
+| errors.ErrorEnvelope       | 400, 401, 403              | application/json           |
 | errors.ErrorEnvelope       | 429                        | application/json           |
 | errors.ErrorEnvelope       | 500                        | application/json           |
 | errors.ErrorEnvelope       | 503                        | application/json           |
