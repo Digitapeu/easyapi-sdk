@@ -5,7 +5,7 @@
 
 import * as z from "zod/v4-mini";
 import { EasyApiCore } from "../core.js";
-import { encodeSimple } from "../lib/encodings.js";
+import { encodeFormQuery, encodeSimple } from "../lib/encodings.js";
 import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
@@ -36,6 +36,7 @@ import { Result } from "../types/fp.js";
 export function spvDownloadDocument(
   client: EasyApiCore,
   id: string,
+  cif?: string | undefined,
   options?: RequestOptions,
 ): APIPromise<
   Result<
@@ -54,6 +55,7 @@ export function spvDownloadDocument(
   return new APIPromise($do(
     client,
     id,
+    cif,
     options,
   ));
 }
@@ -61,6 +63,7 @@ export function spvDownloadDocument(
 async function $do(
   client: EasyApiCore,
   id: string,
+  cif?: string | undefined,
   options?: RequestOptions,
 ): Promise<
   [
@@ -81,6 +84,7 @@ async function $do(
 > {
   const input: operations.GetV1SpvDocumentsIdRequest = {
     id: id,
+    cif: cif,
   };
 
   const parsed = safeParse(
@@ -102,6 +106,10 @@ async function $do(
     }),
   };
   const path = pathToFunc("/v1/spv/documents/{id}")(pathParams);
+
+  const query = encodeFormQuery({
+    "cif": payload.cif,
+  });
 
   const headers = new Headers(compactMap({
     Accept: "application/octet-stream",
@@ -142,6 +150,7 @@ async function $do(
     baseURL: options?.serverURL,
     path: path,
     headers: headers,
+    query: query,
     body: body,
     userAgent: client._options.userAgent,
     timeoutMs: options?.timeoutMs || client._options.timeoutMs || -1,

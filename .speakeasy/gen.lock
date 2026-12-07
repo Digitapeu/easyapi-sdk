@@ -1,16 +1,16 @@
 lockVersion: 2.0.0
 id: 71fb6f95-d3be-4d6a-a157-8d95e8c89923
 management:
-  docChecksum: 941dad33a1d6960be600c6416267a3a3
+  docChecksum: b3779f4c417c4accd93c73bf416d84c7
   docVersion: 1.0.0
   speakeasyVersion: 1.800.1
   generationVersion: 2.943.0
   releaseVersion: 0.6.0
   configChecksum: d28e549beaaf4cf54b8002607c578e00
 persistentEdits:
-  generation_id: d48efaea-3f35-4db2-9096-5809678352c2
-  pristine_commit_hash: 37ab085a89e4afde76fb82d21510ba5fe1acb42a
-  pristine_tree_hash: 16eee444aceb779c1637fe0e502772f6da8f51be
+  generation_id: c97577b6-2209-4bf2-88ba-ee39f09d8d8e
+  pristine_commit_hash: 701b9ad6ec3214e76fd71b99ad269a86e2bcb2e3
+  pristine_tree_hash: 2eeada5135900aeb76023311a51537f304d2a6fa
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -213,10 +213,6 @@ trackedFiles:
     id: d50a5d6e3539
     last_write_checksum: sha1:0f2ec47d5aa5d0eb86c9400c75094586f5df08e3
     pristine_git_object: 72874f6123cc18acc41c3bf0a9ef48e18554c066
-  docs/models/operations/document.md:
-    id: 20633c7fa04e
-    last_write_checksum: sha1:0568b1a5efc9dd908a7574e99575c7ab7586f23a
-    pristine_git_object: cafdffde4a3af4a76482ec6544a064e33b751365
   docs/models/operations/efactura-jobs-get-v1-efactura-jobs-id-request.md:
     id: 3740d0bc1e38
     last_write_checksum: sha1:132ad30c8f1cb18869d50e90eb602678e4e7225f
@@ -2283,8 +2279,12 @@ trackedFiles:
     pristine_git_object: e6f42966ef1298f5722165076e3831009c6dd512
   docs/models/operations/get-v1-procurement-supplier-issues-ack-doc-id-data.md:
     id: e84a97502ebc
-    last_write_checksum: sha1:0c24c08d3b977fd89f0cca69e9c111de8384d1ab
-    pristine_git_object: ada6e6168ae132b4f535f40ddab27ac7c62b68db
+    last_write_checksum: sha1:46efb02a478462b0f0fc7f33a90a9b47602e9c93
+    pristine_git_object: bde29137882350c9eedce78b095154232dfa3488
+  docs/models/operations/get-v1-procurement-supplier-issues-ack-doc-id-document.md:
+    id: 82c461a33492
+    last_write_checksum: sha1:b7b767080c3406d3476fc5dc515d2685bd42d20f
+    pristine_git_object: 23cf730fdf394b9a6381a2afd34a39bf7625e085
   docs/models/operations/get-v1-procurement-supplier-issues-ack-doc-id-request.md:
     id: 5fbe82744a6a
     last_write_checksum: sha1:f8ab89457c91d6e0c3f1334c41309977a3c63ca0
@@ -2499,16 +2499,20 @@ trackedFiles:
     pristine_git_object: 0862a303041167523fd6cace61c25b8c32c1165a
   docs/models/operations/get-v1-spv-documents-id-request.md:
     id: 8df656070e9f
-    last_write_checksum: sha1:02fe8381ddb36f09f98cf20ed94ba6c53c6da5e1
-    pristine_git_object: a5297d3673704e5a54695bc5f8a3dd52600c6349
+    last_write_checksum: sha1:89126bbc1aeec37123b2550b08a3c5b571f9ea35
+    pristine_git_object: 39d07b894c42ee313f4563f814a80c249322435c
   docs/models/operations/get-v1-spv-documents-id-response.md:
     id: 1f213c894320
     last_write_checksum: sha1:b7e3417a059e5af1003cab3db8bb688e07412101
     pristine_git_object: a208098c3b96bf0a448f021c0ccb79232f693749
   docs/models/operations/get-v1-spv-etva-decont-data.md:
     id: fd3d9d796ac5
-    last_write_checksum: sha1:6bd99e2c0b4a95c5724a6046697eb4424b34838f
-    pristine_git_object: da396acf57bfc3350dc72001107b988de9c8a8fd
+    last_write_checksum: sha1:3ee06c0874c51a4fc5a0d5d297cda0ceee7643fd
+    pristine_git_object: 2091a931cc26f21c28afb6cc11a11d442c35c528
+  docs/models/operations/get-v1-spv-etva-decont-document.md:
+    id: 27d95fcf794a
+    last_write_checksum: sha1:e639408052eb07e2374f815ed892851547023bbf
+    pristine_git_object: 546f36ff3ac7d42cde4c2239a60d64ffe440a4da
   docs/models/operations/get-v1-spv-etva-decont-request.md:
     id: 226721cfa660
     last_write_checksum: sha1:257e9c29d9d48f0fe9eba5304e168051b144b08c
@@ -3619,8 +3623,8 @@ trackedFiles:
     pristine_git_object: 6bff8d7ecca488a2396ccd71f11fbc25c6accb76
   docs/sdks/spv/README.md:
     id: d0e2ef9975ea
-    last_write_checksum: sha1:e3e4cf766b7c4f63fb00b8dc53e7d03d15e3b313
-    pristine_git_object: e6678bb5edeb41cd18b108b307326cf184abdece
+    last_write_checksum: sha1:81299b8e05dfdfffdfada138d3310f69311e9838
+    pristine_git_object: eb4a3ed8781acc3d9066eff8b32d51018c7de8d3
   docs/sdks/stats/README.md:
     id: 077d17163b5e
     last_write_checksum: sha1:f7953bf86e168272de59f0e82f980136cf133a7f
@@ -3996,8 +4000,8 @@ trackedFiles:
     pristine_git_object: d0aa9a5b35e77891756dbea288f3591d5f5afe7f
   src/funcs/spv-download-document.ts:
     id: 3db8365d29c8
-    last_write_checksum: sha1:c9366f8c2baa8843a99d8251e03a7f66ac86bc9d
-    pristine_git_object: 5618912eb82effac7fb98d129475d23f55ad632b
+    last_write_checksum: sha1:84e676bd13f9a79e930812136a6f024927fdb2a3
+    pristine_git_object: 93cd40d513c409f84b3b051c48c08062c74589e2
   src/funcs/spv-get-etva-decont.ts:
     id: 95155c6e95f8
     last_write_checksum: sha1:619d4a255eb4423b743bdd600f010a7aeb0ac536
@@ -4392,8 +4396,8 @@ trackedFiles:
     pristine_git_object: f0ba735b5c8368da77997db799912180b8b87045
   src/models/operations/get-v1-procurement-supplier-issues-ack-doc-id.ts:
     id: b13e8b88c920
-    last_write_checksum: sha1:bb260f6d9d75db8f0caa2833e93547acc766218f
-    pristine_git_object: dc966e4b5a693b0c11810a7c165738b80b846315
+    last_write_checksum: sha1:bfb7a7f2d66e85ba78b4fd11bc2cabb7878d8e05
+    pristine_git_object: 3044cc6917f9fe229125a4fa523902b0ea3fbb5b
   src/models/operations/get-v1-procurement-tenders-notice-documents.ts:
     id: a45dcb3789bc
     last_write_checksum: sha1:cacf8d353c36b356fdcc2e96fb5420549feb410b
@@ -4428,12 +4432,12 @@ trackedFiles:
     pristine_git_object: 4f1f9711e9ecdf7b6300f3f910ccb681ce9d1649
   src/models/operations/get-v1-spv-documents-id.ts:
     id: 375856a93460
-    last_write_checksum: sha1:00dc74469253871ae0c007fe33944f07dc3a4392
-    pristine_git_object: 9c6b20b1a01e3eba72a23af2a9f151c85980814c
+    last_write_checksum: sha1:965061e1fae39889948ee135d7e5ae04027244cc
+    pristine_git_object: d40c2fc98ab60a3672f2b6fbb6a61a4acaa3df79
   src/models/operations/get-v1-spv-etva-decont.ts:
     id: efb1b78920cc
-    last_write_checksum: sha1:8995f2037ad3407bb8da2d21a4418d39e8a2a4a0
-    pristine_git_object: 0a9975d776f3681b68c988d1640ddfb3581d1fc5
+    last_write_checksum: sha1:70ce0ec70c3eef6a31125ff193dfd2c7dad3e11d
+    pristine_git_object: eba5af93d214009e6cff42ecfbe4d7f0c9f4a677
   src/models/operations/get-v1-spv-messages.ts:
     id: f0d0a6c9b597
     last_write_checksum: sha1:951da043c65c1b2e748de5dfb6149353bdfe2412
@@ -4612,8 +4616,8 @@ trackedFiles:
     pristine_git_object: 7cdb2f67c38d0ca23420c6e5e656e9b469d5c983
   src/sdk/spv.ts:
     id: 0f9e20e5b994
-    last_write_checksum: sha1:ac855d97429ba425f3a9bd6f4408916f9d61748a
-    pristine_git_object: e597bc95e5e361d8d782bcf9a9e1a1361e3fe6e5
+    last_write_checksum: sha1:cf5323a97896f9cf6a68f5f901d6847602086836
+    pristine_git_object: 5e32129866248a66cf2613336493b66bf464dbf9
   src/sdk/stats.ts:
     id: e140d810b0ba
     last_write_checksum: sha1:7a6b32eb3c8bf3ba66627bbec7c6e65208394c1e

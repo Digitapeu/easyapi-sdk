@@ -32,11 +32,13 @@ export class Spv extends ClientSDK {
    */
   async downloadDocument(
     id: string,
+    cif?: string | undefined,
     options?: RequestOptions,
   ): Promise<operations.GetV1SpvDocumentsIdResponse> {
     return unwrapAsync(spvDownloadDocument(
       this,
       id,
+      cif,
       options,
     ));
   }

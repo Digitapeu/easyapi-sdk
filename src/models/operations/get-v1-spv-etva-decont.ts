@@ -15,10 +15,17 @@ export type GetV1SpvEtvaDecontRequest = {
   perioada: string;
 };
 
+export type GetV1SpvEtvaDecontDocument = {
+  encoding: "base64";
+  mediaType: string;
+  content: string;
+};
+
 export type GetV1SpvEtvaDecontData = {
   cif: string;
   perioada: string;
   decont?: any | undefined;
+  document?: GetV1SpvEtvaDecontDocument | undefined;
 };
 
 /**
@@ -57,6 +64,26 @@ export function getV1SpvEtvaDecontRequestToJSON(
 }
 
 /** @internal */
+export const GetV1SpvEtvaDecontDocument$inboundSchema: z.ZodMiniType<
+  GetV1SpvEtvaDecontDocument,
+  unknown
+> = z.object({
+  encoding: types.literal("base64"),
+  mediaType: types.string(),
+  content: types.string(),
+});
+
+export function getV1SpvEtvaDecontDocumentFromJSON(
+  jsonString: string,
+): SafeParseResult<GetV1SpvEtvaDecontDocument, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetV1SpvEtvaDecontDocument$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetV1SpvEtvaDecontDocument' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetV1SpvEtvaDecontData$inboundSchema: z.ZodMiniType<
   GetV1SpvEtvaDecontData,
   unknown
@@ -64,6 +91,9 @@ export const GetV1SpvEtvaDecontData$inboundSchema: z.ZodMiniType<
   cif: types.string(),
   perioada: types.string(),
   decont: types.optional(z.any()),
+  document: types.optional(
+    z.lazy(() => GetV1SpvEtvaDecontDocument$inboundSchema),
+  ),
 });
 
 export function getV1SpvEtvaDecontDataFromJSON(

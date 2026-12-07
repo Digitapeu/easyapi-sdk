@@ -1,11 +1,11 @@
-# Document
+# GetV1ProcurementSupplierIssuesAckDocIdDocument
 
 ## Example Usage
 
 ```typescript
-import { Document } from "@digitap.eu/easyapi/models/operations";
+import { GetV1ProcurementSupplierIssuesAckDocIdDocument } from "@digitap.eu/easyapi/models/operations";
 
-let value: Document = {
+let value: GetV1ProcurementSupplierIssuesAckDocIdDocument = {
   ackDocId: "<id>",
   noticeNo: "<value>",
   publicationDate: "<value>",
@@ -20,7 +20,7 @@ let value: Document = {
   procedureType: "<value>",
   ackDocCategory: "<value>",
   noticeState: "<value>",
-  hasDamages: true,
+  hasDamages: false,
   documentName: "<value>",
   listFetchedAt: "<value>",
 };
