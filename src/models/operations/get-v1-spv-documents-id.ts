@@ -11,6 +11,7 @@ import { SDKValidationError } from "../errors/sdk-validation-error.js";
 
 export type GetV1SpvDocumentsIdRequest = {
   id: string;
+  cif?: string | undefined;
 };
 
 export type GetV1SpvDocumentsIdResponse = {
@@ -21,6 +22,7 @@ export type GetV1SpvDocumentsIdResponse = {
 /** @internal */
 export type GetV1SpvDocumentsIdRequest$Outbound = {
   id: string;
+  cif?: string | undefined;
 };
 
 /** @internal */
@@ -29,6 +31,7 @@ export const GetV1SpvDocumentsIdRequest$outboundSchema: z.ZodMiniType<
   GetV1SpvDocumentsIdRequest
 > = z.object({
   id: z.string(),
+  cif: z.optional(z.string()),
 });
 
 export function getV1SpvDocumentsIdRequestToJSON(

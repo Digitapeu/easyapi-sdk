@@ -14,7 +14,7 @@ export type GetV1ProcurementSupplierIssuesAckDocIdRequest = {
   ackDocId: string;
 };
 
-export type Document = {
+export type GetV1ProcurementSupplierIssuesAckDocIdDocument = {
   ackDocId: string;
   noticeNo: string;
   publicationDate: string;
@@ -45,7 +45,7 @@ export type Document = {
 };
 
 export type GetV1ProcurementSupplierIssuesAckDocIdData = {
-  document: Document;
+  document: GetV1ProcurementSupplierIssuesAckDocIdDocument;
   source: string | null;
   sourceUrl: string | null;
 };
@@ -88,76 +88,84 @@ export function getV1ProcurementSupplierIssuesAckDocIdRequestToJSON(
 }
 
 /** @internal */
-export const Document$inboundSchema: z.ZodMiniType<Document, unknown> = z.pipe(
-  z.object({
-    ack_doc_id: types.string(),
-    notice_no: types.string(),
-    publication_date: types.string(),
-    document_date: types.optional(z.any()),
-    contract_date: types.optional(z.any()),
-    creation_date: types.optional(z.any()),
-    authority_cui: types.string(),
-    authority_name: types.string(),
-    supplier_cui: types.string(),
-    supplier_name: types.string(),
-    contract_no: types.string(),
-    contract_name: types.string(),
-    prev_notice_no: types.string(),
-    ca_notice_no: types.string(),
-    direct_acq_no: types.optional(z.any()),
-    direct_acq_award_no: types.optional(z.any()),
-    procedure_type: types.string(),
-    ack_doc_category: types.string(),
-    ack_doc_type: types.optional(z.any()),
-    notice_state: types.string(),
-    has_damages: types.nullable(types.boolean()),
-    cancellation_reason: types.optional(z.any()),
-    cancellation_date: types.optional(z.any()),
-    document_id: types.optional(z.any()),
-    document_name: types.string(),
-    detail_fetched_at: types.optional(z.any()),
-    list_fetched_at: types.string(),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "ack_doc_id": "ackDocId",
-      "notice_no": "noticeNo",
-      "publication_date": "publicationDate",
-      "document_date": "documentDate",
-      "contract_date": "contractDate",
-      "creation_date": "creationDate",
-      "authority_cui": "authorityCui",
-      "authority_name": "authorityName",
-      "supplier_cui": "supplierCui",
-      "supplier_name": "supplierName",
-      "contract_no": "contractNo",
-      "contract_name": "contractName",
-      "prev_notice_no": "prevNoticeNo",
-      "ca_notice_no": "caNoticeNo",
-      "direct_acq_no": "directAcqNo",
-      "direct_acq_award_no": "directAcqAwardNo",
-      "procedure_type": "procedureType",
-      "ack_doc_category": "ackDocCategory",
-      "ack_doc_type": "ackDocType",
-      "notice_state": "noticeState",
-      "has_damages": "hasDamages",
-      "cancellation_reason": "cancellationReason",
-      "cancellation_date": "cancellationDate",
-      "document_id": "documentId",
-      "document_name": "documentName",
-      "detail_fetched_at": "detailFetchedAt",
-      "list_fetched_at": "listFetchedAt",
-    });
-  }),
-);
+export const GetV1ProcurementSupplierIssuesAckDocIdDocument$inboundSchema:
+  z.ZodMiniType<GetV1ProcurementSupplierIssuesAckDocIdDocument, unknown> = z
+    .pipe(
+      z.object({
+        ack_doc_id: types.string(),
+        notice_no: types.string(),
+        publication_date: types.string(),
+        document_date: types.optional(z.any()),
+        contract_date: types.optional(z.any()),
+        creation_date: types.optional(z.any()),
+        authority_cui: types.string(),
+        authority_name: types.string(),
+        supplier_cui: types.string(),
+        supplier_name: types.string(),
+        contract_no: types.string(),
+        contract_name: types.string(),
+        prev_notice_no: types.string(),
+        ca_notice_no: types.string(),
+        direct_acq_no: types.optional(z.any()),
+        direct_acq_award_no: types.optional(z.any()),
+        procedure_type: types.string(),
+        ack_doc_category: types.string(),
+        ack_doc_type: types.optional(z.any()),
+        notice_state: types.string(),
+        has_damages: types.nullable(types.boolean()),
+        cancellation_reason: types.optional(z.any()),
+        cancellation_date: types.optional(z.any()),
+        document_id: types.optional(z.any()),
+        document_name: types.string(),
+        detail_fetched_at: types.optional(z.any()),
+        list_fetched_at: types.string(),
+      }),
+      z.transform((v) => {
+        return remap$(v, {
+          "ack_doc_id": "ackDocId",
+          "notice_no": "noticeNo",
+          "publication_date": "publicationDate",
+          "document_date": "documentDate",
+          "contract_date": "contractDate",
+          "creation_date": "creationDate",
+          "authority_cui": "authorityCui",
+          "authority_name": "authorityName",
+          "supplier_cui": "supplierCui",
+          "supplier_name": "supplierName",
+          "contract_no": "contractNo",
+          "contract_name": "contractName",
+          "prev_notice_no": "prevNoticeNo",
+          "ca_notice_no": "caNoticeNo",
+          "direct_acq_no": "directAcqNo",
+          "direct_acq_award_no": "directAcqAwardNo",
+          "procedure_type": "procedureType",
+          "ack_doc_category": "ackDocCategory",
+          "ack_doc_type": "ackDocType",
+          "notice_state": "noticeState",
+          "has_damages": "hasDamages",
+          "cancellation_reason": "cancellationReason",
+          "cancellation_date": "cancellationDate",
+          "document_id": "documentId",
+          "document_name": "documentName",
+          "detail_fetched_at": "detailFetchedAt",
+          "list_fetched_at": "listFetchedAt",
+        });
+      }),
+    );
 
-export function documentFromJSON(
+export function getV1ProcurementSupplierIssuesAckDocIdDocumentFromJSON(
   jsonString: string,
-): SafeParseResult<Document, SDKValidationError> {
+): SafeParseResult<
+  GetV1ProcurementSupplierIssuesAckDocIdDocument,
+  SDKValidationError
+> {
   return safeParse(
     jsonString,
-    (x) => Document$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Document' from JSON`,
+    (x) =>
+      GetV1ProcurementSupplierIssuesAckDocIdDocument$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'GetV1ProcurementSupplierIssuesAckDocIdDocument' from JSON`,
   );
 }
 
@@ -165,7 +173,9 @@ export function documentFromJSON(
 export const GetV1ProcurementSupplierIssuesAckDocIdData$inboundSchema:
   z.ZodMiniType<GetV1ProcurementSupplierIssuesAckDocIdData, unknown> = z.pipe(
     z.object({
-      document: z.lazy(() => Document$inboundSchema),
+      document: z.lazy(() =>
+        GetV1ProcurementSupplierIssuesAckDocIdDocument$inboundSchema
+      ),
       source: z._default(z.nullable(types.string()), null),
       source_url: z._default(z.nullable(types.string()), null),
     }),
