@@ -255,6 +255,7 @@
                             "type": "string",
                             "enum": [
                               "company:read",
+                              "company:batch",
                               "search:read",
                               "connections:read",
                               "connections:write",
@@ -3083,7 +3084,7 @@
             "dpop": []
           }
         ],
-        "x-required-scope": "company:read"
+        "x-required-scope": "company:batch"
       }
     },
     "/v1/vat/vies/{countryCode}/{vatNumber}": {

@@ -1,11 +1,12 @@
 {
-  "revision": "90af38eea7ecdec449fd3b139fc73e90ff7354f1",
+  "revision": "7e759a792869631756cc24d170b0dbdc7c064f2c",
   "previousRevision": "eee2de5740e15fa1572cb9e4bb6bc94ae5d07849",
   "level": "major",
   "version": "0.6.0",
   "floor": "breaking",
   "reasons": [
     "GET /v1/health: response 200 application/json field data.checks removed",
+    "POST /v1/company/batch: required scope added: company:batch",
     "GET /v1/procurement/company/{cui}/tenders: parameter query:role removed",
     "GET /v1/procurement/company/{cui}/tenders: parameter query:dateFrom removed",
     "GET /v1/procurement/company/{cui}/tenders: parameter query:dateTo removed",
@@ -26,6 +27,8 @@
     "GET /v1/procurement/company/{cui}/supplier-issues: parameter query:dateFrom removed",
     "GET /v1/procurement/company/{cui}/supplier-issues: parameter query:dateTo removed",
     "GET /v1/procurement/company/{cui}/supplier-issues: parameter query:cpv removed",
+    "GET /v1/me: response 200 application/json field data.scopes[] enum value \"company:batch\" added",
+    "POST /v1/company/batch: required scope dropped: company:read",
     "GET /v1/legislation/acts: optional parameter query:repeal_changed_since added",
     "GET /v1/legislation/acts: response 200 application/json field data.items[].repeal_result added",
     "GET /v1/legislation/acts: response 200 application/json field data.items[].repeal_observed_at added",
@@ -35,6 +38,7 @@
     "GET /v1/spv/etva-decont: response 200 application/json field data.document added"
   ],
   "trailers": [
+    "minor",
     "minor",
     "major",
     "minor",
