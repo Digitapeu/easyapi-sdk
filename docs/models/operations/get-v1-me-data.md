@@ -16,7 +16,7 @@ let value: GetV1MeData = {
     includedConnections: 724075,
   },
   scopes: [
-    "connections:write",
+    "connections:read",
   ],
   limits: {
     rateLimitPerMin: 887531,

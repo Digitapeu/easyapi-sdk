@@ -24,6 +24,7 @@ export type Tier = {
 
 export const Scope = {
   CompanyRead: "company:read",
+  CompanyBatch: "company:batch",
   SearchRead: "search:read",
   ConnectionsRead: "connections:read",
   ConnectionsWrite: "connections:write",
