@@ -6,7 +6,7 @@ sources:
         sourceBlobDigest: sha256:1ce8ed3ed6e5004f4ed94b9cfa20de278d448b8490f2065b4a3684ef663fc6e6
         tags:
             - latest
-            - release-b4efa03240e0
+            - release-f59eb6a4bf58
             - 1.0.0
 targets:
     sdk:
