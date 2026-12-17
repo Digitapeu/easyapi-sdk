@@ -16,8 +16,8 @@
   ],
   "license": "MIT",
   "repository": {
-    "url": "git+https://github.com/Digitapeu/easyapi-sdk.git",
-    "type": "git"
+    "type": "git",
+    "url": "git+https://github.com/Digitapeu/easyapi-sdk.git"
   },
   "type": "module",
   "tshy": {
