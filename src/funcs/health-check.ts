@@ -20,6 +20,7 @@ import {
 import * as errors from "../models/errors/index.js";
 import { ResponseValidationError } from "../models/errors/response-validation-error.js";
 import { SDKValidationError } from "../models/errors/sdk-validation-error.js";
+import { GetV1HealthServerList } from "../models/operations/get-v1-health.js";
 import * as operations from "../models/operations/index.js";
 import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
@@ -70,6 +71,9 @@ async function $do(
     APICall,
   ]
 > {
+  const baseURL = options?.serverURL
+    || pathToFunc(GetV1HealthServerList[0], { charEncoding: "percent" })();
+
   const path = pathToFunc("/v1/health")();
 
   const headers = new Headers(compactMap({
@@ -78,7 +82,7 @@ async function $do(
 
   const context = {
     options: client._options,
-    baseURL: options?.serverURL ?? client._baseURL ?? "",
+    baseURL: baseURL ?? "",
     operationID: "get_v1_health",
     oAuth2Scopes: null,
 
@@ -103,7 +107,7 @@ async function $do(
 
   const requestRes = client._createRequest(context, {
     method: "GET",
-    baseURL: options?.serverURL,
+    baseURL: baseURL,
     path: path,
     headers: headers,
     userAgent: client._options.userAgent,

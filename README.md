@@ -757,10 +757,31 @@ import { EasyApi } from "@digitap.eu/easyapi";
 
 const easyApi = new EasyApi({
   serverURL: "https://easyapi.ro",
+  apiKey: "<YOUR_BEARER_TOKEN_HERE>",
 });
 
 async function run() {
-  const result = await easyApi.health.check();
+  const result = await easyApi.me.get();
+
+  console.log(result);
+}
+
+run();
+
+```
+
+### Override Server URL Per-Operation
+
+The server URL can also be overridden on a per-operation basis, provided a server list was specified for the operation. For example:
+```typescript
+import { EasyApi } from "@digitap.eu/easyapi";
+
+const easyApi = new EasyApi();
+
+async function run() {
+  const result = await easyApi.health.check({
+    serverURL: "https://api.example.invalid",
+  });
 
   console.log(result);
 }
