@@ -8,7 +8,12 @@
   },
   "servers": [
     {
-      "url": "https://api.example.invalid"
+      "url": "https://api.example.invalid",
+      "description": "Production"
+    },
+    {
+      "url": "https://api.example.invalid/sandbox",
+      "description": "Sandbox (synthetic data). Authenticate with a `gov_test_` bearer key; live keys and SDK machine credentials are refused. Operations without a simulator answer 501 `not_in_sandbox`."
     }
   ],
   "components": {
@@ -24,6 +29,7 @@
           "idempotency_in_progress",
           "operation_pending",
           "not_implemented",
+          "not_in_sandbox",
           "hardening_gate_unmet",
           "impersonation_readonly",
           "passkey_required",
@@ -188,7 +194,13 @@
             }
           }
         },
-        "security": []
+        "security": [],
+        "servers": [
+          {
+            "url": "https://api.example.invalid",
+            "description": "Production"
+          }
+        ]
       }
     },
     "/v1/me": {
@@ -30776,7 +30788,13 @@
               }
             }
           }
-        }
+        },
+        "servers": [
+          {
+            "url": "https://api.example.invalid",
+            "description": "Production"
+          }
+        ]
       }
     },
     "/oauth/sdk/token": {
@@ -31084,7 +31102,13 @@
             }
           }
         },
-        "security": []
+        "security": [],
+        "servers": [
+          {
+            "url": "https://api.example.invalid",
+            "description": "Production"
+          }
+        ]
       }
     },
     "/v1/auth/credentials/{credentialId}/rotate": {
@@ -31369,6 +31393,12 @@
         "security": [
           {
             "dpop": []
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.example.invalid",
+            "description": "Production"
           }
         ]
       }

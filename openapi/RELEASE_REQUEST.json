@@ -1,5 +1,5 @@
 {
-  "revision": "7259847a7b86691e4d1e4e6a60f3cee9974a3611",
+  "revision": "606d7e39c326152cf299766dc8547d96ed78ed4d",
   "previousRevision": "eee2de5740e15fa1572cb9e4bb6bc94ae5d07849",
   "level": "major",
   "version": "0.6.0",
@@ -38,6 +38,8 @@
     "GET /v1/spv/etva-decont: response 200 application/json field data.document added"
   ],
   "trailers": [
+    "minor",
+    "minor",
     "minor",
     "minor",
     "major",
