@@ -16,6 +16,7 @@ export const ErrorCode = {
   IdempotencyInProgress: "idempotency_in_progress",
   OperationPending: "operation_pending",
   NotImplemented: "not_implemented",
+  NotInSandbox: "not_in_sandbox",
   HardeningGateUnmet: "hardening_gate_unmet",
   ImpersonationReadonly: "impersonation_readonly",
   PasskeyRequired: "passkey_required",

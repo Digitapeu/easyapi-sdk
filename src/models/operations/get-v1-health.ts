@@ -11,6 +11,13 @@ import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
 
+export const GetV1HealthServerList = [
+  /**
+   * Production
+   */
+  "https://api.example.invalid",
+] as const;
+
 export const GetV1HealthStatus = {
   Ok: "ok",
   Degraded: "degraded",
