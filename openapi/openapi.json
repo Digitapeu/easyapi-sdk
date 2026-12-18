@@ -31642,6 +31642,10 @@
                       "source"
                     ],
                     "additionalProperties": false
+                  },
+                  "environment": {
+                    "type": "string",
+                    "const": "sandbox"
                   }
                 },
                 "required": [
@@ -31902,6 +31906,10 @@
                       "source"
                     ],
                     "additionalProperties": false
+                  },
+                  "environment": {
+                    "type": "string",
+                    "const": "sandbox"
                   }
                 },
                 "required": [
@@ -32162,6 +32170,10 @@
                       "source"
                     ],
                     "additionalProperties": false
+                  },
+                  "environment": {
+                    "type": "string",
+                    "const": "sandbox"
                   }
                 },
                 "required": [
@@ -32422,6 +32434,10 @@
                       "source"
                     ],
                     "additionalProperties": false
+                  },
+                  "environment": {
+                    "type": "string",
+                    "const": "sandbox"
                   }
                 },
                 "required": [
@@ -32682,6 +32698,10 @@
                       "source"
                     ],
                     "additionalProperties": false
+                  },
+                  "environment": {
+                    "type": "string",
+                    "const": "sandbox"
                   }
                 },
                 "required": [
@@ -32947,6 +32967,10 @@
                       "source"
                     ],
                     "additionalProperties": false
+                  },
+                  "environment": {
+                    "type": "string",
+                    "const": "sandbox"
                   }
                 },
                 "required": [
@@ -33215,6 +33239,10 @@
                       "attentionReason"
                     ],
                     "additionalProperties": false
+                  },
+                  "environment": {
+                    "type": "string",
+                    "const": "sandbox"
                   }
                 },
                 "required": [
@@ -33344,6 +33372,10 @@
                       "endpointId"
                     ],
                     "additionalProperties": false
+                  },
+                  "environment": {
+                    "type": "string",
+                    "const": "sandbox"
                   }
                 },
                 "required": [
