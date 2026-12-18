@@ -2,18 +2,18 @@ speakeasyVersion: 1.800.1
 sources:
     easyapi:
         sourceNamespace: easyapi
-        sourceRevisionDigest: sha256:0b4f2369556fb016e5f15663c9ef4162bf3bd19f4f504459aa1fde03d3664f30
-        sourceBlobDigest: sha256:d089befd74c41412226059a45f837eb4a66cbc78fa764d891ea982f101ffeca3
+        sourceRevisionDigest: sha256:ed476f9e5fdfe057ef30d4d933da7f414bae0a1f2718c8a60a68077fd7506c48
+        sourceBlobDigest: sha256:11635a51d3e82f4eeb8f48446188ccaea45524a5ed8832fa29f272bb2fb8eafc
         tags:
             - latest
-            - release-606d7e39c326
+            - release-35a90a01ea62
             - 1.0.0
 targets:
     sdk:
         source: easyapi
         sourceNamespace: easyapi
-        sourceRevisionDigest: sha256:0b4f2369556fb016e5f15663c9ef4162bf3bd19f4f504459aa1fde03d3664f30
-        sourceBlobDigest: sha256:d089befd74c41412226059a45f837eb4a66cbc78fa764d891ea982f101ffeca3
+        sourceRevisionDigest: sha256:ed476f9e5fdfe057ef30d4d933da7f414bae0a1f2718c8a60a68077fd7506c48
+        sourceBlobDigest: sha256:11635a51d3e82f4eeb8f48446188ccaea45524a5ed8832fa29f272bb2fb8eafc
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: 1.800.1
